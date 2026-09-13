@@ -1,0 +1,68 @@
+{
+  "content_evals": [
+    {
+      "skill": "xp-review-production-refactoring",
+      "prompt": "Review src/pricing.ts for production refactoring opportunities even though it is not in the current Git diff.",
+      "expected": [
+        "Treats the named production file as authoritative scope",
+        "Uses exercising tests only as behavior-preservation proof",
+        "Confirms the complete relevant suite is green before reviewing",
+        "Reports only located, mechanically actionable production findings"
+      ]
+    },
+    {
+      "skill": "xp-review-production-refactoring",
+      "prompt": "The green story implementation spans several commits. Review its production code for cleanup before completion.",
+      "expected": [
+        "Resolves the complete story boundary from the story plan and Git history",
+        "Does not assume the latest commit represents the whole story",
+        "Checks simple design, names, cohesion, dependencies, duplication, conditionals, and mutation",
+        "Does not apply test-language or test-fixture heuristics"
+      ]
+    },
+    {
+      "skill": "xp-review-production-refactoring",
+      "prompt": "Review this green production scope; it may already be clean.",
+      "expected": [
+        "States explicitly when no worthwhile refactoring is found",
+        "Avoids style-only, speculative, and hypothetical architecture findings",
+        "Uses stable finding IDs with status and disposition"
+      ]
+    },
+    {
+      "skill": "xp-review-production-refactoring",
+      "prompt": "Review green production code whose main workflow has explanatory comments throughout.",
+      "expected": [
+        "Treats explanatory comments as design failures rather than harmless style",
+        "Suggests expressive names, types, or structure instead of rewritten comments",
+        "Allows comments only for specifically justified exceptional constraints"
+      ]
+    }
+  ],
+  "trigger_evals": {
+    "train": [
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "Review this service for production refactoring opportunities."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "The tests pass; inspect production cohesion and dependencies."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "Find simple-design improvements in these implementation files."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "Check this green domain code for worthwhile mechanical refactors."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "Review production names, duplication, conditionals, and mutation."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Review this test's fixtures, hooks, and assertions."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Why is this test failing?"},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Implement the new retry behavior with TDD."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Review my feature plan and story breakdown."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Perform a security review of this pull request."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Make this test read like Given-When-Then."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Explain SOLID principles."}
+    ],
+    "validation": [
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "Everything is green; sweep the implementation for clean design."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "Check UserService production code for cohesive responsibilities."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "Inspect staged production changes for unnecessary duplication."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": true, "prompt": "Review this green module for hidden dependencies and primitive obsession."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Refactor repeated beforeEach setup in this spec."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Add tests for the missing validation behavior."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Give me a general code review for bugs and security issues."},
+      {"skill": "xp-review-production-refactoring", "should_trigger": false, "prompt": "Brainstorm a feature for credential storage."}
+    ]
+  }
+}
