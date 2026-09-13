@@ -35,6 +35,14 @@ A targeted test may help during a mechanical step, but it is not the review
 gate. Require an observed green suite before reviewing. If it fails, report
 the failures and stop; refactoring starts from behavior that already passes.
 
+For a review-only sweep that makes no repository changes, a recent observed
+green proof may be reused only when deterministic evidence ties it to the same
+repository revision and unchanged working-tree state. Record the revision,
+working-tree status, command, and result. Any mutation or drift invalidates the
+green proof and requires the complete suite to rerun. During actual refactoring,
+never reuse the baseline as post-change proof: rerun the relevant proof after
+each accepted refactor and finish with the complete required suite.
+
 ## Read the business conversation
 
 A strong test lets a reader understand the business situation, consequential
@@ -110,5 +118,22 @@ For every finding include:
 - Status and Disposition: start `Open`; record `Resolved`, `Deferred`, or
   `Rejected` with the result or rationale.
 
-State explicitly when no worthwhile refactoring exists. Do not invent a
-finding merely because a test is long or does not match a preferred style.
+Use this concise findings template:
+
+```markdown
+| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |
+|---|---|---|---|---|---|---|---|
+| TRF-01 | Must, Should, or Consider | file:line or symbol | observed test-design pressure | one named mechanic | command or case | Open | pending |
+```
+
+When the bounded scope is already expressive, use the no-change form:
+
+```markdown
+No worthwhile refactoring.
+- Scope: <complete owning specification reviewed>
+- Green proof: <revision, clean working-tree state, command, and result>
+- Rationale: <why length or structure does not obscure behavior>
+```
+
+Do not invent a finding merely because a test is long or does not match a
+preferred style.
