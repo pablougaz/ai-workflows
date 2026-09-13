@@ -48,6 +48,10 @@ whole_file_matches 'immediate.*complete owning specification|complete owning spe
 whole_file_matches 'complet(e|ing).*finding.*all affected specifications|all affected specifications.*complet(e|ing).*finding' "$SKILL" || fail "finding completion does not rerun all affected specifications"
 whole_file_matches '(commit|story) boundary.*broader.*(behavior suite|completion gate|final gate)|broader.*(behavior suite|completion gate|final gate).*(commit|story) boundary' "$SKILL" || fail "commit and story boundaries lack a broader behavior gate"
 whole_file_matches 'preservation proof.*immediate owning.specification command.*broader completion gate|immediate owning.specification command.*broader completion gate.*preservation proof' "$SKILL" || fail "finding preservation proof omits its immediate and broader commands"
+whole_file_matches 'bounded scope.*green baseline.*ordered.*TRF|ordered.*TRF.*bounded scope.*green baseline' "$SKILL" || fail "findings report is not a self-contained ordered handoff"
+whole_file_matches 'one mechanical step per finding|each finding.*one mechanical step' "$SKILL" || fail "a finding can contain multiple mechanical steps"
+whole_file_matches 'exact owning.specification command.*affected.specification command|affected.specification command.*exact owning.specification command' "$SKILL" || fail "findings do not carry exact immediate and affected-spec commands"
+grep -q 'Report completion gate:' "$SKILL" || fail "findings report omits its broader completion command"
 grep -q '| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |' "$SKILL" || fail "findings template is missing"
 whole_file_matches 'No worthwhile refactoring.*Scope.*Green proof' "$SKILL" || fail "no-findings template is missing"
 
