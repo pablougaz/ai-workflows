@@ -28,6 +28,36 @@
         "Stops before removal if any changes exist",
         "Checks integration status before branch deletion"
       ]
+    },
+    {
+      "skill": "xp-brainstorm-feature",
+      "prompt": "Brainstorm payment retry behavior with me. I have only said that retries are needed.",
+      "expected": [
+        "Asks exactly one adaptive question and waits for the answer",
+        "Records the actual question and answer rather than inventing a completed session",
+        "Separates confirmed decisions, provisional conclusions, and open questions",
+        "Does not approve the brainstorm or hand off to planning"
+      ]
+    },
+    {
+      "skill": "xp-brainstorm-feature",
+      "prompt": "Resume this brainstorm from its persisted Q&A. The latest answer confirms three retries, but completion has not been approved.",
+      "expected": [
+        "Reloads persisted answers instead of restarting",
+        "Uses the latest real answer to choose one next question",
+        "Keeps inferred conclusions provisional",
+        "Requests explicit completion approval only when open questions are resolved"
+      ]
+    },
+    {
+      "skill": "xp-plan-feature",
+      "prompt": "Plan a behavior change from this explicitly approved brainstorm.",
+      "expected": [
+        "Requires RED followed by minimum GREEN",
+        "Invokes test refactoring over the complete owning test scope and proves green after each accepted step",
+        "Invokes production refactoring only after test refactoring and proves green again",
+        "Records both review dispositions before task completion"
+      ]
     }
   ],
   "trigger_evals": {
@@ -44,6 +74,10 @@
       {"skill": "clean-worktree", "should_trigger": false, "prompt": "Prune all stale remote branches."},
       {"skill": "remind-me", "should_trigger": false, "prompt": "Explain how computer memory works."},
       {"skill": "start-worktree", "should_trigger": false, "prompt": "Build a Docker development container."}
+      ,{"skill": "xp-brainstorm-feature", "should_trigger": true, "prompt": "Help me clarify this feature one decision at a time."}
+      ,{"skill": "xp-plan-feature", "should_trigger": true, "prompt": "Turn this approved brainstorm into an XP feature plan."}
+      ,{"skill": "xp-review-feature-plan", "should_trigger": true, "prompt": "Check that every behavior task contains both post-GREEN refactoring gates."}
+      ,{"skill": "xp-update-feature-status", "should_trigger": false, "prompt": "Brainstorm a new feature with me."}
     ],
     "validation": [
       {"skill": "remind-me", "should_trigger": true, "prompt": "What's in progress and what should I pick up next?"},
@@ -54,6 +88,10 @@
       {"skill": "clean-worktree", "should_trigger": false, "prompt": "Run git clean on ignored files."},
       {"skill": "remind-me", "should_trigger": false, "prompt": "Set a recurring reminder every Friday."},
       {"skill": "clean-worktree", "should_trigger": false, "prompt": "Delete this arbitrary temporary directory."}
+      ,{"skill": "xp-brainstorm-feature", "should_trigger": true, "prompt": "Continue our saved feature Q&A and ask the next question."}
+      ,{"skill": "xp-plan-feature", "should_trigger": false, "prompt": "We still need to brainstorm what this feature should do."}
+      ,{"skill": "xp-review-feature-plan", "should_trigger": false, "prompt": "Review this production class for cohesive design."}
+      ,{"skill": "xp-update-feature-status", "should_trigger": true, "prompt": "Advance this task after verifying both refactoring reviews and green proofs."}
     ]
   }
 }
