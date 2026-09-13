@@ -52,6 +52,13 @@ whole_file_matches 'bounded scope.*green baseline.*ordered.*TRF|ordered.*TRF.*bo
 whole_file_matches 'one mechanical step per finding|each finding.*one mechanical step' "$SKILL" || fail "a finding can contain multiple mechanical steps"
 whole_file_matches 'exact owning.specification command.*affected.specification command|affected.specification command.*exact owning.specification command' "$SKILL" || fail "findings do not carry exact immediate and affected-spec commands"
 grep -q 'Report completion gate:' "$SKILL" || fail "findings report omits its broader completion command"
+whole_file_matches 'choose.*work shape.*not.*(finding.count|rigid.*threshold)' "$SKILL" || fail "output mode is selected by a rigid count instead of work shape"
+whole_file_matches 'LIGHTWEIGHT INLINE.*default.*post.GREEN.*small behavior change.*same agent.*execute.*immediately' "$SKILL" || fail "lightweight inline mode is not the default for immediate small-cycle work"
+whole_file_matches 'LIGHTWEIGHT INLINE.*(return|emit).*findings directly.*do not create.*(markdown|report)' "$SKILL" || fail "lightweight mode creates a ceremonial report file"
+whole_file_matches 'DURABLE REPORT.*(substantial pre.existing|multiple findings|coordination|later execution|auditable)' "$SKILL" || fail "durable mode lacks work-shape selection criteria"
+whole_file_matches 'DURABLE REPORT.*active feature.*test.refactoring.report.*link.*(story|task)' "$SKILL" || fail "durable reports are not persisted and linked to their owning work"
+whole_file_matches 'no active feature.*create.*feature.*before.*report|create.*feature.*before.*report.*no active feature' "$SKILL" || fail "durable mode can orphan a report outside an active feature"
+(( $(wc -l < "$SKILL") <= 139 )) || fail "test-refactoring skill exceeds the compactness ceiling"
 grep -q '| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |' "$SKILL" || fail "findings template is missing"
 whole_file_matches 'No worthwhile refactoring.*Scope.*Green proof' "$SKILL" || fail "no-findings template is missing"
 
