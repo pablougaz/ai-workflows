@@ -57,7 +57,10 @@ whole_file_matches 'LIGHTWEIGHT INLINE.*default.*post.GREEN.*small behavior chan
 whole_file_matches 'LIGHTWEIGHT INLINE.*(return|emit).*findings directly.*do not create.*(markdown|report)' "$SKILL" || fail "lightweight mode creates a ceremonial report file"
 whole_file_matches 'DURABLE REPORT.*(substantial pre.existing|multiple findings|coordination|later execution|auditable)' "$SKILL" || fail "durable mode lacks work-shape selection criteria"
 whole_file_matches 'DURABLE REPORT.*active feature.*test.refactoring.report.*link.*(story|task)' "$SKILL" || fail "durable reports are not persisted and linked to their owning work"
-whole_file_matches 'no active feature.*create.*feature.*before.*report|create.*feature.*before.*report.*no active feature' "$SKILL" || fail "durable mode can orphan a report outside an active feature"
+whole_file_matches 'no active feature.*explicit destination.*return.*inline|explicit destination.*return.*inline.*no active feature' "$SKILL" || fail "missing durable destination does not require caller direction or inline fallback"
+if whole_file_matches 'no active feature.*create.*feature|create.*feature.*no active feature' "$SKILL"; then
+    fail "reviewer can invent a planning tree for its report"
+fi
 (( $(wc -l < "$SKILL") <= 139 )) || fail "test-refactoring skill exceeds the compactness ceiling"
 grep -q '| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |' "$SKILL" || fail "findings template is missing"
 whole_file_matches 'No worthwhile refactoring.*Scope.*Green proof' "$SKILL" || fail "no-findings template is missing"
