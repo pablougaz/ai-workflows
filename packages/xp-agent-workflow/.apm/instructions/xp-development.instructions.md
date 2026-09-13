@@ -25,7 +25,9 @@ For every behavior change:
 4. Run the targeted test and confirm GREEN.
 5. Run `$xp-review-test-refactoring` over the complete owning test scope.
    Apply accepted test refactorings one mechanical step at a time and prove
-   green after each.
+   green after each: every mechanical step immediately reruns the complete owning specification,
+   finding completion runs all affected specifications, and the commit or story
+   boundary runs the broader behavior suite or final gate.
 6. Run `$xp-review-production-refactoring` over the production scope. Apply
    accepted production refactorings one mechanical step at a time and prove
    green again after each.

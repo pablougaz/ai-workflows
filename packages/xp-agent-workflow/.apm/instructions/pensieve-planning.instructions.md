@@ -46,6 +46,9 @@ Every BEHAVIOR CHANGE records the ordered lifecycle: RED, minimum GREEN,
 refactorings with green proof after each mechanical step,
 `$xp-review-production-refactoring`, accepted production refactorings with a
 second green proof, and both review dispositions before completion.
+For each test-refactoring finding, require every mechanical step to immediately rerun the complete owning specification,
+finding completion to run all affected specifications, and the commit or story boundary to run the broader behavior
+suite or final gate.
 
 Every REFACTOR task names the existing tests that prove behavior is preserved before and after the mechanical step.
 

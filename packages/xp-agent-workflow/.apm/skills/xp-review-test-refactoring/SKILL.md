@@ -90,16 +90,16 @@ inert fixtures for stable example data, builders for readable variation, and
 fakes, stubs, or spies according to the behavior they provide.
 
 ## Keep refactoring mechanical
-
 Do not disguise a behavior change, new assertion, or missing example as test
 cleanup. Report behavior gaps separately as out of scope.
 
 Recommend one small mechanical refactoring at a time, such as Rename, Extract
-Function, Extract Fixture, Introduce Builder, Move Setup, Inline Helper, Split
-Test, or Replace Magic Value with Named Constant. Every accepted step starts
-green and reruns the relevant proof immediately. After each step, review the
-updated bounded specification again until no worthwhile finding remains or the
-remaining exceptions have explicit rationale.
+Function, Extract Fixture, Introduce Builder, Move Setup, Inline Helper, or Split
+Test. Each mechanical test refactoring starts green and immediately reruns at
+least the complete owning specification. When a finding is complete, run all
+affected specifications; at each commit or story boundary run the broader
+required behavior suite or final gate. Review again until no worthwhile finding
+remains or exceptions have explicit rationale.
 
 ## Report findings
 
@@ -114,7 +114,7 @@ For every finding include:
 - Location: file and the narrowest useful test, helper, hook, or line.
 - Evidence: the concrete readability problem and how it obscures behavior.
 - Mechanical refactoring: name the smallest operation.
-- Preservation proof: the existing command or test to run before and after.
+- Preservation proof: name the immediate owning-specification command and broader completion gate.
 - Status and Disposition: start `Open`; record `Resolved`, `Deferred`, or
   `Rejected` with the result or rationale.
 
@@ -123,7 +123,7 @@ Use this concise findings template:
 ```markdown
 | ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |
 |---|---|---|---|---|---|---|---|
-| TRF-01 | Must, Should, or Consider | file:line or symbol | observed test-design pressure | one named mechanic | command or case | Open | pending |
+| TRF-01 | Must, Should, or Consider | file:line or symbol | observed pressure | one named mechanic | immediate owning-spec command; broader completion gate | Open | pending |
 ```
 
 When the bounded scope is already expressive, use the no-change form:
