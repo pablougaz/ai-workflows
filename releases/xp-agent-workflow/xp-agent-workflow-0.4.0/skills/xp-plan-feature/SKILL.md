@@ -69,6 +69,10 @@ scope, accepted test refactorings one mechanical step at a time with green
 proof after each, `$xp-review-production-refactoring`, then accepted production
 refactorings one mechanical step at a time with a second green proof. Record
 both review dispositions before completion.
+For every test-refactoring finding, each mechanical step immediately reruns its
+complete owning specification, finding completion runs all affected
+specifications, and the commit or story boundary runs the broader behavior
+suite or final gate.
 
 For BEHAVIOR CHANGE - CHANGE EXISTING, intentionally change the existing assertion or expectation to the new desired behavior first. Run the test and confirm RED, then make the minimum production change to pass.
 

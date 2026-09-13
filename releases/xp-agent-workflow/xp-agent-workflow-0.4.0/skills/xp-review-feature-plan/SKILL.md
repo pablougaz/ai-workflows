@@ -26,6 +26,9 @@ description: Use this skill when reviewing an XP feature plan against code and p
   test refactorings with green proof after each mechanical step,
   `$xp-review-production-refactoring`, accepted production refactorings with a
   second green proof, then both review dispositions before completion.
+- Every test-refactoring finding requires each mechanical step to rerun the complete owning specification,
+  finding completion to run all affected specifications, and the commit or story boundary to run the broader behavior
+  suite or final gate.
 - REFACTOR tasks preserve behavior by naming existing tests that pass before and after the mechanical step.
 - REFACTOR tasks name the refactoring mechanic and why it makes a following behavior change easier.
 - The order makes the first useful behavior easy to test.
