@@ -1,6 +1,6 @@
 ---
 name: xp-plan-feature
-description: Use when trying the packaged XP workflow to plan XP work. Classify work shape, create the smallest useful epic/feature/story structure, and define BEHAVIOR CHANGE or REFACTOR tasks.
+description: Use this skill when turning an approved feature brainstorm or an explicit small request into an XP plan. Classify work shape, create the smallest useful structure, and require RED, minimum GREEN, test refactoring with green proof, then production refactoring with green proof for every behavior change. Do not implement the plan.
 argument-hint: '<feature-name>'
 ---
 
@@ -19,8 +19,12 @@ Before creating files, classify the work shape. Read `references/work-shapes.md`
   - epic folder when the work contains multiple features.
   - feature folder with multiple story files when the work contains multiple shippable behaviors.
   - feature folder with one story file when the work is a single-story feature.
-- Check for `brainstorm.md` in the feature folder.
-- If `brainstorm.md` is missing, ask the user to run `/xp-brainstorm-feature` first or provide enough context if the feature is small.
+- Check for `brainstorm.md` in the feature folder. For brainstormed work, require
+  the brainstorm to be explicitly approved for planning; an in-progress or
+  provisional brainstorm cannot authorize a plan.
+- If `brainstorm.md` is missing, ask the user to run
+  `$xp-brainstorm-feature` first or provide enough explicit context when the
+  work is small and does not need brainstorming.
 
 ## plan.md Structure
 
@@ -46,9 +50,9 @@ Create `plan.md` with:
 - Use statuses: Not Started, Next, In Progress, Completed.
 - Start all stories as Not Started except the recommended first story, which is Next.
 - Name story files as `story-##-description.md`.
-- End every story with a final REFACTOR task that runs
-  `$xp-review-refactoring`, resolves each actionable finding through small
-  green-preserving steps, and reruns the relevant story test suite.
+- End every story with a final REFACTOR task that repeats both specialist
+  reviews over the complete story scope, resolves or explicitly dispositions
+  every actionable finding, and reruns the relevant story test suite.
 
 ## TDD Task Rules
 
@@ -59,7 +63,13 @@ Each story task is one of:
 
 Do not create separate task files. Tasks live in the story markdown file, first in the task status table and then in the task detail section.
 
-A BEHAVIOR CHANGE task is the full TDD cycle. Do not split "write test" and "make test pass" into separate tasks.
+A BEHAVIOR CHANGE task is the full TDD cycle. Do not split "write test" and
+"make test pass" into separate tasks. State its ordered lifecycle explicitly:
+RED, minimum GREEN, `$xp-review-test-refactoring` over the complete owning test
+scope, accepted test refactorings one mechanical step at a time with green
+proof after each, `$xp-review-production-refactoring`, then accepted production
+refactorings one mechanical step at a time with a second green proof. Record
+both review dispositions before completion.
 
 For BEHAVIOR CHANGE - CHANGE EXISTING, intentionally change the existing assertion or expectation to the new desired behavior first. Run the test and confirm RED, then make the minimum production change to pass.
 
@@ -84,13 +94,17 @@ For BEHAVIOR CHANGE - NEW TEST:
 
 - Name the new behavior in Given-When-Then format.
 - Include test file and test name.
-- End with a Refactor bullet describing cleanup after GREEN.
+- End with a Refactor bullet naming the complete post-GREEN test-review,
+  test-refactor, production-review, and production-refactor sequence and its
+  green proofs.
 
 For BEHAVIOR CHANGE - CHANGE EXISTING:
 
 - Describe the behavior change.
 - Include test file and test name being modified.
-- End with a Refactor bullet describing cleanup after GREEN.
+- End with a Refactor bullet naming the complete post-GREEN test-review,
+  test-refactor, production-review, and production-refactor sequence and its
+  green proofs.
 
 For REFACTOR:
 
@@ -100,6 +114,9 @@ For REFACTOR:
 - Name the existing test command or test case that proves behavior is preserved before and after the step.
 
 The final story task is a REFACTOR task: establish green, run
-`$xp-review-refactoring`, apply worthwhile findings one mechanical refactoring
-at a time, and run the named preservation tests after every change. If the
-review finds nothing worthwhile, record that result and leave the code alone.
+`$xp-review-test-refactoring`, resolve or explicitly disposition its findings
+with green proof after each accepted step, then run
+`$xp-review-production-refactoring`, resolve or explicitly disposition its
+findings with another green proof, and finally run the complete story suite. If
+either review finds nothing worthwhile, record that result and leave that code
+alone.

@@ -41,12 +41,19 @@ Every BEHAVIOR CHANGE task names the test file, test name, and Given-When-Then b
 
 For an existing behavior change, the task names the existing assertion or expectation to change first to create RED.
 
+Every BEHAVIOR CHANGE records the ordered lifecycle: RED, minimum GREEN,
+`$xp-review-test-refactoring` over the complete owning test scope, accepted test
+refactorings with green proof after each mechanical step,
+`$xp-review-production-refactoring`, accepted production refactorings with a
+second green proof, and both review dispositions before completion.
+
 Every REFACTOR task names the existing tests that prove behavior is preserved before and after the mechanical step.
 
-Every story ends with a final REFACTOR task that establishes green, runs
-`$xp-review-refactoring`, resolves worthwhile findings one mechanical step at a
-time, and reruns the relevant story test suite. A story is not `Completed`
-until this review-and-resolve task is complete.
+Every story ends with a final REFACTOR task that establishes green, repeats both
+specialist reviews over the complete story scope, resolves or explicitly
+dispositions worthwhile findings one mechanical step at a time, and reruns the
+relevant story test suite. A story is not `Completed` until this
+review-and-resolve task is complete.
 
 Use statuses consistently:
 

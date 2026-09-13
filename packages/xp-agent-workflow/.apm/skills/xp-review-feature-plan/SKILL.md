@@ -1,6 +1,6 @@
 ---
 name: xp-review-feature-plan
-description: Use when trying the packaged XP workflow to review an existing plan against code and XP rules. Validate work shape, task type, refactor rationale, status, and realistic story increments.
+description: Use this skill when reviewing an XP feature plan against code and planning rules. Validate work shape, task type, status, and the full RED, minimum GREEN, test-refactoring proof, then production-refactoring proof sequence for every behavior change. Do not implement the plan.
 ---
 
 # Review Feature Plan
@@ -21,16 +21,19 @@ description: Use when trying the packaged XP workflow to review an existing plan
 - Story increments are small and shippable.
 - Tasks are either REFACTOR or BEHAVIOR CHANGE.
 - BEHAVIOR CHANGE tasks name test file, test name, Given-When-Then behavior, and whether the task creates a new test or changes an existing assertion to create RED.
+- Every BEHAVIOR CHANGE states this ordered lifecycle: RED, minimum GREEN,
+  `$xp-review-test-refactoring` over the complete owning test scope, accepted
+  test refactorings with green proof after each mechanical step,
+  `$xp-review-production-refactoring`, accepted production refactorings with a
+  second green proof, then both review dispositions before completion.
 - REFACTOR tasks preserve behavior by naming existing tests that pass before and after the mechanical step.
 - REFACTOR tasks name the refactoring mechanic and why it makes a following behavior change easier.
 - The order makes the first useful behavior easy to test.
 - The plan uses existing code patterns where appropriate.
 - Every story ends with a final REFACTOR task that establishes green, invokes
-  `$xp-review-refactoring`, resolves worthwhile findings one mechanical step at
-  a time, and reruns the named preservation tests.
-- Every behavior-change task includes green-preserving cleanup of test code for
-  expressive business-readable Arrange-Act-Assert flow, followed by production
-  code for simple, self-documenting design.
+  both specialist reviewers over the complete story scope, resolves or
+  explicitly dispositions worthwhile findings one mechanical step at a time,
+  and reruns the named preservation tests.
 
 ## Outputs
 

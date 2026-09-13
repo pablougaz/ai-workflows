@@ -1,52 +1,81 @@
 ---
 name: xp-brainstorm-feature
-description: Use when trying the packaged XP workflow to clarify vague work before planning. Classify work size, separate business behavior from design/test approach when useful, and document decisions in a brainstorm file.
+description: Use this skill when clarifying vague feature work interactively before planning. Ask exactly one adaptive question per turn, persist actual answers and provisional conclusions, resume from saved state, and require explicit approval before planning. Do not synthesize an approved brainstorm without the conversation.
 argument-hint: '<feature-name>'
 ---
 
 # Feature Brainstorm Session
 
-Facilitate a feature brainstorming session for: **$ARGUMENTS:Feature name**.
+Clarify **$ARGUMENTS:Feature name** through a real conversation and persist its
+provenance in `brainstorm.md`. The artifact is a plan memento, not a substitute
+for asking the user.
 
-Create a `brainstorm.md` file in the feature folder, such as `./pensieve/1-Next/<feature-name>/brainstorm.md`, documenting the Q&A session and conclusions.
+## Start or resume
 
-First clarify the work shape. If the size is ambiguous, read `../xp-plan-feature/references/work-shapes.md`.
+1. Find the repository's planning folder and the feature's `brainstorm.md`.
+2. If the file exists, reload the brainstorm and resume from its persisted Q&A,
+   confirmed decisions, provisional conclusions, and open questions. Do not
+   restart the interview or repeat answered questions.
+3. If it does not exist, create a provisional brainstorm in the smallest
+   appropriate feature folder. Classify the work shape first; read
+   `../xp-plan-feature/references/work-shapes.md` when the size is ambiguous.
 
-## Process
+Use this durable structure:
 
-- Ask one question at a time.
-- Prefer simple yes/no questions when possible.
-- Use multiple choice with 3-5 options when exploring alternatives.
-- Build incrementally: use each answer to inform the next question.
-- Start by classifying the work as epic, feature, single-story feature, refactor-only story, or research spike.
-- Separate business behavior questions from design/test approach questions when both are needed.
-- Document continuously in `brainstorm.md`.
+```markdown
+# Feature Brainstorm: <name>
 
-## Work Shape Questions
+**Session status:** In Progress - not approved for planning.
 
-- "Is this one shippable behavior, several stories, or several features?"
-- "Does this need an epic with feature folders, or a feature with stories?"
-- "Is this a single-story feature with multiple tasks?"
-- "Is this refactor-only, or will it change observable behavior?"
-- "Are there unknowns that require a research spike before planning?"
+## Question and Answer Record
 
-## Business Behavior Questions
+1. **Question:** <the exact question asked>
+   **Answer:** <the user's actual answer>
 
-- "What is the first observable behavior the user or system should get?"
-- "What should be true after this behavior ships?"
-- "What edge case would make the behavior incomplete?"
+## Confirmed Decisions
 
-## Design And Test Approach Questions
+- <only what the user confirmed>
 
-- "What existing test should change, or what new test should be written first?"
-- "Does the design need a refactor before the first behavior change is easy?"
-- "Which boundary, dependency, or domain concept makes this hard to test today?"
+## Provisional Conclusions
 
-## Useful Questions
+- <clearly labeled inference still awaiting confirmation>
 
-- "Should the first behavior be: <specific behavior>?"
-- "Is this an important behavior: <specific behavior>?"
-- "Do we need this abstraction or interface for testability: <specific abstraction>?"
-- "Which approach works best: a) <option>, b) <option>, c) <option>?"
+## Open Questions
 
-End with concise conclusions that can drive `/xp-plan-feature`.
+- <the next unresolved decision>
+```
+
+Do not invent, reconstruct, or improve a user's answer. Record the real
+question and actual answer closely enough that a later reader can distinguish
+what the user said from what the agent inferred.
+
+## One conversational turn
+
+On each turn:
+
+1. Read the latest actual answer and persisted state.
+2. Update the Question and Answer Record.
+3. Move only explicitly confirmed facts into Confirmed Decisions.
+4. Keep deductions under Provisional Conclusions until the user confirms them.
+5. Choose the single highest-value unresolved decision.
+6. Ask exactly one adaptive question, then stop and wait for the user's answer.
+
+Prefer a simple yes/no question when it will resolve the decision. Otherwise
+offer two or three concrete alternatives or ask one focused open question.
+Never batch questions, append a second optional question, or answer on the
+user's behalf.
+
+Explore only what the feature needs: work shape, first observable behavior,
+completion and edge cases, and design or test pressure that changes the plan.
+Separate business behavior from implementation approach when both matter.
+
+## Complete the brainstorm
+
+When no material open question remains, ask exactly one final question: whether
+the user explicitly approves the brainstorm as complete and ready for planning.
+Stop and wait for that answer.
+
+Do not mark or treat the brainstorm as complete or approved without explicit
+approval. If approved, record the answer, change the session status to
+`Approved for planning`, and hand off to `$xp-plan-feature`. If not approved,
+record the response and continue with one next question on a later turn.

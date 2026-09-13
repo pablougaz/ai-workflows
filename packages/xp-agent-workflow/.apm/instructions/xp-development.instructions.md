@@ -23,10 +23,17 @@ For every behavior change:
 2. Run the targeted test and confirm RED.
 3. Write the minimum production code to pass.
 4. Run the targeted test and confirm GREEN.
-5. Refactor test code for expressive business behavior and a clear
-   Arrange-Act-Assert flow, then rerun the targeted tests and keep them green.
-6. Refactor production code into simple, clean, self-documenting units, then
-   rerun the targeted tests and keep them green.
+5. Run `$xp-review-test-refactoring` over the complete owning test scope.
+   Apply accepted test refactorings one mechanical step at a time and prove
+   green after each.
+6. Run `$xp-review-production-refactoring` over the production scope. Apply
+   accepted production refactorings one mechanical step at a time and prove
+   green again after each.
+7. Record both review dispositions before completing the behavior task.
+
+The required order is RED, minimum GREEN, `$xp-review-test-refactoring`, green
+proof, `$xp-review-production-refactoring`, and a second green proof. Do not
+collapse the two review stages.
 
 Never write production code for non-trivial behavior without a failing test driving it.
 
@@ -63,10 +70,10 @@ When changing existing behavior, RED usually means changing an existing assertio
 
 All tests must pass before final handoff or commit.
 
-After all story tasks are implemented and green, run
-`$xp-review-refactoring`. Resolve worthwhile findings one mechanical refactoring
-at a time with the relevant tests green before and after each change. Rerun the
-story test suite before completion.
+After all story tasks are implemented and green, repeat both specialist reviews
+over the complete story scope. Resolve or explicitly disposition worthwhile
+findings one mechanical refactoring at a time with the relevant tests green
+before and after each change. Rerun the story test suite before completion.
 
 ## Status Discipline
 

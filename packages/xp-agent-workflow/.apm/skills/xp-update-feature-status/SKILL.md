@@ -1,6 +1,6 @@
 ---
 name: xp-update-feature-status
-description: Use when trying the packaged XP workflow after implementation, review, test, or planning progress changes story/task/plan status. Reload the plan, update completed work, and advance the next item.
+description: Use this skill after verified XP implementation, review, test, or planning progress changes feature status. Reload persisted state and advance work only when required evidence exists. Do not complete a behavior task without both specialist refactoring dispositions and green proofs.
 argument-hint: '<feature-name>'
 ---
 
@@ -13,9 +13,14 @@ argument-hint: '<feature-name>'
 - Update the task status table in the story file.
 - Update the story status table in `plan.md` when a story is completed.
 - Before final handoff, verify the plan and story status match the work just completed.
-- A story cannot move to `Completed` until its final REFACTOR task has run
-  `$xp-review-refactoring`, resolved or explicitly dispositioned actionable
-  findings, and passed the relevant story test suite.
+- A BEHAVIOR CHANGE task cannot move to `Completed` until the test review from
+  `$xp-review-test-refactoring` has a resolved or explicitly recorded
+  Disposition and green proof after accepted test refactorings, followed by the
+  production review from `$xp-review-production-refactoring` with its resolved
+  or explicitly recorded Disposition and a second green proof after accepted
+  production refactorings.
+- A story cannot move to `Completed` until its final REFACTOR task repeats both
+  reviews over the story scope and the relevant story suite passes.
 
 Task and story statuses progress:
 
