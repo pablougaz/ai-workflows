@@ -9,6 +9,10 @@ STATUS_SKILL="$PACKAGE/.apm/skills/xp-update-feature-status/SKILL.md"
 XP_INSTRUCTIONS="$PACKAGE/.apm/instructions/xp-development.instructions.md"
 PENSIEVE_INSTRUCTIONS="$PACKAGE/.apm/instructions/pensieve-planning.instructions.md"
 OLD_SKILL="$PACKAGE/.apm/skills/xp-review-refactoring"
+PACKAGE_MANIFEST="$PACKAGE/apm.yml"
+README="$REPO_ROOT/README.md"
+USAGE="$REPO_ROOT/docs/workflow-usage.md"
+RELEASE="$REPO_ROOT/releases/xp-agent-workflow/xp-agent-workflow-0.4.0"
 
 fail() {
     echo "FAIL: $1" >&2
@@ -42,5 +46,16 @@ whole_file_matches 'cannot.*Completed.*test.*review.*Disposition.*green proof.*p
 if rg -q 'xp-review-refactoring' "$PACKAGE/.apm"; then
     fail "a package caller still references the obsolete combined reviewer"
 fi
+
+grep -q '^version: 0.4.0$' "$PACKAGE_MANIFEST" || fail "XP package version is not 0.4.0"
+grep -q '`xp-review-test-refactoring`' "$README" || fail "README omits the test reviewer"
+grep -q '`xp-review-production-refactoring`' "$README" || fail "README omits the production reviewer"
+grep -q '/xp-review-test-refactoring' "$USAGE" || fail "workflow usage omits the test reviewer"
+grep -q '/xp-review-production-refactoring' "$USAGE" || fail "workflow usage omits the production reviewer"
+[[ -f "$RELEASE/plugin.json" ]] || fail "XP 0.4.0 release bundle is missing"
+[[ -f "$RELEASE/skills/xp-review-test-refactoring/SKILL.md" ]] || fail "release omits the test reviewer"
+[[ -f "$RELEASE/skills/xp-review-production-refactoring/SKILL.md" ]] || fail "release omits the production reviewer"
+[[ ! -e "$RELEASE/skills/xp-review-refactoring" ]] || fail "release retains the combined reviewer"
+grep -q '"version": "0.4.0"' "$RELEASE/plugin.json" || fail "release metadata is not 0.4.0"
 
 echo "PASS: XP behavior changes use separate ordered refactoring gates"
