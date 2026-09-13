@@ -1,0 +1,4 @@
+interface:
+  display_name: "XP Review Production Refactoring"
+  short_description: "Review green production code for clean design"
+  default_prompt: "Use $xp-review-production-refactoring to review this green production scope for worthwhile behavior-preserving refactorings."
