@@ -35,6 +35,8 @@ for caller in "$PLAN_SKILL" "$PLAN_REVIEW_SKILL" "$XP_INSTRUCTIONS" "$PENSIEVE_I
     grep -q '\$xp-review-test-refactoring' "$caller" || fail "$caller does not invoke the test reviewer"
     grep -q '\$xp-review-production-refactoring' "$caller" || fail "$caller does not invoke the production reviewer"
     assert_ordered_lifecycle "$caller"
+    whole_file_matches 'mechanical.*complete owning specification.*all affected specifications.*broader.*(behavior suite|completion gate|final gate)' "$caller" ||
+        fail "$caller does not preserve the owning-spec, affected-specs, and broader-gate test cadence"
 done
 
 grep -q '\$xp-review-test-refactoring' "$STATUS_SKILL" || fail "status gate does not require the test reviewer"
