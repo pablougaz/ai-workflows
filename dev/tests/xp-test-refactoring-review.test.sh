@@ -40,6 +40,11 @@ grep -Eqi 'preservation proof' "$SKILL" || fail "findings lack preservation proo
 grep -Eqi 'Status.*Disposition|Disposition.*Status' "$SKILL" || fail "findings cannot be dispositioned"
 grep -Eqi 'no worthwhile refactoring' "$SKILL" || fail "clean tests cannot receive an explicit no-findings result"
 grep -Eqi 'do not review production|production.*out of scope' "$SKILL" || fail "test reviewer overlaps production review"
+whole_file_matches 'recent.*green proof.*same repository revision.*unchanged working.tree|same repository revision.*unchanged working.tree.*green proof' "$SKILL" || fail "safe reusable green evidence is undefined"
+whole_file_matches '(mutation|drift).*invalidates.*green proof|green proof.*invalidated.*(mutation|drift)' "$SKILL" || fail "repository changes do not invalidate reusable green evidence"
+whole_file_matches 'accepted.*refactor.*rerun|rerun.*after each.*refactor' "$SKILL" || fail "actual refactoring can reuse stale green evidence"
+grep -q '| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |' "$SKILL" || fail "findings template is missing"
+whole_file_matches 'No worthwhile refactoring.*Scope.*Green proof' "$SKILL" || fail "no-findings template is missing"
 
 node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$EVALS" || fail "test-refactoring evaluations are invalid JSON"
 
