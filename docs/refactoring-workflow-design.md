@@ -129,9 +129,9 @@ Skills substrate and use repository-provided deterministic tools.
 - Each mechanical test refactoring must start green and immediately rerun its
   complete owning specification. Finding completion runs all affected specs;
   commit and story boundaries run the broader behavior suite or final gate.
-- Executed blind comparisons on `gpt-5.6-luna` scored test review `0.5714`
-  with-skill versus `0.2857` without, and production review `0.6429` versus
-  `0.2857`. Both validation trigger sets reached `1.0` should-trigger and `0.0`
+- Executed blind comparisons on `gpt-5.6-luna` scored test review `0.6429`
+  with-skill versus `0.4286` without, and production review `0.7143` versus
+  `0.3571`. Both validation trigger sets reached `1.0` should-trigger and `0.0`
   near-miss-trigger rates. Raw responses and judgments are persisted in
   `dev/eval-results/xp-refactoring-0.4.0.json`.
 - A read-only pilot over Tradamatic's complete accepted-order-custody spec
