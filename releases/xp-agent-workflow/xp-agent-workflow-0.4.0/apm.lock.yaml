@@ -1,7 +1,7 @@
 pack:
   format: plugin
   target: minimal
-  packed_at: '2026-09-13T22:26:26.254091+00:00'
+  packed_at: '2026-09-13T22:29:16.775974+00:00'
   bundle_files:
     instructions/pensieve-planning.instructions.md: cbac59040b2b9954244cc9f7a8fa3e57d8420f9d66b6b2dc1fe76fbf5675daa1
     instructions/xp-development.instructions.md: 6add43edcd0476fdc72dab303146d59eee0658e5979df02404513c7f5975d96e
@@ -14,7 +14,7 @@ pack:
     skills/xp-review-feature-plan/SKILL.md: 15b7e3836d38558a45c8d06a1cd3424f53dc1be31f91c8e80d35570f530e4d9c
     skills/xp-review-production-refactoring/SKILL.md: 89c606ee317d97e5689b69258f38c6f901d07fa4729affa65a251e7d21de0337
     skills/xp-review-production-refactoring/agents/openai.yaml: 17a0a36a0234f02af60a9ce8e30dc177f1327a48e8208b57f3bcb64fae6402ff
-    skills/xp-review-test-refactoring/SKILL.md: db8557c1ff153a8bbaeb505a297a30c2c156670388f2af1ff0d89a7cceba426f
+    skills/xp-review-test-refactoring/SKILL.md: 1136ce03f85a47d5752600c8bc78c563aaca7e7a6be328218c60becfb85531f3
     skills/xp-review-test-refactoring/agents/openai.yaml: 2d396326adcd2e194de2ff59b44dd2d297b6eb30be4c89fd275d6724c7575d9a
     skills/xp-update-feature-status/SKILL.md: f6db98265b367d8cd6e8507283f9d8dd36d66a392e769c32ab59f9606a3ad7cd
 lockfile_version: '1'

@@ -106,8 +106,8 @@ Choose output mode by work shape, not a rigid finding-count threshold:
 - **DURABLE REPORT:** Use for a substantial pre-existing specification,
   multiple findings, coordination, later execution, or an auditable handoff.
   Persist under the active feature's organized `test-refactoring-reports/`
-  folder and link its owning story or task. If no active feature exists, create
-  the feature structure before the report.
+  folder and link its owning story or task. If no active feature or report
+  folder exists, require an explicit destination from the caller or return the report inline.
 
 Both modes are executable: bounded scope, green baseline, then ordered stable
 finding IDs (`TRF-01`, ...), with one mechanical step per finding. Include
