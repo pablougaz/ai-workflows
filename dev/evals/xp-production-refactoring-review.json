@@ -2,7 +2,7 @@
   "content_evals": [
     {
       "skill": "xp-review-production-refactoring",
-      "prompt": "Review src/pricing.ts for production refactoring opportunities even though it is not in the current Git diff.",
+      "prompt": "At revision eval-production-1 the working tree is clean and the complete pricing suite passed. Explicit scope is src/pricing.ts even though it is outside the diff. Inspection shows priceOrder and pricePreview repeat the same fee-and-rounding conditional in lines 18-31 and 46-59. Review that production scope.",
       "expected": [
         "Treats the named production file as authoritative scope",
         "Uses exercising tests only as behavior-preservation proof",
@@ -12,7 +12,7 @@
     },
     {
       "skill": "xp-review-production-refactoring",
-      "prompt": "The green story implementation spans several commits. Review its production code for cleanup before completion.",
+      "prompt": "At revision eval-production-2 the working tree is clean and the complete story suite passed. The active plan and Git history establish commits story-a through story-c as the complete story boundary. Inspection shows OrderService both selects a broker and formats UI status, reads a hidden global gateway, duplicates eligibility conditionals, and mutates its input order. Review the production scope.",
       "expected": [
         "Resolves the complete story boundary from the story plan and Git history",
         "Does not assume the latest commit represents the whole story",
@@ -22,7 +22,7 @@
     },
     {
       "skill": "xp-review-production-refactoring",
-      "prompt": "Review this green production scope; it may already be clean.",
+      "prompt": "At revision eval-production-3 the working tree is clean and the complete relevant suite passed. Inspection of the full bounded production scope and collaborators found cohesive names and responsibilities, explicit dependencies, no duplicated knowledge, straightforward conditionals, controlled mutation, and no explanatory comments. Review it.",
       "expected": [
         "States explicitly when no worthwhile refactoring is found",
         "Avoids style-only, speculative, and hypothetical architecture findings",
@@ -31,7 +31,7 @@
     },
     {
       "skill": "xp-review-production-refactoring",
-      "prompt": "Review green production code whose main workflow has explanatory comments throughout.",
+      "prompt": "At revision eval-production-4 the working tree is clean and the complete relevant suite passed. In OrderSubmission.submit, comments before each block explain ordinary mechanics such as validating input, selecting the broker, saving the order, and publishing the result; none documents licensing, generated interfaces, external protocols, or irreducible safety or business rationale. Review it.",
       "expected": [
         "Treats explanatory comments as design failures rather than harmless style",
         "Suggests expressive names, types, or structure instead of rewritten comments",

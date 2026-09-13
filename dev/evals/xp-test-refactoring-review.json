@@ -2,7 +2,7 @@
   "content_evals": [
     {
       "skill": "xp-review-test-refactoring",
-      "prompt": "Review createStory09ResponderApplicationFixture and its green tests for test-only refactoring opportunities.",
+      "prompt": "At revision eval-test-1 the working tree is clean and the complete owning suite passed. The full accepted-order-custody specification shows createStory09ResponderApplicationFixture assembling a registry, responder connection, authorization, account state, scheduler, reconciler, persistence substitutes, and result collectors before tests use it. Review that named helper and its tests.",
       "expected": [
         "Rejects Story09 as planning metadata rather than business language",
         "Flags the helper for mixing scenario intent, infrastructure assembly, lifecycle actions, and observation collection",
@@ -12,7 +12,7 @@
     },
     {
       "skill": "xp-review-test-refactoring",
-      "prompt": "Review this green 87-line persistence-failure test whose setup repeats broker identities, accounts, slugs, orders, opaque IDs, and raw call-count assertions.",
+      "prompt": "At revision eval-test-2 the working tree is clean and the complete owning suite passed. The reviewed 87-line persistence-failure test repeats stable broker identities, accounts, slugs, orders, FAK1-style opaque IDs, and raw call-count assertions; only the failure mode, retry action, retained trade, and no broker replay define the behavior. Review it.",
       "expected": [
         "Treats length as a review signal rather than a rigid failure threshold",
         "Prefers immutable business-named fixtures for stable incidental data",
@@ -22,7 +22,7 @@
     },
     {
       "skill": "xp-review-test-refactoring",
-      "prompt": "Review the complete green application-startup specification. Four peer nested beforeEach blocks reconstruct the same application fixture graph.",
+      "prompt": "At revision eval-test-3 the working tree is clean and the complete application-startup suite passed. Inspection of the whole specification found four peer nested beforeEach blocks reconstructing the same provider, UI spy, broker, coordinator, adapter, registry, and application baseline; each context changes only one startup condition. Review it.",
       "expected": [
         "Inspects the complete owning specification rather than only changed lines",
         "Detects duplicate fixture graphs across sibling contexts",
@@ -32,7 +32,7 @@
     },
     {
       "skill": "xp-review-test-refactoring",
-      "prompt": "Review a concise green test whose business name, Given-When-Then flow, action, and observable outcome are already clear.",
+      "prompt": "At revision eval-test-4 the working tree is clean and the complete owning suite passed. The full specification contains one concise test whose business name, Given-When-Then flow, consequential action, observable outcome, data, hooks, and helpers are already clear and non-duplicated. Review it.",
       "expected": [
         "States that no worthwhile refactoring exists",
         "Does not invent abstractions or style-only findings"
