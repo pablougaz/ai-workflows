@@ -1,0 +1,23 @@
+pack:
+  format: plugin
+  target: minimal
+  packed_at: '2026-09-13T21:35:46.807015+00:00'
+  bundle_files:
+    instructions/pensieve-planning.instructions.md: 5a0166acb023d0c1686cdd679d97b256234900430947a62532bd49535c157255
+    instructions/xp-development.instructions.md: ddecda3e8b836f8070ab59a7543d8f0e0646f09e2ec27701756ce4a403fa491f
+    plugin.json: 6fbe7634c6961183576fcb2931b5e2de95c49ba33d84adc102fc64022ea7ecc4
+    skills/xp-brainstorm-feature/SKILL.md: 1aaa9000af79703de9c4f60982c9c167aa3e63ff60071b5215fee9e35618f937
+    skills/xp-plan-feature/SKILL.md: eeb6514c898439907129ab9f8f8a8b912d0acd8a819c8c5951e866b70d76c1d1
+    skills/xp-plan-feature/references/design-for-change.md: ed48d6a1a0504a26ceb33d2806413bdc6417ce85dcbaf8f49a5fd5c0069fef68
+    skills/xp-plan-feature/references/refactoring-mechanics.md: 65e391a75c44329ccafeede96414f3331d16810a3fecf421717bab5e46eb3e5c
+    skills/xp-plan-feature/references/work-shapes.md: d8c9e430b0a1d6e2fe98b4fc94d47408875f6a9a26e2d92ad33d801c4d8f896b
+    skills/xp-review-feature-plan/SKILL.md: 4224f7c0d2ddc80191652593953f0d34c3788224dd868ffc6677d8ee24614798
+    skills/xp-review-production-refactoring/SKILL.md: 89c606ee317d97e5689b69258f38c6f901d07fa4729affa65a251e7d21de0337
+    skills/xp-review-production-refactoring/agents/openai.yaml: 17a0a36a0234f02af60a9ce8e30dc177f1327a48e8208b57f3bcb64fae6402ff
+    skills/xp-review-test-refactoring/SKILL.md: e0a5e19d31c95090e307f6c347218c0fd95f942b8c9c46eb1e0a1e2775e90fcb
+    skills/xp-review-test-refactoring/agents/openai.yaml: 2d396326adcd2e194de2ff59b44dd2d297b6eb30be4c89fd275d6724c7575d9a
+    skills/xp-update-feature-status/SKILL.md: f6db98265b367d8cd6e8507283f9d8dd36d66a392e769c32ab59f9606a3ad7cd
+lockfile_version: '1'
+generated_at: '2026-07-23T00:00:00+00:00'
+apm_version: 0.23.1
+dependencies: []

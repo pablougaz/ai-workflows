@@ -1,0 +1,114 @@
+---
+name: xp-review-test-refactoring
+description: Use this skill when reviewing green test code for behavior-preserving improvements to business readability, scenario structure, fixtures, duplication, hooks, test data, and assertions. Inspect the complete owning specification and report mechanical test-only refactorings. Do not review production design or implement behavior changes.
+---
+
+# Review Test Refactoring
+
+Review passing test code as executable business language. Produce an
+evidence-based test-only cleanup advisory. Do not review production design or
+implement behavior changes.
+
+## Resolve the test scope
+
+Explicit review scope wins over Git-derived scope.
+
+1. Accept named files, symbols, tasks, commits, or diff ranges as the starting
+   scope.
+2. Expand that starting point to the complete owning specification, including
+   its local helpers, fixtures, hooks, and test doubles, not only the changed
+   or diff lines: a new setup path may duplicate an existing one
+   elsewhere in the same specification.
+3. For story work, use the active story and Git history to establish the test
+   boundary. For other work without explicit scope, inspect staged and
+   unstaged changes, then identify the complete specifications they affect.
+4. Resolve repository state and test commands with tools. Do not assume a
+   language, runner, folder layout, planning convention, or command.
+
+If no bounded test scope can be established, stop and request one instead of
+reviewing the whole repository.
+
+## Establish observed green
+
+Discover the complete suite that exercises the bounded test scope and run it.
+A targeted test may help during a mechanical step, but it is not the review
+gate. Require an observed green suite before reviewing. If it fails, report
+the failures and stop; refactoring starts from behavior that already passes.
+
+## Read the business conversation
+
+A strong test lets a reader understand the business situation, consequential
+action, and observable outcome without opening helper implementations. Use
+Given-When-Then or Arrange-Act-Assert (AAA) as the readable ideal, not as a
+template enforced by comments or a rigid line limit.
+
+Review for these pressures:
+
+- Names describe business behavior and state. Reject planning identifiers such
+  as story, task, ticket, or feature numbers in executable test names, helper
+  names, and specification filenames.
+- One test tells one behavioral story. Length is a review signal, not a hard
+  threshold; a longer test may remain when inline detail makes the behavior
+  clearer.
+- Setup, action, and assertion stay at one consistent abstraction level.
+  Construction-heavy helpers that mix scenario intent, infrastructure
+  assembly, lifecycle actions, and observation collection need smaller,
+  intention-revealing extractions.
+- Consequential actions and observable assertions remain visible. Do not hide
+  the behavior behind a fluent mini-language or an opaque setup function.
+- Behavior-defining values remain visible in the example. Stable incidental
+  data may move into immutable business-named fixtures, builders, or defaults.
+- Magic values and repeated magic strings have business names when the reader
+  would otherwise have to reconcile them manually.
+- Assertions describe outcomes. Wrap raw calls, counters, or interaction
+  sequences only when a business-expressive assertion makes the proof clearer.
+- Duplication is weighed against clarity. Compare fixture construction across
+  the complete owning specification before introducing another setup path.
+
+## Review hooks and fixtures
+
+Prefer a fresh, safe common baseline near the top of the specification when
+sibling contexts repeatedly construct the same fixture graph. A top-level
+setup hook is useful only when it does not create shared mutable state or hide
+behavior-defining variation.
+
+Allow a nested hook such as `beforeEach` only when it expresses the delta or
+specialization from a clearly named parent context. A nested hook that rebuilds
+the common baseline is duplicate fixture construction, not contextual setup.
+
+Keep support close to its owning behavior area unless it is genuinely reused
+across independent specifications. Choose the narrowest honest abstraction:
+inert fixtures for stable example data, builders for readable variation, and
+fakes, stubs, or spies according to the behavior they provide.
+
+## Keep refactoring mechanical
+
+Do not disguise a behavior change, new assertion, or missing example as test
+cleanup. Report behavior gaps separately as out of scope.
+
+Recommend one small mechanical refactoring at a time, such as Rename, Extract
+Function, Extract Fixture, Introduce Builder, Move Setup, Inline Helper, Split
+Test, or Replace Magic Value with Named Constant. Every accepted step starts
+green and reruns the relevant proof immediately. After each step, review the
+updated bounded specification again until no worthwhile finding remains or the
+remaining exceptions have explicit rationale.
+
+## Report findings
+
+Report only changes whose readability or maintainability value exceeds their
+cost. Avoid speculative, formatting-only, and preference-only findings.
+
+For every finding include:
+
+- Stable finding ID, such as `TRF-01`.
+- Priority: `Must` blocks completion; `Should` requires a fix or written
+  deferral; `Consider` is optional and non-blocking.
+- Location: file and the narrowest useful test, helper, hook, or line.
+- Evidence: the concrete readability problem and how it obscures behavior.
+- Mechanical refactoring: name the smallest operation.
+- Preservation proof: the existing command or test to run before and after.
+- Status and Disposition: start `Open`; record `Resolved`, `Deferred`, or
+  `Rejected` with the result or rationale.
+
+State explicitly when no worthwhile refactoring exists. Do not invent a
+finding merely because a test is long or does not match a preferred style.

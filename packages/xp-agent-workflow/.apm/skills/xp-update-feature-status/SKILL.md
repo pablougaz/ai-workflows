@@ -1,7 +1,6 @@
 ---
 name: xp-update-feature-status
 description: Use this skill after verified XP implementation, review, test, or planning progress changes feature status. Reload persisted state and advance work only when required evidence exists. Do not complete a behavior task without both specialist refactoring dispositions and green proofs.
-argument-hint: '<feature-name>'
 ---
 
 # Update Feature Status

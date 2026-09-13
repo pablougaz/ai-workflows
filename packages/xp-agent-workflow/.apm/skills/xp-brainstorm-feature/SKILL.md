@@ -1,7 +1,6 @@
 ---
 name: xp-brainstorm-feature
 description: Use this skill when clarifying vague feature work interactively before planning. Ask exactly one adaptive question per turn, persist actual answers and provisional conclusions, resume from saved state, and require explicit approval before planning. Do not synthesize an approved brainstorm without the conversation.
-argument-hint: '<feature-name>'
 ---
 
 # Feature Brainstorm Session

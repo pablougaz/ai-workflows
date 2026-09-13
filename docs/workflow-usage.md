@@ -11,7 +11,8 @@ Use these commands to try the packaged workflow:
 /xp-brainstorm-feature
 /xp-plan-feature
 /xp-review-feature-plan
-/xp-review-refactoring
+/xp-review-test-refactoring
+/xp-review-production-refactoring
 /xp-update-feature-status
 ```
 
@@ -48,15 +49,17 @@ flowchart TD
     TaskType --> Refactor["REFACTOR"]
     Behavior --> Red["RED: new test or changed existing assertion"]
     Red --> Green["GREEN: minimum code"]
-    Green --> TestCleanup["Refactor tests: expressive behavior and AAA"]
-    TestCleanup --> CodeCleanup["Refactor production: simple self-documenting code"]
+    Green --> TestReview["/xp-review-test-refactoring"]
+    TestReview --> TestCleanup["Apply test refactors; prove green after each"]
+    TestCleanup --> ProductionReview["/xp-review-production-refactoring"]
+    ProductionReview --> CodeCleanup["Apply production refactors; prove green after each"]
     Refactor --> Preserve["Existing tests pass before and after"]
     CodeCleanup --> Status["/xp-update-feature-status"]
     Preserve --> Status
     Status --> More{"More implementation tasks?"}
     More -->|Yes| Next["Advance next task"]
-    More -->|No| FinalReview["/xp-review-refactoring"]
-    FinalReview --> Resolve["Resolve worthwhile findings while green"]
+    More -->|No| FinalReview["Repeat both specialist reviews over story scope"]
+    FinalReview --> Resolve["Resolve or disposition findings while green"]
     Resolve --> Complete["Complete story"]
 ```
 
@@ -77,13 +80,17 @@ Task type answers "what kind of step is this?"
 
 Tasks live in the story markdown file, in the story's task table and task detail sections. The workflow does not create separate task files.
 
-After every behavior change reaches green, clean up test code first for
-business-readable Arrange-Act-Assert flow, then production code for simple,
-self-documenting design. Rerun targeted tests after each refactoring step.
+After every behavior change reaches minimum GREEN, run
+`/xp-review-test-refactoring` over the complete owning specification. Apply
+accepted test refactorings one mechanical step at a time and prove green after
+each. Then run `/xp-review-production-refactoring`, apply accepted production
+refactorings one mechanical step at a time, and prove green again after each.
+Record both review dispositions before completing the task.
 
-Every story ends with a REFACTOR task that runs
-`/xp-review-refactoring`, resolves worthwhile findings one mechanical change at
-a time, and reruns the relevant story suite before completion.
+Every story ends with a REFACTOR task that repeats both specialist reviews over
+the complete story scope, resolves or explicitly dispositions worthwhile
+findings one mechanical change at a time, and reruns the relevant story suite
+before completion.
 
 ## Package Boundary
 

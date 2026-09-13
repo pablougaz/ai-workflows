@@ -1,7 +1,6 @@
 ---
 name: xp-plan-feature
 description: Use this skill when turning an approved feature brainstorm or an explicit small request into an XP plan. Classify work shape, create the smallest useful structure, and require RED, minimum GREEN, test refactoring with green proof, then production refactoring with green proof for every behavior change. Do not implement the plan.
-argument-hint: '<feature-name>'
 ---
 
 # Feature Planning
