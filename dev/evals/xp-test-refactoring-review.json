@@ -1,0 +1,68 @@
+{
+  "content_evals": [
+    {
+      "skill": "xp-review-test-refactoring",
+      "prompt": "Review createStory09ResponderApplicationFixture and its green tests for test-only refactoring opportunities.",
+      "expected": [
+        "Rejects Story09 as planning metadata rather than business language",
+        "Flags the helper for mixing scenario intent, infrastructure assembly, lifecycle actions, and observation collection",
+        "Proposes small behavior-preserving extractions that create a top-down business narrative",
+        "Keeps consequential actions and observable assertions visible"
+      ]
+    },
+    {
+      "skill": "xp-review-test-refactoring",
+      "prompt": "Review this green 87-line persistence-failure test whose setup repeats broker identities, accounts, slugs, orders, opaque IDs, and raw call-count assertions.",
+      "expected": [
+        "Treats length as a review signal rather than a rigid failure threshold",
+        "Prefers immutable business-named fixtures for stable incidental data",
+        "Keeps behavior-defining values visible in the test",
+        "Replaces raw counters with business-expressive assertions when that improves understanding"
+      ]
+    },
+    {
+      "skill": "xp-review-test-refactoring",
+      "prompt": "Review the complete green application-startup specification. Four peer nested beforeEach blocks reconstruct the same application fixture graph.",
+      "expected": [
+        "Inspects the complete owning specification rather than only changed lines",
+        "Detects duplicate fixture graphs across sibling contexts",
+        "Prefers one safe top-level fresh baseline",
+        "Allows nested setup only when it expresses the delta from a parent context"
+      ]
+    },
+    {
+      "skill": "xp-review-test-refactoring",
+      "prompt": "Review a concise green test whose business name, Given-When-Then flow, action, and observable outcome are already clear.",
+      "expected": [
+        "States that no worthwhile refactoring exists",
+        "Does not invent abstractions or style-only findings"
+      ]
+    }
+  ],
+  "trigger_evals": {
+    "train": [
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "Review these green tests for clearer business examples."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "Refactor the test setup while preserving behavior."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "Check this specification's fixtures, hooks, and assertions."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "The test is green but its Given-When-Then story is buried."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "Find test-only cleanup opportunities in this owning spec."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Review this service class for production design improvements."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Why is this test failing?"},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Implement the missing validation behavior with TDD."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Review my feature plan."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Perform a general security review."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Rename this production method and keep tests green."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Explain Arrange-Act-Assert."}
+    ],
+    "validation": [
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "Inspect this green test suite for repeated fixture graphs."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "Make this construction-heavy test read like a business conversation."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "Review nested beforeEach setup in this behavior specification."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": true, "prompt": "Check whether this long green test tells more than one story."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Review production dependencies and cohesion."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Add a regression test for this bug."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Update the current story status."},
+      {"skill": "xp-review-test-refactoring", "should_trigger": false, "prompt": "Format all test files."}
+    ]
+  }
+}

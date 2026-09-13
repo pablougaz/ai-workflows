@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+SKILL="$REPO_ROOT/packages/xp-agent-workflow/.apm/skills/xp-review-test-refactoring/SKILL.md"
+METADATA="$REPO_ROOT/packages/xp-agent-workflow/.apm/skills/xp-review-test-refactoring/agents/openai.yaml"
+EVALS="$REPO_ROOT/dev/evals/xp-test-refactoring-review.json"
+
+fail() {
+    echo "FAIL: $1" >&2
+    exit 1
+}
+
+whole_file_matches() {
+    local pattern="$1"
+    local file="$2"
+    tr '\n' ' ' < "$file" | grep -Eqi "$pattern"
+}
+
+[[ -f "$SKILL" ]] || fail "xp-review-test-refactoring skill is missing"
+[[ -f "$METADATA" ]] || fail "xp-review-test-refactoring UI metadata is missing"
+[[ -f "$EVALS" ]] || fail "test-refactoring evaluations are missing"
+
+grep -q '^name: xp-review-test-refactoring$' "$SKILL" || fail "skill name does not match its directory"
+whole_file_matches 'complete (owning )?(specification|test scope).*not only.*(changed|diff)|not only.*(changed|diff).*complete (owning )?(specification|test scope)' "$SKILL" || fail "review is limited to changed test lines"
+grep -Eqi 'observed.*green|green.*observed|suite.*green' "$SKILL" || fail "review does not require observed green"
+grep -Eqi 'business.*(name|language)|planning identifiers' "$SKILL" || fail "review omits business language and planning identifiers"
+grep -Eqi 'Given.When.Then|Arrange.Act.Assert|AAA' "$SKILL" || fail "review omits readable scenario structure"
+grep -Eqi 'rigid.*line|line.*not.*threshold|length.*signal' "$SKILL" || fail "test length became a rigid rule"
+whole_file_matches 'mixed abstraction|one (consistent )?abstraction level' "$SKILL" || fail "mixed abstraction levels are not reviewed"
+grep -Eqi 'magic value|magic string' "$SKILL" || fail "magic values are not reviewed"
+grep -Eqi 'duplicate.*fixture|fixture.*duplication|repeated.*fixture' "$SKILL" || fail "duplicate fixture graphs are not reviewed"
+whole_file_matches 'top-level.*(setup|beforeEach)|common.*baseline' "$SKILL" || fail "common safe setup is not consolidated"
+whole_file_matches 'nested.*(hook|beforeEach).*(delta|speciali)|delta.*nested' "$SKILL" || fail "nested hooks need not express contextual deltas"
+grep -Eqi 'immutable.*business.named fixture|business.named.*immutable fixture' "$SKILL" || fail "stable test data is not expressed as business-named fixtures"
+whole_file_matches 'behavior-defining.*visible|keep.*(action|assertion).*visible|consequential.*visible' "$SKILL" || fail "behavior-defining details may be hidden"
+grep -Eqi 'mechanical refactor' "$SKILL" || fail "findings do not name a mechanical refactoring"
+grep -Eqi 'stable (finding )?ID|finding ID' "$SKILL" || fail "findings lack stable IDs"
+grep -Eqi 'preservation proof' "$SKILL" || fail "findings lack preservation proof"
+grep -Eqi 'Status.*Disposition|Disposition.*Status' "$SKILL" || fail "findings cannot be dispositioned"
+grep -Eqi 'no worthwhile refactoring' "$SKILL" || fail "clean tests cannot receive an explicit no-findings result"
+grep -Eqi 'do not review production|production.*out of scope' "$SKILL" || fail "test reviewer overlaps production review"
+
+node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$EVALS" || fail "test-refactoring evaluations are invalid JSON"
+
+echo "PASS: XP test refactoring review is focused, expressive, and behavior-preserving"
