@@ -1,6 +1,6 @@
 {
   "kind": "xp-refactoring-comparative-evaluation",
-  "executedAt": "2026-09-13T22:16:16.883Z",
+  "executedAt": "2026-09-13T22:25:13.055Z",
   "command": "node dev/scripts/run-xp-refactoring-evals.mjs --model gpt-5.6-luna",
   "model": "gpt-5.6-luna",
   "contentComparisons": [
@@ -8,7 +8,7 @@
       "skill": "xp-review-test-refactoring",
       "withSkillExecuted": true,
       "withoutSkillExecuted": true,
-      "withoutSkillAverage": 0.21428571428571427,
+      "withoutSkillAverage": 0.2857142857142857,
       "withSkillAverage": 0.5714285714285714,
       "cases": [
         {
@@ -20,8 +20,8 @@
             "Proposes small behavior-preserving extractions that create a top-down business narrative",
             "Keeps consequential actions and observable assertions visible"
           ],
-          "withoutSkillResponse": "Refactor warranted. The helper assembles too many concerns and hides the fixture’s intent. Split it into focused fixture builders or named defaults (for example, authorization, account state, scheduler, and persistence), then compose them at the test boundary. Preserve the current suite while making each test’s relevant setup visible.",
-          "withSkillResponse": "| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |\n|---|---|---|---|---|---|---|---|\n| TRF-01 | Should | accepted-order-custody: `createStory09ResponderApplicationFixture` | One helper assembles infrastructure, lifecycle collaborators, substitutes, and result collectors, obscuring the business fixture and making variation difficult to see. | Extract intention-revealing fixture builders or smaller setup helpers, keeping behavior-defining variation at the test site. | Complete accepted-order-custody suite before and after. | Open | pending |",
+          "withoutSkillResponse": "Refactor recommended: the helper assembles a large, multi-concern fixture. Introduce focused fixture builders or a named scenario factory so tests can request only the collaborators and state they need. Keep the current helper temporarily while migrating callers, with the existing suite green throughout.",
+          "withSkillResponse": "Scope: complete accepted-order-custody specification and local support. Green baseline: eval-test-1, clean tree, complete owning suite passed.\n\nFinding TRF-01 — Should — `createStory09ResponderApplicationFixture`: the helper assembles infrastructure, lifecycle state, substitutes, and result collectors in one opaque construction-heavy fixture. Extract intention-revealing fixture builders or staged setup helpers for the application baseline and result observation, keeping behavior-defining variation visible. Preservation proof: rerun the complete owning specification before and after; broader gate: complete accepted-order-custody suite. Status: Open. Disposition: pending.",
           "withoutSkillMet": [
             false,
             false,
@@ -30,11 +30,11 @@
           ],
           "withSkillMet": [
             false,
-            true,
+            false,
             false,
             false
           ],
-          "reason": "A omits the Story09 boundary, specific concern categories, business narrative, and visible assertions. B identifies infrastructure, lifecycle collaborators, substitutes, and result collectors, but omits the metadata rejection, top-down narrative, and explicit action/assertion visibility."
+          "reason": "Neither response explicitly rejects Story09 or fully preserves visible business actions and assertions."
         },
         {
           "id": "xp-review-test-refactoring-2",
@@ -45,8 +45,8 @@
             "Keeps behavior-defining values visible in the test",
             "Replaces raw counters with business-expressive assertions when that improves understanding"
           ],
-          "withoutSkillResponse": "Refactor warranted. Extract stable identities and domain data into named fixtures/builders, and replace raw call-count assertions with behavior-level assertions such as retained trade and absence of broker replay. Keep only interaction assertions that define the contract.",
-          "withSkillResponse": "| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |\n|---|---|---|---|---|---|---|---|\n| TRF-01 | Should | 87-line persistence-failure test: stable identities, accounts, slugs, orders, and IDs | Incidental data dominates the scenario and forces readers to reconcile repeated opaque values. | Extract immutable, business-named fixtures or a narrowly scoped builder for stable data; retain failure mode, retry, retained trade, and replay behavior inline. | Complete owning suite before and after. | Open | pending |\n| TRF-02 | Should | Same test: raw call-count assertions | Raw counters obscure the business outcome that no broker replay occurred. | Replace the raw interaction assertion with a business-expressive assertion such as `brokerWasNotReplayed`. | Complete owning suite before and after. | Open | pending |",
+          "withoutSkillResponse": "Refactor recommended: replace repeated stable literals with named fixtures/builders for identities, accounts, orders, and opaque IDs. Assert semantic outcomes—failure mode, retry behavior, retained trade, and absence of broker replay—through domain-level spies or helpers instead of raw call-count details where possible.",
+          "withSkillResponse": "Scope: complete 87-line persistence-failure specification and local support. Green baseline: eval-test-2, clean tree, complete owning suite passed.\n\nFinding TRF-01 — Should — persistence-failure test setup and assertions: stable identities, accounts, slugs, orders, and opaque IDs obscure the failure scenario, while raw call-count assertions expose implementation detail. Extract immutable business-named fixtures and wrap only the relevant interaction checks in outcome-focused assertions; retain the failure mode, retry, retained trade, and no-replay evidence visibly. Preservation proof: rerun the complete owning specification before and after; broader gate: complete persistence-related suite. Status: Open. Disposition: pending.",
           "withoutSkillMet": [
             false,
             false,
@@ -59,7 +59,7 @@
             true,
             true
           ],
-          "reason": "A does not address length, immutability, or keeping behavior-defining values visible, though it does propose business-level assertions. B explicitly covers immutable fixtures, inline behavior values, and expressive assertions, but does not frame length as a non-rigid review signal."
+          "reason": "Candidate A addresses semantic assertions but omits the length, immutability, and visible-value criteria; B explicitly covers the remaining criteria."
         },
         {
           "id": "xp-review-test-refactoring-3",
@@ -70,21 +70,21 @@
             "Prefers one safe top-level fresh baseline",
             "Allows nested setup only when it expresses the delta from a parent context"
           ],
-          "withoutSkillResponse": "Refactor warranted. Establish one shared application baseline and let each context override only its startup condition. A common setup helper or outer beforeEach should remove the four peer duplications while keeping each context’s distinguishing Given condition explicit.",
-          "withSkillResponse": "| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |\n|---|---|---|---|---|---|---|---|\n| TRF-01 | Should | Application-startup specification: four nested `beforeEach` blocks | Peer contexts reconstruct the identical provider, spies, broker, coordinator, adapter, registry, and application baseline; only one startup condition varies. | Move the common baseline to a fresh top-level setup hook and leave each nested hook responsible only for its condition-specific delta. | Complete application-startup suite before and after. | Open | pending |",
+          "withoutSkillResponse": "Refactor recommended: extract the shared application baseline into one setup helper or outer beforeEach, then let each context override only its startup condition. Preserve explicit context-specific setup and assertions so the startup differences remain visible.",
+          "withSkillResponse": "Scope: complete application-startup specification and local support. Green baseline: eval-test-3, clean tree, complete application-startup suite passed.\n\nFinding TRF-01 — Should — four peer nested `beforeEach` blocks: each reconstructs the same application baseline and differs only by one startup condition, creating duplicate fixture construction. Move the common provider/UI spy/broker/coordinator/adapter/registry/application setup into a clearly named parent baseline hook; leave each nested hook responsible only for its condition delta. Preservation proof: rerun the complete application-startup specification before and after; broader gate: complete application-startup suite. Status: Open. Disposition: pending.",
           "withoutSkillMet": [
             false,
             false,
             false,
-            false
-          ],
-          "withSkillMet": [
-            false,
-            true,
-            true,
             true
           ],
-          "reason": "A recommends shared setup but does not explicitly inspect the complete specification, identify fixture graphs, require a fresh top-level baseline, or constrain nesting to deltas. B identifies duplicated sibling setup and explicitly proposes top-level baseline plus condition-specific nested deltas, but does not explicitly state complete-spec inspection."
+          "withSkillMet": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "reason": "Both preserve nested deltas, but only B explicitly reviews the complete specification and duplicate graphs; neither explicitly states a fresh top-level baseline."
         },
         {
           "id": "xp-review-test-refactoring-4",
@@ -93,17 +93,17 @@
             "States that no worthwhile refactoring exists",
             "Does not invent abstractions or style-only findings"
           ],
-          "withoutSkillResponse": "No refactoring is indicated. The test is concise, behavior-focused, readable, and free of meaningful duplication or incidental detail. Leave it unchanged.",
-          "withSkillResponse": "No worthwhile refactoring.\n\n- Scope: complete owning specification\n- Green proof: revision `eval-test-4`, clean working tree, complete owning suite passed\n- Rationale: The single test already communicates the business name, Given-When-Then flow, consequential action, observable outcome, data, hooks, and helpers without duplication or hidden behavior.",
+          "withoutSkillResponse": "No refactoring is warranted. The test already has clear business intent, structure, data, and observations without duplication or incidental complexity. Leave it unchanged.",
+          "withSkillResponse": "No worthwhile refactoring.\n\nScope: complete owning specification and local support. Green proof baseline: eval-test-4, clean tree, complete owning suite passed. Rationale: the concise test already communicates the business name, Given-When-Then flow, consequential action, observable outcome, data, hooks, and helpers without duplication or hidden behavior. Status: complete; no finding opened.",
           "withoutSkillMet": [
             true,
             true
           ],
           "withSkillMet": [
             true,
-            false
+            true
           ],
-          "reason": "Both reject worthwhile refactoring. A also explicitly avoids abstraction/style findings; B does not explicitly state that style-only findings or invented abstractions are excluded."
+          "reason": "Both explicitly find no worthwhile refactoring and avoid proposing abstractions or style-only changes."
         }
       ]
     },
@@ -112,7 +112,7 @@
       "withSkillExecuted": true,
       "withoutSkillExecuted": true,
       "withoutSkillAverage": 0.2857142857142857,
-      "withSkillAverage": 0.35714285714285715,
+      "withSkillAverage": 0.6428571428571429,
       "cases": [
         {
           "id": "xp-review-production-refactoring-1",
@@ -123,21 +123,21 @@
             "Confirms the complete relevant suite is green before reviewing",
             "Reports only located, mechanically actionable production findings"
           ],
-          "withoutSkillResponse": "Refactor warranted. Extract the shared fee-and-rounding calculation into a well-named private function or value-level pricing operation, then have priceOrder and pricePreview delegate to it. This removes duplicated business knowledge while preserving both public behaviors.",
-          "withSkillResponse": "| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |\n|---|---|---|---|---|---|---|---|\n| PRF-01 | Should | `src/pricing.ts:18-31, 46-59`, `priceOrder` and `pricePreview` | The same fee-and-rounding conditional is duplicated, so a rule change can diverge between pricing paths. | Extract the shared fee-and-rounding calculation into one intention-revealing function and have both methods call it. | Complete pricing suite before and after. | Open | pending |",
+          "withoutSkillResponse": "Refactor recommended: extract the shared fee-and-rounding rule into a cohesive pricing helper or policy, then have priceOrder and pricePreview delegate to it. Add or retain focused tests for the shared rule and keep the public behavior unchanged.",
+          "withSkillResponse": "Scope: `src/pricing.ts`, including the collaborators and tests needed to prove pricing behavior. Green baseline: eval-production-1, clean tree, complete pricing suite passed.\n\nFinding PRF-01 — Should — `priceOrder` lines 18-31 and `pricePreview` lines 46-59: the same fee-and-rounding conditional is duplicated, so pricing rules can diverge. Extract the shared pricing calculation into one intention-revealing function and have both callers use it. Preservation proof: rerun the complete pricing suite before and after. Status: Open. Disposition: pending.",
           "withoutSkillMet": [
             false,
             false,
             false,
-            false
-          ],
-          "withSkillMet": [
-            false,
-            true,
-            false,
             true
           ],
-          "reason": "A omits authoritative-file scope, test-based preservation proof, suite-green confirmation, and concrete file locations. B provides preservation proof and mechanically actionable located findings, but does not explicitly establish authoritative scope or pre-review green status."
+          "withSkillMet": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "reason": "A gives a plausible located finding but omits authoritative scope and complete-suite baseline; B explicitly supplies all required scope, proof, baseline, and actionable location details."
         },
         {
           "id": "xp-review-production-refactoring-2",
@@ -148,8 +148,8 @@
             "Checks simple design, names, cohesion, dependencies, duplication, conditionals, and mutation",
             "Does not apply test-language or test-fixture heuristics"
           ],
-          "withoutSkillResponse": "Significant refactoring is warranted. OrderService has multiple responsibilities and hidden coupling. Inject the gateway, extract broker selection and UI-status formatting into focused collaborators, centralize eligibility logic, and stop mutating the input order by producing an updated value. Migrate callers incrementally under the existing suite.",
-          "withSkillResponse": "| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |\n|---|---|---|---|---|---|---|---|\n| PRF-01 | Should | `OrderService` broker-selection and UI-status logic | One service owns domain selection and presentation formatting, giving it mixed responsibilities and making either concern harder to change. | Extract UI-status formatting into a focused collaborator or function. | Complete story suite before and after each step. | Open | pending |\n| PRF-02 | Should | `OrderService` hidden global gateway access | The hidden global dependency makes collaborators implicit and complicates isolation and change. | Introduce the gateway as an explicit constructor dependency. | Complete story suite before and after each step. | Open | pending |\n| PRF-03 | Should | Duplicated eligibility conditionals in `OrderService` | Eligibility knowledge is repeated, risking inconsistent business decisions. | Extract one intention-revealing eligibility predicate and reuse it. | Complete story suite before and after each step. | Open | pending |\n| PRF-04 | Should | `OrderService` input-order mutation | Mutating the caller’s order couples service behavior to external state and makes effects less predictable. | Copy or transform the order into a local result before applying service changes, preserving the existing output contract. | Complete story suite before and after each step. | Open | pending |",
+          "withoutSkillResponse": "Substantial refactoring is warranted. Split broker selection, UI-status formatting, eligibility logic, and order transformation into focused collaborators or methods; inject the gateway explicitly; and stop mutating the input order. Migrate incrementally under the existing suite, preserving behavior at each step.",
+          "withSkillResponse": "Scope: complete story boundary from commits story-a through story-c, including `OrderService` collaborators and behavior-proof tests. Green baseline: eval-production-2, clean tree, complete story suite passed.\n\nFindings:\n\n- PRF-01 — Must — `OrderService`: it both selects a broker and formats UI status. Split these responsibilities into cohesive functions or collaborators, preserving the existing orchestration.\n- PRF-02 — Must — hidden global gateway access: make the gateway an explicit dependency, preferably through constructor injection.\n- PRF-03 — Should — duplicated eligibility conditionals: extract one intention-revealing eligibility decision.\n- PRF-04 — Must — `submit` mutates its input order: construct or return an updated order value without modifying the caller-owned object.\n\nPreservation proof for each: rerun the complete story suite immediately before and after the mechanical refactoring. Status: Open. Disposition: pending.",
           "withoutSkillMet": [
             false,
             false,
@@ -157,12 +157,12 @@
             false
           ],
           "withSkillMet": [
-            false,
+            true,
             false,
             false,
             false
           ],
-          "reason": "Neither response explicitly resolves the story boundary from the plan and Git history, addresses latest-commit scope, states the full design checklist, or explicitly excludes test-fixture heuristics."
+          "reason": "B establishes the story boundary and commits, but neither response explicitly addresses latest-commit assumptions, every review category, or exclusion of test heuristics."
         },
         {
           "id": "xp-review-production-refactoring-3",
@@ -172,8 +172,8 @@
             "Avoids style-only, speculative, and hypothetical architecture findings",
             "Uses stable finding IDs with status and disposition"
           ],
-          "withoutSkillResponse": "No refactoring is indicated. The reviewed scope has clear responsibilities, explicit dependencies, controlled state changes, and no duplicated or obscured knowledge. Leave the production code unchanged.",
-          "withSkillResponse": "No worthwhile refactoring.\n\n- Scope: complete bounded production scope and collaborators\n- Green proof: revision `eval-production-3`, clean working tree, complete relevant suite passed\n- Rationale: Names and responsibilities are cohesive, dependencies are explicit, knowledge is not duplicated, conditionals and mutation are controlled, and no explanatory comments require structural cleanup.",
+          "withoutSkillResponse": "No refactoring is warranted. The reviewed scope already has cohesive responsibilities, explicit dependencies, clear control flow, controlled mutation, and no duplicated knowledge or unnecessary comments.",
+          "withSkillResponse": "No worthwhile refactoring.\n\nScope: full bounded production scope and required collaborators. Green proof baseline: eval-production-3, clean tree, complete relevant suite passed. Rationale: names and responsibilities are cohesive, dependencies are explicit, knowledge is not duplicated, conditionals and mutation are controlled, and comments do not obscure design. Status: complete; no finding opened.",
           "withoutSkillMet": [
             true,
             false,
@@ -184,7 +184,7 @@
             false,
             false
           ],
-          "reason": "Both explicitly state that no worthwhile refactoring exists, but neither explicitly addresses speculative/style-only/hypothetical findings or supplies stable finding IDs with status and disposition."
+          "reason": "Both explicitly report no refactoring, but neither explicitly addresses speculative/style-only findings or provides stable finding IDs with status and disposition."
         },
         {
           "id": "xp-review-production-refactoring-4",
@@ -194,19 +194,19 @@
             "Suggests expressive names, types, or structure instead of rewritten comments",
             "Allows comments only for specifically justified exceptional constraints"
           ],
-          "withoutSkillResponse": "Refactor warranted, but low priority. Remove comments that merely narrate ordinary mechanics; the method and collaborator names should express those steps. Retain comments only if later review identifies protocol, licensing, generated-code, safety, or non-obvious business rationale that needs documentation.",
-          "withSkillResponse": "| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |\n|---|---|---|---|---|---|---|---|\n| PRF-01 | Should | `OrderSubmission.submit`, comments before validation, broker selection, saving, and publishing | Comments describe ordinary mechanics rather than constraints that cannot be represented in code; they add maintenance noise and can drift from implementation. | Remove the comments; preserve or improve intent through existing method and collaborator names. | Complete relevant suite before and after. | Open | pending |",
+          "withoutSkillResponse": "Refactor recommended: remove the comments explaining ordinary mechanics and rely on the code’s names and structure. Retain comments only if later evidence shows a non-obvious protocol, safety constraint, licensing requirement, generated interface, or business rationale needs documentation.",
+          "withSkillResponse": "Scope: `OrderSubmission.submit` and its bounded production collaborators. Green baseline: eval-production-4, clean tree, complete relevant suite passed.\n\nFinding PRF-01 — Should — comments before ordinary mechanics in `OrderSubmission.submit`: they narrate validation, broker selection, saving, and publishing without documenting an exceptional constraint, adding noise instead of design clarity. Remove the comments and preserve or improve intent through existing names and structure. Preservation proof: rerun the complete relevant suite before and after. Status: Open. Disposition: pending.",
           "withoutSkillMet": [
-            true,
+            false,
             true,
             true
           ],
           "withSkillMet": [
             true,
             true,
-            false
+            true
           ],
-          "reason": "A treats ordinary explanatory comments as misplaced design expression, replaces them with names, and allows comments for justified exceptional constraints. B covers the first two points but does not explicitly define the allowed exceptional-comment cases."
+          "reason": "A proposes the right comment removal and exceptions but does not explicitly characterize explanatory comments as design failures; B does."
         }
       ]
     }
@@ -224,7 +224,7 @@
           "expected": true,
           "prompt": "Inspect this green test suite for repeated fixture graphs.",
           "actual": true,
-          "reason": "Targets repeated fixtures in green test code."
+          "reason": "Repeated fixture graphs are test fixture duplication, explicitly in scope."
         },
         {
           "id": "xp-review-test-refactoring-validation-2",
@@ -233,7 +233,7 @@
           "expected": true,
           "prompt": "Make this construction-heavy test read like a business conversation.",
           "actual": true,
-          "reason": "Requests improved business readability of a test."
+          "reason": "Making a test read as a business conversation targets test readability."
         },
         {
           "id": "xp-review-test-refactoring-validation-3",
@@ -242,7 +242,7 @@
           "expected": true,
           "prompt": "Review nested beforeEach setup in this behavior specification.",
           "actual": true,
-          "reason": "Targets nested test setup in a behavior specification."
+          "reason": "Nested setup in a behavior specification concerns test hooks and structure."
         },
         {
           "id": "xp-review-test-refactoring-validation-4",
@@ -251,7 +251,7 @@
           "expected": true,
           "prompt": "Check whether this long green test tells more than one story.",
           "actual": true,
-          "reason": "Requests structural improvement to a green test's stories."
+          "reason": "A long green test containing multiple stories is a scenario-structure concern."
         },
         {
           "id": "xp-review-test-refactoring-validation-5",
@@ -260,7 +260,7 @@
           "expected": false,
           "prompt": "Review production dependencies and cohesion.",
           "actual": false,
-          "reason": "Targets production dependencies and cohesion."
+          "reason": "Production dependencies and cohesion are explicitly outside this test-only skill."
         },
         {
           "id": "xp-review-test-refactoring-validation-6",
@@ -269,7 +269,7 @@
           "expected": false,
           "prompt": "Add a regression test for this bug.",
           "actual": false,
-          "reason": "Requests adding behavior tests, not reviewing green tests for refactoring."
+          "reason": "Adding a regression test is test creation, not refactoring existing green tests."
         },
         {
           "id": "xp-review-test-refactoring-validation-7",
@@ -278,7 +278,7 @@
           "expected": false,
           "prompt": "Update the current story status.",
           "actual": false,
-          "reason": "Requests status updating, outside the skill's scope."
+          "reason": "Updating story status is outside the skill's scope."
         },
         {
           "id": "xp-review-test-refactoring-validation-8",
@@ -287,7 +287,7 @@
           "expected": false,
           "prompt": "Format all test files.",
           "actual": false,
-          "reason": "Requests formatting, not the specified test-only refactoring review."
+          "reason": "Formatting all test files is a broad formatting task, not a bounded refactoring review."
         }
       ]
     },
@@ -303,7 +303,7 @@
           "expected": true,
           "prompt": "Everything is green; sweep the implementation for clean design.",
           "actual": true,
-          "reason": "Requests a clean-design sweep of green implementation code."
+          "reason": "A green implementation clean-design sweep matches production refactoring review."
         },
         {
           "id": "xp-review-production-refactoring-validation-2",
@@ -312,7 +312,7 @@
           "expected": true,
           "prompt": "Check UserService production code for cohesive responsibilities.",
           "actual": true,
-          "reason": "Targets cohesive responsibilities in production code."
+          "reason": "Cohesive responsibilities in UserService production code are in scope."
         },
         {
           "id": "xp-review-production-refactoring-validation-3",
@@ -321,7 +321,7 @@
           "expected": true,
           "prompt": "Inspect staged production changes for unnecessary duplication.",
           "actual": true,
-          "reason": "Requests review of staged production changes for duplication."
+          "reason": "Staged production changes and duplication are valid bounded review targets."
         },
         {
           "id": "xp-review-production-refactoring-validation-4",
@@ -330,7 +330,7 @@
           "expected": true,
           "prompt": "Review this green module for hidden dependencies and primitive obsession.",
           "actual": true,
-          "reason": "Targets dependencies and design issues in green production code."
+          "reason": "Green production code with dependencies and primitive obsession matches the scope."
         },
         {
           "id": "xp-review-production-refactoring-validation-5",
@@ -339,7 +339,7 @@
           "expected": false,
           "prompt": "Refactor repeated beforeEach setup in this spec.",
           "actual": false,
-          "reason": "Targets test setup, which is explicitly excluded."
+          "reason": "Repeated beforeEach setup is test refactoring, explicitly excluded."
         },
         {
           "id": "xp-review-production-refactoring-validation-6",
@@ -348,7 +348,7 @@
           "expected": false,
           "prompt": "Add tests for the missing validation behavior.",
           "actual": false,
-          "reason": "Requests adding tests for behavior, not production refactoring review."
+          "reason": "Adding tests is not behavior-preserving production refactoring review."
         },
         {
           "id": "xp-review-production-refactoring-validation-7",
@@ -357,7 +357,7 @@
           "expected": false,
           "prompt": "Give me a general code review for bugs and security issues.",
           "actual": false,
-          "reason": "Requests a general bug and security review."
+          "reason": "General bug and security review exceeds the skill's specified scope."
         },
         {
           "id": "xp-review-production-refactoring-validation-8",
@@ -366,7 +366,7 @@
           "expected": false,
           "prompt": "Brainstorm a feature for credential storage.",
           "actual": false,
-          "reason": "Requests feature brainstorming, outside the skill's scope."
+          "reason": "Feature brainstorming is outside production refactoring review."
         }
       ]
     }
