@@ -60,7 +60,8 @@ sequenceDiagram
     Human->>Brainstorm: explicitly approve planning
     Work->>Proof: RED, then minimum GREEN
     Work->>TestReview: review complete owning test scope
-    TestReview->>Proof: prove green after each accepted test refactor
+    TestReview->>Proof: rerun owning spec after every mechanical test refactor
+    TestReview->>Proof: run affected specs per finding and broader boundary gate
     Work->>ProductionReview: review bounded production scope
     ProductionReview->>Proof: prove green after each accepted production refactor
     Work->>Status: present both dispositions and proofs
@@ -106,6 +107,9 @@ Skills substrate and use repository-provided deterministic tools.
   two specialist stages directly.
 - Shared scope, green-proof, and disposition wording stays inline because it is
   short and avoids a runtime dependency.
+- Test-refactoring output follows work shape: small post-GREEN work stays inline
+  for immediate execution; substantial, coordinated, deferred, or auditable
+  work is persisted under its active feature and linked to the owning task.
 - Deterministic commands establish Git state, green tests, package integrity,
   and release contents.
 - Test length is only a review signal. Findings require concrete readability or
@@ -120,6 +124,18 @@ Skills substrate and use repository-provided deterministic tools.
   debugging, implementation, and general code review.
 - Workflow checks require RED, minimum GREEN, test review and proof, production
   review and proof, both dispositions, and explicit brainstorm approval.
+- Each mechanical test refactoring must start green and immediately rerun its
+  complete owning specification. Finding completion runs all affected specs;
+  commit and story boundaries run the broader behavior suite or final gate.
+- Executed blind comparisons on `gpt-5.6-luna` scored test review `0.5714`
+  with-skill versus `0.2857` without, and production review `0.6429` versus
+  `0.2857`. Both validation trigger sets reached `1.0` should-trigger and `0.0`
+  near-miss-trigger rates. Raw responses and judgments are persisted in
+  `dev/eval-results/xp-refactoring-0.4.0.json`.
+- A read-only pilot over Tradamatic's complete accepted-order-custody spec
+  started from an observed six-test green baseline and found four actionable,
+  non-size-based test refactorings. Evidence is persisted in
+  `dev/eval-results/accepted-order-custody-pilot.md`; Tradamatic was unchanged.
 - Release checks require deterministic contracts, valid skill entrypoints,
   package audit, dry-run packing, committed bundle verification, and a scratch
   install.
@@ -143,4 +159,6 @@ prose; maintainer checks remain machine-oriented.
 - [x] Add production-refactoring contracts and skill.
 - [x] Migrate workflow callers and retire the combined reviewer.
 - [x] Require interactive brainstorm provenance and approval.
+- [x] Execute comparative model evaluations and trigger validation.
+- [x] Pilot test review read-only on accepted-order custody.
 - [x] Validate the 0.4.0 release bundle and scratch installation.
