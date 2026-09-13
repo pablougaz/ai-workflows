@@ -110,6 +110,8 @@ Skills substrate and use repository-provided deterministic tools.
 - Test-refactoring output follows work shape: small post-GREEN work stays inline
   for immediate execution; substantial, coordinated, deferred, or auditable
   work is persisted under its active feature and linked to the owning task.
+  Without an existing feature/report destination, the caller must supply one or
+  the reviewer returns inline; review never creates a planning tree.
 - Deterministic commands establish Git state, green tests, package integrity,
   and release contents.
 - Test length is only a review signal. Findings require concrete readability or
