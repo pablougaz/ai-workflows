@@ -106,32 +106,31 @@ remains or exceptions have explicit rationale.
 Report only changes whose readability or maintainability value exceeds their
 cost. Avoid speculative, formatting-only, and preference-only findings.
 
-For every finding include:
-
-- Stable finding ID, such as `TRF-01`.
-- Priority: `Must` blocks completion; `Should` requires a fix or written
-  deferral; `Consider` is optional and non-blocking.
-- Location: file and the narrowest useful test, helper, hook, or line.
-- Evidence: the concrete readability problem and how it obscures behavior.
-- Mechanical refactoring: name the smallest operation.
-- Preservation proof: name the immediate owning-specification command and broader completion gate.
-- Status and Disposition: start `Open`; record `Resolved`, `Deferred`, or
-  `Rejected` with the result or rationale.
-
-Use this concise findings template:
+Make the report an executable handoff: bounded scope, green baseline, then
+ordered stable finding IDs (`TRF-01`, ...), with one mechanical step per finding. Each finding names
+its location, concrete evidence, smallest mechanic, and mutable Status and
+Disposition. Its preservation proof names the immediate owning-specification
+command; that exact owning-specification command, affected-specification
+command, and broader completion gate are executable. `Must` blocks; `Should`
+needs resolution or written
+deferral; `Consider` is optional. Start `Open`; record `Resolved`, `Deferred`,
+or `Rejected` with the result or rationale.
 
 ```markdown
+Scope: <complete owning specification and local support>
+Green baseline: <revision, working-tree state, exact command, result>
 | ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |
 |---|---|---|---|---|---|---|---|
-| TRF-01 | Must, Should, or Consider | file:line or symbol | observed pressure | one named mechanic | immediate owning-spec command; broader completion gate | Open | pending |
+| TRF-01 | Must, Should, or Consider | file:line or symbol | observed pressure | one named mechanic | immediate: `<owning-spec command>`; affected: `<affected-spec command>`; broader: `<completion gate>` | Open | pending |
+Report completion gate: `<exact broader suite or final gate command>`
 ```
 
-When the bounded scope is already expressive, use the no-change form:
+When the bounded scope is already expressive, use:
 
 ```markdown
 No worthwhile refactoring.
 - Scope: <complete owning specification reviewed>
-- Green proof: <revision, clean working-tree state, command, and result>
+- Green proof baseline: <revision, clean working-tree state, command, and result>
 - Rationale: <why length or structure does not obscure behavior>
 ```
 
