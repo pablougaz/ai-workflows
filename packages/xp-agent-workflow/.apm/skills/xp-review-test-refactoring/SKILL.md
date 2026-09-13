@@ -5,9 +5,8 @@ description: Use this skill when reviewing green test code for behavior-preservi
 
 # Review Test Refactoring
 
-Review passing test code as executable business language. Produce an
-evidence-based test-only cleanup advisory. Do not review production design or
-implement behavior changes.
+Review passing test code as executable business language. Produce a test-only
+cleanup advisory. Do not review production design or change behavior.
 
 ## Resolve the test scope
 
@@ -15,15 +14,11 @@ Explicit review scope wins over Git-derived scope.
 
 1. Accept named files, symbols, tasks, commits, or diff ranges as the starting
    scope.
-2. Expand that starting point to the complete owning specification, including
-   its local helpers, fixtures, hooks, and test doubles, not only the changed
-   or diff lines: a new setup path may duplicate an existing one
-   elsewhere in the same specification.
-3. For story work, use the active story and Git history to establish the test
-   boundary. For other work without explicit scope, inspect staged and
-   unstaged changes, then identify the complete specifications they affect.
-4. Resolve repository state and test commands with tools. Do not assume a
-   language, runner, folder layout, planning convention, or command.
+2. Expand to the complete owning specification and its local support, not only
+   changed lines; a new setup path may duplicate one elsewhere in the spec.
+3. For story work, derive the test boundary from its plan and Git history.
+   Otherwise inspect changes and identify every affected specification.
+4. Resolve repository state and test commands; do not assume project tooling.
 
 If no bounded test scope can be established, stop and request one instead of
 reviewing the whole repository.
@@ -35,13 +30,11 @@ A targeted test may help during a mechanical step, but it is not the review
 gate. Require an observed green suite before reviewing. If it fails, report
 the failures and stop; refactoring starts from behavior that already passes.
 
-For a review-only sweep that makes no repository changes, a recent observed
-green proof may be reused only when deterministic evidence ties it to the same
-repository revision and unchanged working-tree state. Record the revision,
-working-tree status, command, and result. Any mutation or drift invalidates the
-green proof and requires the complete suite to rerun. During actual refactoring,
-never reuse the baseline as post-change proof: rerun the relevant proof after
-each accepted refactor and finish with the complete required suite.
+For a review-only sweep, reuse recent green proof only when deterministic
+evidence ties it to the same repository revision and unchanged working-tree
+state. Record revision, status, command, and result. Mutation or drift
+invalidates the green proof. Actual refactoring never reuses baseline proof:
+rerun after each accepted refactor and finish with the complete required suite.
 
 ## Read the business conversation
 
@@ -106,15 +99,23 @@ remains or exceptions have explicit rationale.
 Report only changes whose readability or maintainability value exceeds their
 cost. Avoid speculative, formatting-only, and preference-only findings.
 
-Make the report an executable handoff: bounded scope, green baseline, then
-ordered stable finding IDs (`TRF-01`, ...), with one mechanical step per finding. Each finding names
-its location, concrete evidence, smallest mechanic, and mutable Status and
-Disposition. Its preservation proof names the immediate owning-specification
-command; that exact owning-specification command, affected-specification
-command, and broader completion gate are executable. `Must` blocks; `Should`
-needs resolution or written
-deferral; `Consider` is optional. Start `Open`; record `Resolved`, `Deferred`,
-or `Rejected` with the result or rationale.
+Choose output mode by work shape, not a rigid finding-count threshold:
+
+- **LIGHTWEIGHT INLINE:** Default for post-GREEN review of a small behavior change
+  when the same agent can execute findings immediately. Return findings directly; do not create a markdown report merely for handoff.
+- **DURABLE REPORT:** Use for a substantial pre-existing specification,
+  multiple findings, coordination, later execution, or an auditable handoff.
+  Persist under the active feature's organized `test-refactoring-reports/`
+  folder and link its owning story or task. If no active feature exists, create
+  the feature structure before the report.
+
+Both modes are executable: bounded scope, green baseline, then ordered stable
+finding IDs (`TRF-01`, ...), with one mechanical step per finding. Include
+location, evidence, mechanic, mutable Status and Disposition. Preservation proof
+names the immediate owning-specification command; that exact owning-specification
+command, affected-specification command, and broader completion gate are
+executable. `Must` blocks; `Should` needs resolution or written deferral;
+`Consider` is optional. Start `Open`; record the result or rationale.
 
 ```markdown
 Scope: <complete owning specification and local support>
