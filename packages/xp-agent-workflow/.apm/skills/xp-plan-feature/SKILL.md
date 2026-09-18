@@ -58,7 +58,15 @@ Create `plan.md` with:
 Each story task is one of:
 
 - REFACTOR: extract or rearrange code while all existing tests stay green.
-- BEHAVIOR CHANGE: add or modify one test, make it pass, then refactor.
+- BEHAVIOR CHANGE - NEW TEST: add one named test, make it pass, then refactor.
+- BEHAVIOR CHANGE - CHANGE EXISTING: change one named existing assertion,
+  make it pass, then refactor.
+
+Before drafting or revising any behavior task, read
+`references/behavior-task-contract.md`. By default, one behavior task owns
+exactly one named test or changed assertion. Same-behavior test variants may
+share a task only through that contract's numbered form; split different
+behaviors, owners, boundaries, subtypes, or independently achievable cycles.
 
 Do not create separate task files. Tasks live in the story markdown file, first in the task status table and then in the task detail section.
 
@@ -74,7 +82,9 @@ complete owning specification, finding completion runs all affected
 specifications, and the commit or story boundary runs the broader behavior
 suite or final gate.
 
-For BEHAVIOR CHANGE - CHANGE EXISTING, intentionally change the existing assertion or expectation to the new desired behavior first. Run the test and confirm RED, then make the minimum production change to pass.
+For BEHAVIOR CHANGE - CHANGE EXISTING, intentionally change the named existing
+assertion or expectation to the new desired behavior first. Run the test and
+record the observed RED failure, then make the minimum production change to pass.
 
 If adding a behavior feels awkward, add a REFACTOR task first to make the change easy. Read `references/refactoring-mechanics.md` and `references/design-for-change.md` when drafting REFACTOR tasks.
 
@@ -84,7 +94,9 @@ Each story file contains:
 
 - Story title.
 - Brief description, 1-2 sentences.
-- Task status table: # | Task | Type | Status.
+- Task status table: # | Task | Type | Status. Type uses the full
+  `BEHAVIOR CHANGE - NEW TEST` or `BEHAVIOR CHANGE - CHANGE EXISTING` subtype,
+  never generic `BEHAVIOR CHANGE`.
 - Task details section below the table.
 
 Use this task heading format:
@@ -96,7 +108,8 @@ Task ##: Task Name - TYPE DETAIL
 For BEHAVIOR CHANGE - NEW TEST:
 
 - Name the new behavior in Given-When-Then format.
-- Include test file and test name.
+- Include a test mapping labeled with the full subtype, exact test file, exact
+  test name, RED action, and observed RED result.
 - End with a Refactor bullet naming the complete post-GREEN test-review,
   test-refactor, production-review, and production-refactor sequence and its
   green proofs.
@@ -104,7 +117,8 @@ For BEHAVIOR CHANGE - NEW TEST:
 For BEHAVIOR CHANGE - CHANGE EXISTING:
 
 - Describe the behavior change.
-- Include test file and test name being modified.
+- Include a test mapping labeled with the full subtype, exact test file, exact
+  test name, exact assertion or expectation changed, and observed RED result.
 - End with a Refactor bullet naming the complete post-GREEN test-review,
   test-refactor, production-review, and production-refactor sequence and its
   green proofs.

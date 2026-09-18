@@ -9,6 +9,9 @@ description: Use this skill when reviewing an XP feature plan against code and p
 - If it is not obvious, ask the user and state the feature name so they can correct it.
 - Read the feature `plan.md` and story files.
 - Inspect the relevant code before changing the plan.
+- When any behavior task exists, read
+  `../xp-plan-feature/references/behavior-task-contract.md` and treat it as the
+  authoritative cardinality and mapping contract.
 - Classify the work shape; read `../xp-plan-feature/references/work-shapes.md` when epic/feature/story boundaries are unclear.
 - Check whether the plan fits the existing code instead of assuming a greenfield implementation.
 - Look for stories that create new structures when existing code should be extended.
@@ -19,8 +22,20 @@ description: Use this skill when reviewing an XP feature plan against code and p
 
 - Stories describe observable behavior.
 - Story increments are small and shippable.
-- Tasks are either REFACTOR or BEHAVIOR CHANGE.
-- BEHAVIOR CHANGE tasks name test file, test name, Given-When-Then behavior, and whether the task creates a new test or changes an existing assertion to create RED.
+- Tasks are `REFACTOR`, `BEHAVIOR CHANGE - NEW TEST`, or
+  `BEHAVIOR CHANGE - CHANGE EXISTING`.
+- The task table, heading, and test mapping repeat the full behavior subtype.
+- By default, one behavior task maps to exactly one named new test or changed
+  existing assertion.
+- Reject generic `BEHAVIOR CHANGE`, unnumbered multiple or bundled tests,
+  unrelated tests combined in one task, and a mapping missing the exact file,
+  exact test name, Given-When-Then scope, RED action or changed assertion, or
+  observed RED result.
+- Allow multiple tests only as numbered variants of one business behavior. Each
+  variant repeats the task subtype, exact file, exact test name,
+  Given-When-Then scope, and corresponding same-numbered RED observation.
+- Split different behaviors, owners, boundaries, subtypes, or independently
+  achievable RED/GREEN cycles into separate tasks.
 - Every BEHAVIOR CHANGE states this ordered lifecycle: RED, minimum GREEN,
   `$xp-review-test-refactoring` over the complete owning test scope, accepted
   test refactorings with green proof after each mechanical step,

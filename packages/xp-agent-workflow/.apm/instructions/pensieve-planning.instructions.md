@@ -33,11 +33,20 @@ Stories describe observable behavior, not implementation details.
 Story tasks are either:
 
 - REFACTOR
-- BEHAVIOR CHANGE
+- BEHAVIOR CHANGE - NEW TEST
+- BEHAVIOR CHANGE - CHANGE EXISTING
 
 Tasks live inside story markdown files. Each story file has a task status table near the top and task details below it. Do not create separate task files.
 
-Every BEHAVIOR CHANGE task names the test file, test name, and Given-When-Then behavior.
+Every behavior task repeats its full subtype in the task table, heading, and
+test mapping. By default it maps to exactly one named new test or one named
+changed existing assertion, with exact file, exact test name, Given-When-Then,
+RED action, and observed RED result.
+
+Multiple tests may share one task only as numbered variants of the same business
+behavior and subtype. Each variant repeats the complete mapping and has a
+corresponding same-numbered RED observation. Different behaviors, owners,
+boundaries, subtypes, or independently achievable RED/GREEN cycles are separate tasks.
 
 For an existing behavior change, the task names the existing assertion or expectation to change first to create RED.
 

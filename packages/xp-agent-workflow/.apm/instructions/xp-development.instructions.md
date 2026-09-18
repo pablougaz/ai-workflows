@@ -8,10 +8,17 @@ All coding work follows Extreme Programming practices.
 
 ## Task Types
 
-Every task is one of two types:
+Every task is one of these types:
 
-- BEHAVIOR CHANGE: add or modify a test, watch it fail, then write the minimum production code to pass.
+- BEHAVIOR CHANGE - NEW TEST: add one named test, watch it fail, then write the minimum production code to pass.
+- BEHAVIOR CHANGE - CHANGE EXISTING: change one named assertion to the desired result, watch it fail, then write the minimum production code to pass.
 - REFACTOR: preserve behavior while changing structure; all existing tests stay green.
+
+By default, one behavior task owns exactly one named test or changed assertion.
+Numbered test variants may share a task only when they express the same business
+behavior and subtype; each variant has its own exact mapping and numbered RED
+observation. Separate different behaviors, owners, boundaries, subtypes, or
+independently achievable RED/GREEN cycles.
 
 Do not mix behavior changes and refactoring in the same step.
 
