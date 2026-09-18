@@ -171,16 +171,16 @@ adapter or per-harness runtime adapter is needed.
 
 ### Todo order
 
-1. Add RED deterministic checks for atomicity, full subtype propagation,
+1. [x] Add RED deterministic checks for atomicity, full subtype propagation,
    numbered variants, numbered RED observations, and reviewer rejection rules.
-2. Add RED content evals for one-test, legitimate variants, and unrelated bundles.
-3. Add the shared behavior-task contract asset and update the planner.
-4. Reload this plan; update the reviewer to enforce the same contract.
-5. Update the two existing instruction rules and usage documentation only where
+2. [x] Add RED content evals for one-test, legitimate variants, and unrelated bundles.
+3. [x] Add the shared behavior-task contract asset and update the planner.
+4. [x] Reload this plan; update the reviewer to enforce the same contract.
+5. [x] Update the two existing instruction rules and usage documentation only where
    needed to prevent a contradictory generic task contract.
-6. Run deterministic contracts and actual with-skill/without-skill planning evals.
-7. Run structural skill validation and package audit.
-8. Stop for the version/release decision; do not publish without authorization.
+6. [ ] Run deterministic contracts and actual with-skill/without-skill planning evals.
+7. [ ] Run structural skill validation and package audit.
+8. [ ] Stop for the version/release decision; do not publish without authorization.
 
 ### Evals plan
 

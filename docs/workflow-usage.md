@@ -45,9 +45,12 @@ flowchart TD
     Review --> TaskTable
     TaskTable --> Execute["Implement next task"]
     Execute --> TaskType{"Task type"}
-    TaskType --> Behavior["BEHAVIOR CHANGE"]
+    TaskType --> NewBehavior["BEHAVIOR CHANGE - NEW TEST"]
+    TaskType --> ExistingBehavior["BEHAVIOR CHANGE - CHANGE EXISTING"]
     TaskType --> Refactor["REFACTOR"]
-    Behavior --> Red["RED: new test or changed existing assertion"]
+    NewBehavior --> Atomic["One named test by default"]
+    ExistingBehavior --> Atomic["One changed assertion by default"]
+    Atomic --> Red["RED: run exact mapping and observe expected failure"]
     Red --> Green["GREEN: minimum code"]
     Green --> TestReview["/xp-review-test-refactoring"]
     TestReview --> TestCleanup["Apply test refactors; prove green after each"]
@@ -75,10 +78,19 @@ Work shape answers "how big is this work?"
 
 Task type answers "what kind of step is this?"
 
-- BEHAVIOR CHANGE: add a new test or change an existing assertion to the new expected behavior, confirm RED, then make it pass.
+- BEHAVIOR CHANGE - NEW TEST: add one named test, confirm RED, then make it pass.
+- BEHAVIOR CHANGE - CHANGE EXISTING: change one named existing assertion to
+  the new expected behavior, confirm RED, then make it pass.
 - REFACTOR: preserve behavior; existing tests pass before and after each small mechanical step.
 
 Tasks live in the story markdown file, in the story's task table and task detail sections. The workflow does not create separate task files.
+
+The full behavior subtype appears in the task table, heading, and test mapping.
+One behavior task maps to one named test or changed assertion by default. Tests
+may remain together only as numbered variants of the same business behavior and
+subtype; every variant names its exact file, exact test, Given-When-Then scope,
+RED action, and same-numbered RED observation. Different behaviors, owners,
+boundaries, subtypes, or independently achievable RED/GREEN cycles are separate tasks.
 
 After every behavior change reaches minimum GREEN, run
 `/xp-review-test-refactoring` over the complete owning specification. Apply
@@ -123,6 +135,6 @@ Compare:
 
 - Did the new workflow classify work size correctly?
 - Did it avoid unnecessary story nesting?
-- Did it distinguish BEHAVIOR CHANGE from REFACTOR clearly?
+- Did it preserve full behavior subtypes and atomic test mappings?
 - Did it remember status updates?
 - Did it stay lightweight enough to use repeatedly?
