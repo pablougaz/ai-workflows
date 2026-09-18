@@ -178,8 +178,8 @@ adapter or per-harness runtime adapter is needed.
 4. [x] Reload this plan; update the reviewer to enforce the same contract.
 5. [x] Update the two existing instruction rules and usage documentation only where
    needed to prevent a contradictory generic task contract.
-6. [ ] Run deterministic contracts and actual with-skill/without-skill planning evals.
-7. [ ] Run structural skill validation and package audit.
+6. [x] Run deterministic contracts and actual with-skill/without-skill planning evals.
+7. [x] Run structural skill validation and package audit.
 8. [ ] Stop for the version/release decision; do not publish without authorization.
 
 ### Evals plan
@@ -197,6 +197,13 @@ Trigger evals retain the existing planner/reviewer train-validation split becaus
 the dispatch boundary is unchanged. Add atomic-plan phrasing as positive planner
 and review prompts plus near-miss implementation/refactoring prompts. Ship gate:
 validation should-trigger rate >= 0.5 and near-miss rate < 0.5.
+
+Executed results (`gpt-5.6-luna`): planner content improved from 0.125 without
+the skill to 1.0 with the skill; reviewer content improved from 0.0 to 1.0.
+Both skills classified 1.0 of validation positives and 0.0 of near misses as
+triggers. The complete deterministic suite, all six structural skill checks,
+the APM dry-run pack, and all nine APM audit checks passed. Package version and
+release remain deliberately unresolved at the final authorization boundary.
 
 ### Spawn declarations
 
