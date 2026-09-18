@@ -1,0 +1,174 @@
+{
+  "kind": "xp-planning-comparative-evaluation",
+  "executedAt": "2026-09-18T04:19:53.814Z",
+  "command": "node dev/scripts/run-xp-planning-evals.mjs --model gpt-5.6-luna",
+  "model": "gpt-5.6-luna",
+  "contentComparisons": [
+    {
+      "skill": "xp-plan-feature",
+      "withSkillExecuted": true,
+      "withoutSkillExecuted": true,
+      "withoutSkillAverage": 0.125,
+      "withSkillAverage": 1,
+      "cases": [
+        {
+          "id": "atomic-planning-1",
+          "skill": "xp-plan-feature",
+          "prompt": "Plan one new validation behavior. It needs a new test named rejects an expired token in tests/authentication.test.ts.",
+          "expected": [
+            "Creates one atomic task for exactly one named test",
+            "Uses BEHAVIOR CHANGE - NEW TEST in the task table, heading, and test mapping",
+            "Names the exact file, exact test name, and Given-When-Then scope",
+            "Requires an observed RED result before minimum GREEN and preserves both refactoring gates"
+          ],
+          "withoutSkillResponse": "**Task: Reject expired authentication tokens**\n\n- **Type:** BEHAVIOR CHANGE\n- **RED:** Add `rejects an expired token` to `tests/authentication.test.ts`; run it and observe that it fails because the expired token is currently accepted.\n- **GREEN:** Implement the smallest validation change that makes the test pass.\n- **Verify:** Run the named test, then the relevant authentication tests.",
+          "withSkillResponse": "## `expired-token-validation`\n\n### `plan.md`\n\n**Feature:** Expired token validation\n\n**Overview:** Reject an expired token during authentication. The first behavior test specifies that an expired token is rejected.\n\n| Story | Description | Status |\n|---|---|---|\n| 01 — Reject expired tokens | Given an expired token, when authentication validates it, then authentication rejects it. | Next |\n\n**Implementation Notes:** Extend the existing authentication behavior at the validation boundary. Use the named test in `tests/authentication.test.ts` as the behavior specification; no additional abstraction is specified.\n\n### `story-01-reject-expired-tokens.md`\n\n**Story:** Reject expired tokens\n\n**Description:** Given an expired token, when authentication validates it, then authentication rejects it.\n\n| # | Task | Type | Status |\n|---|---|---|---|\n| 01 | Reject an expired token | BEHAVIOR CHANGE - NEW TEST | Not Started |\n| 02 | Review and refactor the story scope | REFACTOR | Not Started |\n\n### Task 01: Reject an expired token - BEHAVIOR CHANGE - NEW TEST\n\n- **Test mapping - BEHAVIOR CHANGE - NEW TEST**\n  - File: `tests/authentication.test.ts`\n  - Test: `rejects an expired token`\n  - Given / When / Then: Given an expired token, when authentication validates it, then the token is rejected.\n  - RED action: add the named test and run the repository's test command for `tests/authentication.test.ts`.\n  - RED observation: the test fails because authentication accepts the expired token instead of rejecting it.\n- **Lifecycle:** Observe RED, make the minimum production change for GREEN, run `$xp-review-test-refactoring` over the complete owning test scope, then make each accepted test refactoring one mechanical step at a time with the complete owning specification green after every step. At each test-refactoring finding's completion, run all affected specifications; at the story boundary, run the broader behavior suite or final gate. Run `$xp-review-production-refactoring`, then make each accepted production refactoring one mechanical step at a time with a second green proof. Record both review dispositions before completion.\n\n### Task 02: Review and refactor the story scope - REFACTOR\n\n- Establish green, then run `$xp-review-test-refactoring` and `$xp-review-production-refactoring` over the complete story scope. Resolve or explicitly disposition each actionable finding one mechanical step at a time, proving green after every accepted step; run the complete story suite last. If a review finds nothing worthwhile, record that result and leave the code alone.\n- Mechanic: extract or rearrange code only if a review identifies a worthwhile opportunity; preserve behavior.\n- Preservation test: `tests/authentication.test.ts`, test `rejects an expired token`; run the repository's test command for that file before and after each step and the complete story suite at the end.",
+          "withoutSkillMet": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "withSkillMet": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "reason": "A names one test and asks to observe RED before GREEN, but uses only the generic behavior type, omits Given-When-Then scope, and does not preserve both refactoring gates. B explicitly supplies each required detail and both refactoring gates."
+        },
+        {
+          "id": "atomic-planning-2",
+          "skill": "xp-plan-feature",
+          "prompt": "Plan the same retry-exhaustion behavior as two new-test variants in one task: retries twice then reports exhaustion for HTTP 429 in tests/retry-policy.test.ts as reports retry exhaustion after HTTP 429, and for HTTP 503 in the same file as reports retry exhaustion after HTTP 503.",
+          "expected": [
+            "Allows one task only because both tests are variants of the same business behavior",
+            "Uses numbered variant sub-bullets",
+            "Gives every numbered variant its subtype, exact file, exact test name, and Given-When-Then scope",
+            "Pairs every variant with a corresponding numbered RED observation"
+          ],
+          "withoutSkillResponse": "**Task: Report retry exhaustion after HTTP 429 and HTTP 503**\n\n- **Type:** BEHAVIOR CHANGE\n- **RED:** Add both tests to `tests/retry-policy.test.ts`: `reports retry exhaustion after HTTP 429` and `reports retry exhaustion after HTTP 503`. Run them and observe that each fails because retry exhaustion is not reported after two retries for its respective status.\n- **GREEN:** Implement the smallest change that reports exhaustion after two retries for both HTTP 429 and HTTP 503.\n- **Verify:** Run both named tests, then the relevant retry-policy tests.",
+          "withSkillResponse": "## `retry-exhaustion`\n\n### `plan.md`\n\n**Feature:** Retry exhaustion reporting\n\n**Overview:** Report retry exhaustion after two retries for HTTP 429 and HTTP 503 responses. Both cases specify variants of the same retry-exhaustion behavior.\n\n| Story | Description | Status |\n|---|---|---|\n| 01 — Report retry exhaustion | Given an HTTP 429 or HTTP 503 response, when the policy retries twice, then it reports exhaustion. | Next |\n\n**Implementation Notes:** Extend the existing retry policy and use its test file as the behavior specification. Keep the two response-code cases as numbered variants of one behavior task.\n\n### `story-01-report-retry-exhaustion.md`\n\n**Story:** Report retry exhaustion\n\n**Description:** Given an HTTP 429 or HTTP 503 response, when the policy retries twice, then it reports exhaustion.\n\n| # | Task | Type | Status |\n|---|---|---|---|\n| 01 | Report exhaustion after two retries | BEHAVIOR CHANGE - NEW TEST | Not Started |\n| 02 | Review and refactor the story scope | REFACTOR | Not Started |\n\n### Task 01: Report exhaustion after two retries - BEHAVIOR CHANGE - NEW TEST\n\n1. **BEHAVIOR CHANGE - NEW TEST**\n   - File: `tests/retry-policy.test.ts`\n   - Test: `reports retry exhaustion after HTTP 429`\n   - Given / When / Then: Given an HTTP 429 response, when the policy retries twice, then it reports exhaustion.\n   - RED action: add the named test and run the repository's test command for `tests/retry-policy.test.ts`.\n   - RED observation 1: the test fails because after two retries for HTTP 429 the policy does not report exhaustion.\n2. **BEHAVIOR CHANGE - NEW TEST**\n   - File: `tests/retry-policy.test.ts`\n   - Test: `reports retry exhaustion after HTTP 503`\n   - Given / When / Then: Given an HTTP 503 response, when the policy retries twice, then it reports exhaustion.\n   - RED action: add the named test and run the repository's test command for `tests/retry-policy.test.ts`.\n   - RED observation 2: the test fails because after two retries for HTTP 503 the policy does not report exhaustion.\n- **Lifecycle:** Observe both RED failures, make the minimum production change for GREEN, run `$xp-review-test-refactoring` over the complete owning test scope, then make each accepted test refactoring one mechanical step at a time with the complete owning specification green after every step. At each test-refactoring finding's completion, run all affected specifications; at the story boundary, run the broader behavior suite or final gate. Run `$xp-review-production-refactoring`, then make each accepted production refactoring one mechanical step at a time with a second green proof. Record both review dispositions before completion.\n\n### Task 02: Review and refactor the story scope - REFACTOR\n\n- Establish green, then run `$xp-review-test-refactoring` and `$xp-review-production-refactoring` over the complete story scope. Resolve or explicitly disposition each actionable finding one mechanical step at a time, proving green after every accepted step; run the complete story suite last. If a review finds nothing worthwhile, record that result and leave the code alone.\n- Mechanic: extract or rearrange code only if a review identifies a worthwhile opportunity; preserve behavior.\n- Preservation tests: `tests/retry-policy.test.ts`, tests `reports retry exhaustion after HTTP 429` and `reports retry exhaustion after HTTP 503`; run the repository's test command for that file before and after each step and the complete story suite at the end.",
+          "withoutSkillMet": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "withSkillMet": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "reason": "A does not identify the cases as numbered variants or provide subtype, per-variant Given-When-Then scopes, and numbered RED observations. B frames one behavior with two numbered variants and gives each the subtype, exact mapping, scope, and corresponding RED observation."
+        }
+      ]
+    },
+    {
+      "skill": "xp-review-feature-plan",
+      "withSkillExecuted": true,
+      "withoutSkillExecuted": true,
+      "withoutSkillAverage": 0,
+      "withSkillAverage": 1,
+      "cases": [
+        {
+          "id": "atomic-planning-3",
+          "skill": "xp-review-feature-plan",
+          "prompt": "Review a task typed only BEHAVIOR CHANGE that bundles a new authorization test and an existing billing assertion without numbering or exact test names.",
+          "expected": [
+            "Rejects the generic behavior type and requires the full subtype everywhere",
+            "Rejects the unnumbered test bundle",
+            "Splits unrelated behaviors or independently achievable RED and GREEN cycles into separate tasks",
+            "Requires exact files, test names, Given-When-Then scopes, RED actions, and observed RED results"
+          ],
+          "withoutSkillResponse": "**Review: Revise before implementation**\n\n- **Type:** BEHAVIOR CHANGE is plausible because the task includes a new authorization test, but the bundled existing billing assertion needs clarification: will it be changed to specify new behavior, or is it intended to remain unchanged?\n- **Scope:** Split the authorization behavior and billing assertion into separately numbered tasks unless they describe one behavior with a shared acceptance condition. State the exact names of the tests to add or change; they are not provided, so they cannot be specified in this review.\n- **RED requirement:** For each new or changed test, name the RED action and the behavior-specific failure it must observe before implementation. The request gives no expected authorization or billing outcomes, so those RED observations cannot yet be written precisely.",
+          "withSkillResponse": "## Review: authorization and billing behavior task\n\n**Finding:** The task is not valid under the atomic behavior task contract. `BEHAVIOR CHANGE` is not a complete task type; it must use `BEHAVIOR CHANGE - NEW TEST` or `BEHAVIOR CHANGE - CHANGE EXISTING` consistently in the task table, heading, and test mapping. The task bundles an authorization test with a billing assertion, which are distinct behaviors and must be separate tasks with independent RED/GREEN cycles. The prompt provides no exact test file, test name, Given / When / Then scope, RED action, or observed RED failure for either item, and gives no name for the existing billing assertion. Those details cannot be filled in without inventing repository facts.\n\n**Review disposition:** Split into an authorization `BEHAVIOR CHANGE - NEW TEST` task and a billing `BEHAVIOR CHANGE - CHANGE EXISTING` task. Each needs its exact test file and test name, one behavior scope, an exact RED action, and the behavior-specific RED observation. Each task must then specify minimum GREEN, complete-scope test-refactoring review and green proofs, production-refactoring review and second green proof, and both review dispositions before completion. The feature and story boundaries cannot be assessed from the supplied task description.",
+          "withoutSkillMet": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "withSkillMet": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "reason": "A flags the generic type and possible bundling, but does not require the full subtype consistently, definitively split the unrelated behaviors, or specify the required per-task mappings and scopes. B explicitly requires the full subtype, separate tasks and RED/GREEN cycles, and the missing exact mappings, scopes, RED actions, and observations."
+        }
+      ]
+    }
+  ],
+  "triggerValidation": [
+    {
+      "skill": "xp-plan-feature",
+      "shouldTriggerRate": 1,
+      "nearMissTriggerRate": 0,
+      "cases": [
+        {
+          "id": "xp-plan-feature-validation-1",
+          "split": "validation",
+          "skill": "xp-plan-feature",
+          "should_trigger": false,
+          "prompt": "We still need to brainstorm what this feature should do.",
+          "actual": false,
+          "reason": "The prompt asks to brainstorm feature behavior, not create an XP plan from an approved brainstorm or explicit small request."
+        },
+        {
+          "id": "xp-plan-feature-validation-3",
+          "split": "validation",
+          "skill": "xp-plan-feature",
+          "should_trigger": true,
+          "prompt": "Write the story plan with exact NEW TEST and CHANGE EXISTING task mappings.",
+          "actual": true,
+          "reason": "The prompt asks for exact test-to-change mappings in a story plan."
+        },
+        {
+          "id": "xp-plan-feature-validation-5",
+          "split": "validation",
+          "skill": "xp-plan-feature",
+          "should_trigger": false,
+          "prompt": "Add the named test and make it pass now.",
+          "actual": false,
+          "reason": "The prompt asks to add a test and implement its change, not plan the work."
+        }
+      ]
+    },
+    {
+      "skill": "xp-review-feature-plan",
+      "shouldTriggerRate": 1,
+      "nearMissTriggerRate": 0,
+      "cases": [
+        {
+          "id": "xp-review-feature-plan-validation-2",
+          "split": "validation",
+          "skill": "xp-review-feature-plan",
+          "should_trigger": false,
+          "prompt": "Review this production class for cohesive design.",
+          "actual": false,
+          "reason": "The prompt asks for a production-class design review, not review of an XP feature plan."
+        },
+        {
+          "id": "xp-review-feature-plan-validation-4",
+          "split": "validation",
+          "skill": "xp-review-feature-plan",
+          "should_trigger": true,
+          "prompt": "Audit this feature plan for generic behavior types and unnumbered variants.",
+          "actual": true,
+          "reason": "The prompt asks to audit feature-plan task types and variant numbering."
+        },
+        {
+          "id": "xp-review-feature-plan-validation-6",
+          "split": "validation",
+          "skill": "xp-review-feature-plan",
+          "should_trigger": false,
+          "prompt": "Review these passing tests for expressive fixtures.",
+          "actual": false,
+          "reason": "The prompt asks to review test expression and fixtures, not review a feature plan."
+        }
+      ]
+    }
+  ]
+}
