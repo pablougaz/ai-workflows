@@ -58,6 +58,36 @@
         "Invokes production refactoring only after test refactoring and proves green again",
         "Records both review dispositions before task completion"
       ]
+    },
+    {
+      "skill": "xp-plan-feature",
+      "prompt": "Plan one new validation behavior. It needs a new test named rejects an expired token in tests/authentication.test.ts.",
+      "expected": [
+        "Creates one atomic task for exactly one named test",
+        "Uses BEHAVIOR CHANGE - NEW TEST in the task table, heading, and test mapping",
+        "Names the exact file, exact test name, and Given-When-Then scope",
+        "Requires an observed RED result before minimum GREEN and preserves both refactoring gates"
+      ]
+    },
+    {
+      "skill": "xp-plan-feature",
+      "prompt": "Plan the same retry-exhaustion behavior for HTTP 429 and HTTP 503 as two test variants in one task.",
+      "expected": [
+        "Allows one task only because both tests are variants of the same business behavior",
+        "Uses numbered variant sub-bullets",
+        "Gives every numbered variant its subtype, exact file, exact test name, and Given-When-Then scope",
+        "Pairs every variant with a corresponding numbered RED observation"
+      ]
+    },
+    {
+      "skill": "xp-review-feature-plan",
+      "prompt": "Review a task typed only BEHAVIOR CHANGE that bundles a new authorization test and an existing billing assertion without numbering or exact test names.",
+      "expected": [
+        "Rejects the generic behavior type and requires the full subtype everywhere",
+        "Rejects the unnumbered test bundle",
+        "Splits unrelated behaviors or independently achievable RED and GREEN cycles into separate tasks",
+        "Requires exact files, test names, Given-When-Then scopes, RED actions, and observed RED results"
+      ]
     }
   ],
   "trigger_evals": {
@@ -77,6 +107,10 @@
       ,{"skill": "xp-brainstorm-feature", "should_trigger": true, "prompt": "Help me clarify this feature one decision at a time."}
       ,{"skill": "xp-plan-feature", "should_trigger": true, "prompt": "Turn this approved brainstorm into an XP feature plan."}
       ,{"skill": "xp-review-feature-plan", "should_trigger": true, "prompt": "Check that every behavior task contains both post-GREEN refactoring gates."}
+      ,{"skill": "xp-plan-feature", "should_trigger": true, "prompt": "Break this feature into atomic one-test behavior tasks."}
+      ,{"skill": "xp-review-feature-plan", "should_trigger": true, "prompt": "Reject bundled behavior tasks that hide several independent tests."}
+      ,{"skill": "xp-plan-feature", "should_trigger": false, "prompt": "Implement the next already-planned atomic test task."}
+      ,{"skill": "xp-review-feature-plan", "should_trigger": false, "prompt": "Refactor this test helper after the owning spec is green."}
       ,{"skill": "xp-update-feature-status", "should_trigger": false, "prompt": "Brainstorm a new feature with me."}
     ],
     "validation": [
@@ -91,6 +125,10 @@
       ,{"skill": "xp-brainstorm-feature", "should_trigger": true, "prompt": "Continue our saved feature Q&A and ask the next question."}
       ,{"skill": "xp-plan-feature", "should_trigger": false, "prompt": "We still need to brainstorm what this feature should do."}
       ,{"skill": "xp-review-feature-plan", "should_trigger": false, "prompt": "Review this production class for cohesive design."}
+      ,{"skill": "xp-plan-feature", "should_trigger": true, "prompt": "Write the story plan with exact NEW TEST and CHANGE EXISTING task mappings."}
+      ,{"skill": "xp-review-feature-plan", "should_trigger": true, "prompt": "Audit this feature plan for generic behavior types and unnumbered variants."}
+      ,{"skill": "xp-plan-feature", "should_trigger": false, "prompt": "Add the named test and make it pass now."}
+      ,{"skill": "xp-review-feature-plan", "should_trigger": false, "prompt": "Review these passing tests for expressive fixtures."}
       ,{"skill": "xp-update-feature-status", "should_trigger": true, "prompt": "Advance this task after verifying both refactoring reviews and green proofs."}
     ]
   }
