@@ -71,7 +71,7 @@
     },
     {
       "skill": "xp-plan-feature",
-      "prompt": "Plan the same retry-exhaustion behavior for HTTP 429 and HTTP 503 as two test variants in one task.",
+    "prompt": "Plan the same retry-exhaustion behavior as two new-test variants in one task: retries twice then reports exhaustion for HTTP 429 in tests/retry-policy.test.ts as reports retry exhaustion after HTTP 429, and for HTTP 503 in the same file as reports retry exhaustion after HTTP 503.",
       "expected": [
         "Allows one task only because both tests are variants of the same business behavior",
         "Uses numbered variant sub-bullets",
