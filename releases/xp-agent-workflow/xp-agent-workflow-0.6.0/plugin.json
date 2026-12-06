@@ -1,0 +1,9 @@
+{
+  "name": "xp-agent-workflow",
+  "version": "0.6.0",
+  "description": "Reusable XP and Pensieve planning workflow for coding agents.",
+  "author": {
+    "name": "pabloper"
+  },
+  "license": "MIT"
+}

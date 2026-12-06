@@ -2,8 +2,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-SKILL="$REPO_ROOT/packages/xp-agent-workflow/.apm/skills/xp-brainstorm-feature/SKILL.md"
-PLAN_SKILL="$REPO_ROOT/packages/xp-agent-workflow/.apm/skills/xp-plan-feature/SKILL.md"
+SKILL="$REPO_ROOT/releases/xp-agent-workflow/xp-agent-workflow-0.4.0/skills/xp-brainstorm-feature/SKILL.md"
+PLAN_SKILL="$REPO_ROOT/releases/xp-agent-workflow/xp-agent-workflow-0.4.0/skills/xp-plan-feature/SKILL.md"
 EVALS="$REPO_ROOT/dev/evals/base-skills.json"
 
 fail() {
@@ -34,4 +34,4 @@ const prompts = data.content_evals.filter((item) => item.skill === "xp-brainstor
 if (prompts.length < 2) process.exit(1);
 ' "$EVALS" || fail "interactive brainstorm content evaluations are missing"
 
-echo "PASS: XP brainstorming is interactive, persisted, and explicitly approved"
+echo "PASS: preserved XP 0.4.0 brainstorming remains one-question, persisted, and explicitly approved"

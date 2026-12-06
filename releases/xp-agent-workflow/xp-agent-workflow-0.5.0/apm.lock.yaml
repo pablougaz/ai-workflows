@@ -1,0 +1,27 @@
+pack:
+  format: plugin
+  target: minimal
+  packed_at: '2026-11-07T00:08:31.997405+00:00'
+  bundle_files:
+    instructions/pensieve-planning.instructions.md: 802a2649b53c07aa087681fea1efee571a3e98d6a2924edbe356021cd5da9dcd
+    instructions/xp-development.instructions.md: c0ff8d540d48b219ed11b4f38f66060d333839ac3cd6bf8fa46b7b9319e18365
+    plugin.json: 9732f8270cd19f067e532bb07d88e365092c38fad2ca3dbbe1c6a99141e00354
+    skills/xp-brainstorm-feature/SKILL.md: b3a2d4452a87e16dbdb6aaa0b0744a95fff0b806761842c8d5e7c8c04a56b860
+    skills/xp-brainstorm-feature/references/domain-docs.md: 20b751c5936d92743618614d543b9b7f8f2d901dd4b000cd84d3a2cedb59ed0f
+    skills/xp-brainstorm-feature/references/upstream-license.txt: 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+    skills/xp-brainstorm-feature/references/upstream.md: 2ba039d91c84c7ed1a0785144f15eb991f29491b900781a7f01e0d6bf0c5d3c6
+    skills/xp-plan-feature/SKILL.md: bfd91cc62b6967f9ffd365ad66cbf331fbc7fb74439ceb84f14b28111a6d12b3
+    skills/xp-plan-feature/references/behavior-task-contract.md: f14437b696ef34d405361211af111994910309197109de108108781437373749
+    skills/xp-plan-feature/references/design-for-change.md: ed48d6a1a0504a26ceb33d2806413bdc6417ce85dcbaf8f49a5fd5c0069fef68
+    skills/xp-plan-feature/references/refactoring-mechanics.md: 65e391a75c44329ccafeede96414f3331d16810a3fecf421717bab5e46eb3e5c
+    skills/xp-plan-feature/references/work-shapes.md: d8c9e430b0a1d6e2fe98b4fc94d47408875f6a9a26e2d92ad33d801c4d8f896b
+    skills/xp-review-feature-plan/SKILL.md: 99f05f9a4a3d17eef123551bfe4b352c2a593f145cddc752f5095851a5a66daa
+    skills/xp-review-production-refactoring/SKILL.md: 89c606ee317d97e5689b69258f38c6f901d07fa4729affa65a251e7d21de0337
+    skills/xp-review-production-refactoring/agents/openai.yaml: 17a0a36a0234f02af60a9ce8e30dc177f1327a48e8208b57f3bcb64fae6402ff
+    skills/xp-review-test-refactoring/SKILL.md: 1136ce03f85a47d5752600c8bc78c563aaca7e7a6be328218c60becfb85531f3
+    skills/xp-review-test-refactoring/agents/openai.yaml: 2d396326adcd2e194de2ff59b44dd2d297b6eb30be4c89fd275d6724c7575d9a
+    skills/xp-update-feature-status/SKILL.md: f6db98265b367d8cd6e8507283f9d8dd36d66a392e769c32ab59f9606a3ad7cd
+lockfile_version: '1'
+generated_at: '2026-07-23T00:00:00+00:00'
+apm_version: 0.23.1
+dependencies: []

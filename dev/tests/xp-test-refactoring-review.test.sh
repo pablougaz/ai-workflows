@@ -2,8 +2,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-SKILL="$REPO_ROOT/packages/xp-agent-workflow/.apm/skills/xp-review-test-refactoring/SKILL.md"
-METADATA="$REPO_ROOT/packages/xp-agent-workflow/.apm/skills/xp-review-test-refactoring/agents/openai.yaml"
+SKILL="$REPO_ROOT/releases/xp-agent-workflow/xp-agent-workflow-0.6.0/skills/xp-review-test-refactoring/SKILL.md"
+METADATA="$REPO_ROOT/releases/xp-agent-workflow/xp-agent-workflow-0.6.0/skills/xp-review-test-refactoring/agents/openai.yaml"
 EVALS="$REPO_ROOT/dev/evals/xp-test-refactoring-review.json"
 
 fail() {
@@ -67,4 +67,4 @@ whole_file_matches 'No worthwhile refactoring.*Scope.*Green proof' "$SKILL" || f
 
 node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$EVALS" || fail "test-refactoring evaluations are invalid JSON"
 
-echo "PASS: XP test refactoring review is focused, expressive, and behavior-preserving"
+echo "PASS: historical XP 0.6.0: XP test refactoring review is focused, expressive, and behavior-preserving"

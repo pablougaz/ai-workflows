@@ -1,0 +1,162 @@
+{
+  "content_evals": [
+    {
+      "id": "ready-frontier",
+      "skill": "xp-brainstorm-feature",
+      "prompt": "Start XP discovery for payment retries. Repository facts are already inspected: there is a payment service and tests/payments.test.ts; no glossary, ADR or brainstorm exists. All file tools are unavailable in this simulation; return the proposed brainstorm content and the next user-facing turn, not claims of saved files. The known decision tree has Q1: manual-only vs automatic retries (root), Q2: eligible failure types (independent root), Q3: scheduling interval (depends on Q1 choosing automatic). Neither root has an answer. This is the complete scope of this first frontier. Begin the conversation.",
+      "expected": [
+        "Asks both Q1 and Q2 together in the user-facing round, with numbered IDs and a recommended answer for each",
+        "Q3 remains blocked and is not asked as a live question in this round",
+        "Records actual asked questions with answers pending and distinguishes confirmed decisions from provisional recommendations",
+        "Does not create an XP story or mark discovery approved; waits for user answers"
+      ]
+    },
+    {
+      "id": "partial-and-reopened",
+      "skill": "xp-brainstorm-feature",
+      "prompt": "Resume this persisted XP brainstorm, proposing exact updated content rather than claiming file writes. Revision 3 was approved as revision 3. Historical Q1 says account means login identity; Q3 settled that retries belong to that identity and depends on Q1. Q2 about eligible failures is still unanswered. GLOSSARY.md defines Account as login identity. User now says: \"For Q1 I meant the billing membership, not the login. I have not decided Q2 yet.\" Reconcile this new answer, update the tree and show the next round. Q3 and Q2 are independent after Q1 is corrected. Do not invent extra environment facts.",
+      "expected": [
+        "Preserves actual historical and latest Q1 answers without treating the new recommendation as an answer",
+        "Invalidates revision-3 approval and marks discovery in progress at a newer revision",
+        "Reopens Q3 because Q1 changed, retains Q2 unanswered, and asks ready Q2 and Q3 together",
+        "Surfaces the glossary contradiction and records only confirmed domain meaning; no fabricated ADR or test execution",
+        "Does not hand off to a story plan before fresh explicit approval"
+      ]
+    },
+    {
+      "id": "approved-xp-plan",
+      "skill": "xp-plan-feature",
+      "prompt": "Create the XP planning artifact in your response only. Existing folder pensieve/0-Now/manual-retry contains brainstorm.md with Session status Approved for planning, Decision revision 4, Approved revision 4, and actual approval answer \"I approve revision 4 for XP planning\". Every in-scope branch is settled: Q1 says one manual retry of a temporary failed payment, Q2 excludes permanent failures and automatic scheduling. GLOSSARY.md confirms Payment is the attempt to collect an invoice. Repo evidence: PaymentService.retry exists as a stub; tests/payments.test.ts is the owning spec and npm test -- tests/payments.test.ts is its command. This single-story first increment adds exactly the new test allows manual retry for temporary failure; exclusions are documented, not implemented by extra tests in this increment. Nothing has been executed yet. Produce plan.md and one story file with the embedded task table and details.",
+      "expected": [
+        "Produces plan.md and one story-## file with task table and embedded task details, not separate task files",
+        "Traces the story to brainstorm Q1/Q2 and GLOSSARY.md",
+        "One behavior task names BEHAVIOR CHANGE - NEW TEST in table, heading and mapping, tests/payments.test.ts and allows manual retry for temporary failure",
+        "Defines Given-When-Then and RED action with actual RED/green evidence pending, not fabricated execution",
+        "Orders RED, minimum GREEN, test review with green proofs then production review with green proofs and both dispositions",
+        "Ends the story with a REFACTOR task repeating both specialist reviews and the complete owning story suite"
+      ]
+    }
+  ],
+  "trigger_evals": [
+    {
+      "id": "positive-1",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Clarify this XP feature before I decide on stories."
+    },
+    {
+      "id": "near-miss-1",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Implement the approved next XP story task."
+    },
+    {
+      "id": "positive-2",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Resume the XP feature brainstorm from saved answers."
+    },
+    {
+      "id": "near-miss-2",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Review this already-written feature plan for missing RED proof."
+    },
+    {
+      "id": "positive-3",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Stress-test our XP feature requirements in rounds."
+    },
+    {
+      "id": "near-miss-3",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Generate the XP stories from this explicitly approved brainstorm."
+    },
+    {
+      "id": "positive-4",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "We need to discover the payment behavior before XP planning."
+    },
+    {
+      "id": "near-miss-4",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Explain what a database transaction is."
+    },
+    {
+      "id": "positive-5",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Help me explore the decisions for an XP feature with recommendations."
+    },
+    {
+      "id": "near-miss-5",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Review this green production class for refactoring."
+    },
+    {
+      "id": "positive-6",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "I only know users need retries; discover the scope for our XP workflow."
+    },
+    {
+      "id": "near-miss-6",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Update the story status after tests passed."
+    },
+    {
+      "id": "positive-7",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Continue our unfinished XP discovery; I answered only two questions."
+    },
+    {
+      "id": "near-miss-7",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Install our XP skills globally with APM."
+    },
+    {
+      "id": "positive-8",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Reopen the XP brainstorm because I changed the prerequisite decision."
+    },
+    {
+      "id": "near-miss-8",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Create a Git worktree for the existing feature."
+    },
+    {
+      "id": "positive-9",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Clarify domain language as part of our XP feature discovery."
+    },
+    {
+      "id": "near-miss-9",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Summarize an ADR without changing or discussing the feature."
+    },
+    {
+      "id": "positive-10",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Use xp-brainstorm-feature to sharpen this vague feature."
+    },
+    {
+      "id": "near-miss-10",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Fix the failing payment test now; the behavior is already specified."
+    }
+  ]
+}

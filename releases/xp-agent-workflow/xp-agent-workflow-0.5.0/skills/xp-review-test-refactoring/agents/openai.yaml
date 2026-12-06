@@ -1,0 +1,4 @@
+interface:
+  display_name: "XP Review Test Refactoring"
+  short_description: "Review green tests as expressive behavior"
+  default_prompt: "Use $xp-review-test-refactoring to review this green test scope for worthwhile behavior-preserving refactorings."

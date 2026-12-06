@@ -1,139 +1,69 @@
 ---
 name: xp-plan-feature
-description: Use this skill when turning an approved feature brainstorm or an explicit small request into an XP plan. Classify work shape, create the smallest useful structure, and require RED, minimum GREEN, test refactoring with green proof, then production refactoring with green proof for every behavior change. Do not implement the plan.
+description: Use this skill to turn an approved XP brainstorm or an explicit small request into a succinct feature plan with discrete, testable story tasks. Do not implement the plan.
 ---
 
-# Feature Planning
+# XP Feature Planning
 
-Create a plan for **$ARGUMENTS:Feature name**. Keep `plan.md` and story files succinct: numbered bullet lists, single-sentence descriptions, and no long narrative.
+Read the request, project guidance and relevant code/tests. For brainstormed
+work, reload `brainstorm.md` and its domain-document links; require explicit
+approval that still covers current decisions. Reopened material questions
+return to `$xp-brainstorm-feature`. A sufficiently explicit small request can
+be planned directly. Planning approval is not implementation authorization.
 
-Before creating files, classify the work shape. Read `references/work-shapes.md` if there is any ambiguity.
+## Choose the smallest structure
 
-## Feature Folder Setup
+Follow the project's planning location and naming. For an ambiguous work size,
+read [work shapes](references/work-shapes.md). Default to
+`pensieve/3-Backlog/feature-###-name/` when no convention exists. Use an epic
+only for multiple features; a small feature needs one story, not forced slices.
 
-- Check if the feature folder exists in `./pensieve/` or `./plan/`.
-- If not found, ask which priority folder to use: `0-Now`, `1-Next`, `2-Later`, `3-Backlog`, or `9-Completed`.
-- Default to `3-Backlog` when the user has no preference.
-- Create the smallest useful structure:
-  - epic folder when the work contains multiple features.
-  - feature folder with multiple story files when the work contains multiple shippable behaviors.
-  - feature folder with one story file when the work is a single-story feature.
-- Check for `brainstorm.md` in the feature folder. For brainstormed work, require
-  the brainstorm to be explicitly approved for planning; an in-progress or
-  provisional brainstorm cannot authorize a plan.
-- If `brainstorm.md` is missing, ask the user to run
-  `$xp-brainstorm-feature` first or provide enough explicit context when the
-  work is small and does not need brainstorming.
+Order stories by useful, shippable behavior, simplest first. Tasks live in the
+story, never separate task files. Read the
+[behavior-task contract](references/behavior-task-contract.md) before drafting
+tasks; it owns task types, exact test mappings, coverage and the TDD sequence.
 
-## plan.md Structure
+## Keep plans task-first
 
-Create `plan.md` with:
+`plan.md`: title/status, one or two overview sentences, then the story table
+(`Story | Description | Status`). Below it, include only needed scope decisions,
+domain links, design constraints, project completion commands/policy and the
+current independent review verdict. Story tasks are the behavior inventory;
+link existing coverage or approved exclusions only where needed to reconcile
+scope. Avoid a second table duplicating every task's test mapping.
 
-- Feature title.
-- Brief overview, 2-3 sentences maximum.
-- Story tracking table: Story | Description | Status.
-- Implementation Notes section covering abstractions, patterns, and testability approach.
+`story-##-description.md`: title/status, one or two overview sentences, then the
+task table (`# | Task | Type | Status`), followed immediately by task details
+using the contract. Start work as `Not Started`, marking the first item `Next`.
+End every story with a final REFACTOR task covering both specialist reviews
+over the complete story scope and the full story suite. Then place an explicit
+closing checkpoint, owned by the implementer: after that task completes, run
+`$xp-definition-of-done` for the story before handing it off as Done.
 
-## Story Breakdown Rules
+Each feature/epic `plan.md` also includes a closeout checkpoint, owned by the
+orchestrator, invoking `$xp-definition-of-done` once required children and
+parent acceptance are complete. Checkpoints are closing instructions in the
+existing work items, not extra tasks/stories whose completion depends on DoD.
+Use actual project check commands/policy or mark unresolved requirements open.
+The planner creates these checkpoints; their owners execute them independently
+of whether a project repeats the rule in AGENTS.md.
 
-- Behavior-driven, not implementation-driven.
-- First question: "What is the first behavior test I want to write?"
-- Use Given-When-Then for behavior tasks.
-- Keep stories small and shippable.
-- Do not create stories inside stories.
-- Do not force a tiny feature into multiple stories; use one story with tasks.
-- Use fewer than 10 stories, ideally around 5.
-- If a feature needs more than 10 stories, suggest splitting it into an epic with features.
-- Do not create abstraction-only stories; abstractions emerge through REFACTOR tasks.
-- Order stories from simplest observable behavior to most complex.
-- Use statuses: Not Started, Next, In Progress, Completed.
-- Start all stories as Not Started except the recommended first story, which is Next.
-- Name story files as `story-##-description.md`.
-- End every story with a final REFACTOR task that repeats both specialist
-  reviews over the complete story scope, resolves or explicitly dispositions
-  every actionable finding, and reruns the relevant story test suite.
+Keep current outcomes with their owning task. Update them in place; use Git
+history for chronology. Routine review/completion results belong in these
+existing files. Research artifacts are justified only by a concrete unresolved
+question or reproducible raw capture; name their purpose and owner once.
+A restart note is needed only for essential state not recoverable from the
+plan, code and Git; keep that state in the existing work item unless project
+policy requires a separate location. Do not append session diaries or save
+routine test logs as new evidence documents.
 
-## TDD Task Rules
+## Design and review handoff
 
-Each story task is one of:
+For structural preparation or refactoring tasks, read
+[design and refactoring mechanics](references/refactoring-mechanics.md).
+Speculative abstractions do not become stories.
 
-- REFACTOR: extract or rearrange code while all existing tests stay green.
-- BEHAVIOR CHANGE - NEW TEST: add one named test, make it pass, then refactor.
-- BEHAVIOR CHANGE - CHANGE EXISTING: change one named existing assertion,
-  make it pass, then refactor.
-
-Before drafting or revising any behavior task, read
-`references/behavior-task-contract.md`. By default, one behavior task owns
-exactly one named test or changed assertion. Same-behavior test variants may
-share a task only through that contract's numbered form; split different
-behaviors, owners, boundaries, subtypes, or independently achievable cycles.
-
-Do not create separate task files. Tasks live in the story markdown file, first in the task status table and then in the task detail section.
-
-A BEHAVIOR CHANGE task is the full TDD cycle. Do not split "write test" and
-"make test pass" into separate tasks. State its ordered lifecycle explicitly:
-RED, minimum GREEN, `$xp-review-test-refactoring` over the complete owning test
-scope, accepted test refactorings one mechanical step at a time with green
-proof after each, `$xp-review-production-refactoring`, then accepted production
-refactorings one mechanical step at a time with a second green proof. Record
-both review dispositions before completion.
-For every test-refactoring finding, each mechanical step immediately reruns its
-complete owning specification, finding completion runs all affected
-specifications, and the commit or story boundary runs the broader behavior
-suite or final gate.
-
-For BEHAVIOR CHANGE - CHANGE EXISTING, intentionally change the named existing
-assertion or expectation to the new desired behavior first. Run the test and
-record the observed RED failure, then make the minimum production change to pass.
-
-If adding a behavior feels awkward, add a REFACTOR task first to make the change easy. Read `references/refactoring-mechanics.md` and `references/design-for-change.md` when drafting REFACTOR tasks.
-
-## Story File Structure
-
-Each story file contains:
-
-- Story title.
-- Brief description, 1-2 sentences.
-- Task status table: # | Task | Type | Status. Type uses the full
-  `BEHAVIOR CHANGE - NEW TEST` or `BEHAVIOR CHANGE - CHANGE EXISTING` subtype,
-  never generic `BEHAVIOR CHANGE`.
-- Task details section below the table.
-
-Use this task heading format:
-
-```text
-Task ##: Task Name - TYPE DETAIL
-```
-
-For BEHAVIOR CHANGE - NEW TEST:
-
-- Name the new behavior in Given-When-Then format.
-- Include a test mapping labeled with the full subtype, exact test file, exact
-  test name, RED action, and observed RED result.
-- End with a Refactor bullet naming the complete post-GREEN test-review,
-  test-refactor, production-review, and production-refactor sequence and its
-  green proofs.
-
-For BEHAVIOR CHANGE - CHANGE EXISTING:
-
-- Describe the behavior change.
-- Include a test mapping labeled with the full subtype, exact test file, exact
-  test name, exact assertion or expectation changed, and observed RED result.
-- End with a Refactor bullet naming the complete post-GREEN test-review,
-  test-refactor, production-review, and production-refactor sequence and its
-  green proofs.
-
-For REFACTOR:
-
-- State what abstraction or structure changes.
-- Name the refactoring mechanic.
-- Explain why the refactor makes the next behavior change easier.
-- Name the existing test command or test case that proves behavior is preserved before and after the step.
-
-The final story task is a REFACTOR task: establish green, run
-`$xp-review-test-refactoring`, resolve or explicitly disposition its findings
-with green proof after each accepted step, then run
-`$xp-review-production-refactoring`, resolve or explicitly disposition its
-findings with another green proof, and finally run the complete story suite. If
-either review finds nothing worthwhile, record that result and leave that code
-alone.
+Before implementation, require `$xp-review-feature-plan`. That skill owns the
+independent-agent gate and review record; the orchestrator arranges its handoff
+under existing collaboration authority. Leave readiness
+`Awaiting independent review` until the assigned reviewer supplies a verdict.

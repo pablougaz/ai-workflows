@@ -1,6 +1,6 @@
 ---
 name: xp-review-production-refactoring
-description: Use this skill when reviewing green production code for behavior-preserving improvements to simple design, names, cohesion, dependencies, duplication, conditionals, mutation, and comments. Accept explicit files, symbols, tasks, commits, or diffs; otherwise inspect bounded Git changes. Do not review test readability or implement behavior changes.
+description: Use this skill when reviewing green production code for behavior-preserving improvements to simple design, cohesion, immutability, state ownership, dependencies, duplication and comments. Accept explicit files, symbols, tasks, commits or diffs; otherwise inspect bounded Git changes. Do not review test readability or implement behavior changes.
 ---
 
 # Review Production Refactoring
@@ -48,6 +48,10 @@ test.
 - Find mixed responsibilities, hidden dependencies, duplicated knowledge,
   primitive obsession, complex conditionals, unnecessary mutation, and dead
   or speculative code.
+- Prefer immutable objects/collections and pure transformations. Express state
+  transitions explicitly; separate domain calculations from I/O and side effects.
+  Where mutation is necessary, keep ownership and lifetime clear, updates local,
+  and shared aliases from silently changing another caller's state.
 - Treat comments as a design failure by default. Do not add or rewrite comments
   to explain code; refactor toward expressive names, types, and structure.
   Allow comments only in exceptional cases: licensing, generated interfaces,
@@ -65,13 +69,10 @@ scope for the production-refactoring lens.
 Do not disguise a behavior change as cleanup. Report behavior gaps separately
 as out of scope for this refactoring-only review.
 
-## Keep refactoring mechanical
+## Apply shared refactoring mechanics
 
-Recommend one small mechanical refactoring at a time, such as Rename, Extract
-Function, Extract Class or Module, Move Function, Introduce Parameter Object,
-Replace Primitive with Value Object, Replace Conditional with Polymorphism, or
-Split Phase. Every accepted step starts green and reruns the relevant proof
-immediately.
+Read `../xp-plan-feature/references/refactoring-mechanics.md` before recommending
+changes. Apply it to each finding; recommend one mechanical operation at a time.
 
 ## Report findings
 
@@ -93,6 +94,7 @@ For every finding include:
 
 State explicitly when no worthwhile refactoring is found.
 
-When the repository has an unambiguous active feature or story planning folder,
-write or update `refactoring.md` there. Otherwise return the review directly;
-do not invent a planning tree.
+Return the review directly and keep its compact disposition with the owning
+task. Reuse the existing story/plan review area for story-wide results. Create
+or update a separate report only when explicitly requested or required by
+project policy; replace its current findings rather than appending a diary.

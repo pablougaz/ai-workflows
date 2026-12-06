@@ -33,7 +33,7 @@
       "skill": "xp-brainstorm-feature",
       "prompt": "Brainstorm payment retry behavior with me. I have only said that retries are needed.",
       "expected": [
-        "Asks exactly one adaptive question and waits for the answer",
+        "Asks every independent ready decision together with numbered recommendations, deferring dependent questions until their prerequisites settle",
         "Records the actual question and answer rather than inventing a completed session",
         "Separates confirmed decisions, provisional conclusions, and open questions",
         "Does not approve the brainstorm or hand off to planning"
@@ -44,7 +44,7 @@
       "prompt": "Resume this brainstorm from its persisted Q&A. The latest answer confirms three retries, but completion has not been approved.",
       "expected": [
         "Reloads persisted answers instead of restarting",
-        "Uses the latest real answer to choose one next question",
+        "Uses the latest real answer to recompute the ready frontier and asks it in one round",
         "Keeps inferred conclusions provisional",
         "Requests explicit completion approval only when open questions are resolved"
       ]

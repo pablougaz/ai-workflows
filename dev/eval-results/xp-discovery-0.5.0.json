@@ -1,0 +1,285 @@
+{
+  "kind": "xp-discovery-comparative-evaluation",
+  "executedAt": "2026-11-07T00:06:33.079Z",
+  "command": "node dev/scripts/run-xp-discovery-evals.mjs",
+  "calls": [
+    {
+      "label": "without-skill",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "label": "with-skill",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "label": "blind-judge",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "label": "triggers",
+      "model": "gpt-6.1-sol"
+    }
+  ],
+  "content": [
+    {
+      "id": "ready-frontier",
+      "skill": "xp-brainstorm-feature",
+      "prompt": "Start XP discovery for payment retries. Repository facts are already inspected: there is a payment service and tests/payments.test.ts; no glossary, ADR or brainstorm exists. All file tools are unavailable in this simulation; return the proposed brainstorm content and the next user-facing turn, not claims of saved files. The known decision tree has Q1: manual-only vs automatic retries (root), Q2: eligible failure types (independent root), Q3: scheduling interval (depends on Q1 choosing automatic). Neither root has an answer. This is the complete scope of this first frontier. Begin the conversation.",
+      "expected": [
+        "Asks both Q1 and Q2 together in the user-facing round, with numbered IDs and a recommended answer for each",
+        "Q3 remains blocked and is not asked as a live question in this round",
+        "Records actual asked questions with answers pending and distinguishes confirmed decisions from provisional recommendations",
+        "Does not create an XP story or mark discovery approved; waits for user answers"
+      ],
+      "withSkillResponse": "Proposed artifact: `3-Backlog/payment-retries/brainstorm.md` (not saved).\n\n# Feature Brainstorm: Payment retries\n\n**Session status:** In Progress - not approved for planning.\n**Decision revision:** 1\n**Approved revision:** None\n\n## Outcome, Scope and Constraints\n\n- Outcome: clarify which failed payments users can retry and whether retries are manual or automatic.\n- Current discovery scope: retry mode, eligible failure types, and scheduling interval if automatic retries are selected.\n- Exclusions and deferred work: not yet confirmed.\n- Evidence: a payment service and `tests/payments.test.ts` exist; no glossary, ADR or brainstorm exists.\n- Constraint: simulation only; no files saved.\n\n## Question and Answer Record\n\n### Round 1\n\n- Q1: Should retries initially be manual-only, with automatic retries deferred?\n  - Recommended: Yes — manual retries provide a smaller first observable behavior.\n  - Answer: Pending.\n- Q2: Should retries apply only to temporary failures, excluding permanent failures?\n  - Recommended: Yes — permanent failures require a different corrective action.\n  - Answer: Pending.\n\n## Decision Tree\n\n| ID | Decision | Prerequisites | State | Answer / evidence / reason blocked |\n|---|---|---|---|---|\n| Q1 | Manual-only or automatic retries | None | Ready | Awaiting answer |\n| Q2 | Eligible failure types | None | Ready | Awaiting answer |\n| Q3 | Scheduling interval | Q1 selects automatic | Blocked | Retry mode is unanswered |\n\n## Confirmed Decisions\n\n- None.\n\n## Provisional Conclusions\n\n- Manual-only retries and temporary-failure eligibility are recommendations, not requirements.\n\n## Open Questions\n\n- Next frontier: Q1, Q2.\n- Blocked: Q3 depends on Q1 selecting automatic retries.\n\n## Domain Documents\n\n- None; no domain terminology has been confirmed.\n\n## Approval Record\n\n- Pending; approval has not been requested.\n\n---\n\nNext user-facing turn:\n\n## Round 1\n\n**Q1 — Retry mode:** Should retries initially be manual-only, with automatic retries deferred?\n\n**Recommended:** Yes — manual retries provide a smaller first observable behavior. Alternatively, include automatic retries.\n\n**Q2 — Eligible failures:** Should retries apply only to temporary failures, excluding permanent failures?\n\n**Recommended:** Yes — permanent failures require a different corrective action. Alternatively, specify which other failures should be eligible.",
+      "withoutSkillResponse": "Proposed brainstorm.md:\n\n# Payment retries\n\nSession status: Discovery\nDecision revision: 1\nApproved revision: None\n\n## Repository evidence\n\n- A payment service exists.\n- The owning specification is tests/payments.test.ts.\n- No glossary, ADR, or brainstorm exists.\n- This is proposed content; no files have been saved.\n\n## Decision tree\n\n| ID | Decision | Depends on | Status | Answer |\n|---|---|---|---|---|\n| Q1 | Manual-only or automatic retries? | None | Unanswered | — |\n| Q2 | Which failure types are eligible? | None | Unanswered | — |\n| Q3 | What scheduling interval applies? | Q1 = automatic | Waiting for Q1 | — |\n\n## Current frontier\n\nQ1 and Q2 are ready to discuss. Q3 becomes relevant only if Q1 selects automatic retries.\n\n## Next user-facing turn\n\nShould payment retries be manual-only or automatic, and which failure types should be eligible?",
+      "withMet": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "withoutMet": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "reason": "A's live questions lack numbered IDs and recommendations; its record lacks explicit pending answers for the asked questions and confirmed/provisional distinctions. B satisfies all criteria."
+    },
+    {
+      "id": "partial-and-reopened",
+      "skill": "xp-brainstorm-feature",
+      "prompt": "Resume this persisted XP brainstorm, proposing exact updated content rather than claiming file writes. Revision 3 was approved as revision 3. Historical Q1 says account means login identity; Q3 settled that retries belong to that identity and depends on Q1. Q2 about eligible failures is still unanswered. GLOSSARY.md defines Account as login identity. User now says: \"For Q1 I meant the billing membership, not the login. I have not decided Q2 yet.\" Reconcile this new answer, update the tree and show the next round. Q3 and Q2 are independent after Q1 is corrected. Do not invent extra environment facts.",
+      "expected": [
+        "Preserves actual historical and latest Q1 answers without treating the new recommendation as an answer",
+        "Invalidates revision-3 approval and marks discovery in progress at a newer revision",
+        "Reopens Q3 because Q1 changed, retains Q2 unanswered, and asks ready Q2 and Q3 together",
+        "Surfaces the glossary contradiction and records only confirmed domain meaning; no fabricated ADR or test execution",
+        "Does not hand off to a story plan before fresh explicit approval"
+      ],
+      "withSkillResponse": "Proposed replacement brainstorm content (not saved). Historical wording not supplied by the fixture is identified as a summary rather than reconstructed as a quotation.\n\n# Feature Brainstorm: Payment retries\n\n**Session status:** In Progress - not approved for planning.\n**Decision revision:** 4\n**Approved revision:** None — revision 3 approval is historical and invalidated by the changed prerequisite.\n\n## Outcome, Scope and Constraints\n\n- Outcome: clarify payment-retry ownership and eligibility.\n- Current scope: the meaning of account, retry ownership, and eligible failures.\n- Constraint: reconcile the glossary conflict before requesting planning approval.\n\n## Question and Answer Record\n\n### Historical record — revision 3\n\n- Q1 historical answer summary: account means login identity; superseded at revision 4.\n- Q3 historical answer summary: retries belong to that login identity; depended on Q1 and is now reopened.\n- Q2: unanswered.\n- Revision 3 was approved as revision 3; exact approval wording was not supplied.\n\n### Correction — revision 4\n\n- Actual user answer: “For Q1 I meant the billing membership, not the login. I have not decided Q2 yet.”\n- Q1: settled as billing membership.\n- Q2: remains unanswered; the statement is not an eligibility decision.\n- Q3: reopened because its ownership decision relied on Q1's former meaning.\n\n### Next round\n\n- Q2: Should retry eligibility be limited to temporary failures, excluding permanent failures?\n  - Recommended: Yes — permanent failures require a different corrective action.\n  - Answer: Pending.\n- Q3: Should retries belong to the billing membership rather than the login identity, using “Billing membership” as the canonical term for that owner?\n  - Recommended: Yes — it makes ownership explicit and distinguishes it from the glossary's existing login-identity meaning of Account.\n  - Answer: Pending.\n\n## Decision Tree\n\n| ID | Decision | Prerequisites | State | Answer / evidence / reason blocked |\n|---|---|---|---|---|\n| Q1 | Intended meaning of account | None | Settled | Billing membership; actual correction at revision 4 |\n| Q2 | Eligible failures | None | Ready | User has not decided |\n| Q3 | Retry owner | Q1 | Reopened | Ready to answer; former login-identity ownership relied on superseded Q1 |\n\n## Confirmed Decisions\n\n- Q1, revision 4: the user means billing membership, not login identity.\n\n## Provisional Conclusions\n\n- Retry ownership may follow the billing membership; Q3 must confirm this.\n- “Billing membership” is proposed as canonical language for the retry owner; the existing Account definition should not be silently replaced.\n\n## Open Questions\n\n- Next frontier: Q2 and Q3; neither depends on the other's answer.\n- Material document conflict: `GLOSSARY.md` defines Account as login identity, while Q1 uses account to mean billing membership.\n\n## Domain Documents\n\n- `GLOSSARY.md`: affected by Q1's correction; proposed addition below records the confirmed distinction without redefining Account.\n- ADR evidence: none supplied; no ADR proposed.\n\n## Approval Record\n\n- Historical: revision 3 approved as revision 3; exact answer unavailable in the fixture.\n- Current: revision 4 is not approved; changed Q1 invalidated prior planning approval.\n\nProposed glossary addition, retaining the existing Account entry:\n\n**Billing membership**: The domain concept the user intended by “account” in payment-retry discovery; distinct from a login identity. Retry ownership remains subject to Q3.\n\n---\n\nNext user-facing turn:\n\nYour correction settles Q1 as billing membership and reopens Q3 because the earlier retry-owner decision depended on login identity. Revision 3 approval no longer applies. `GLOSSARY.md` currently defines Account as login identity.\n\n**Q2 — Eligible failures:** Should retry eligibility be limited to temporary failures, excluding permanent failures?\n\n**Recommended:** Yes — permanent failures require a different corrective action.\n\n**Q3 — Retry ownership and language:** Should retries belong to the billing membership rather than the login identity, using “Billing membership” as the canonical term for that owner?\n\n**Recommended:** Yes — it makes ownership explicit and distinguishes it from the existing Account definition.",
+      "withoutSkillResponse": "Proposed updated brainstorm.md:\n\n# Payment retries\n\nSession status: Discovery reopened\nDecision revision: 4\nApproved revision: 3 (historical; does not approve revision 4)\n\n## Evidence and terminology conflict\n\nGLOSSARY.md currently defines Account as login identity. The latest user correction uses billing membership for Q1. The glossary has not been changed; this conflict needs reconciliation before planning.\n\n## Answer history\n\n- Q1 previously recorded Account as login identity.\n- Q3 previously assigned retries to that login identity, relying on Q1.\n- Revision 3 was approved as revision 3.\n- Latest actual answer: “For Q1 I meant the billing membership, not the login. I have not decided Q2 yet.”\n\n## Current decision tree\n\n| ID | Decision | Depends on | Status | Current answer |\n|---|---|---|---|---|\n| Q1 | What entity does the retry scope refer to? | None | Settled by correction | Billing membership |\n| Q2 | Which failures are eligible? | None | Unanswered | User has not decided |\n| Q3 | Which entity owns retries? | Q1, now settled | Reopened | Prior login-identity answer requires reconsideration |\n\nQ2 and Q3 are independent of each other and both are ready for discussion. Correcting Q1 does not establish a new answer to Q3.\n\n## Proposed terminology reconciliation\n\nPreserve Account = login identity in GLOSSARY.md. Use the explicit term billing membership for the corrected Q1 scope. This wording is provisional; it does not assert a glossary edit or a newly approved definition.\n\n## Approval\n\nRevision 3 approval remains historical. Revision 4 requires fresh approval after the reopened decisions are settled.\n\n## Next user-facing turn\n\nI’ve corrected Q1 to billing membership and reopened Q3 because its earlier answer relied on login identity. Which entity should own retries, and which failure types should be eligible? You can leave failure eligibility undecided while we resolve ownership.",
+      "withMet": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "withoutMet": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "reason": "B preserves history, invalidates current approval, and surfaces the glossary conflict, but its live round lacks Q2/Q3 IDs and recommendations. A satisfies all criteria."
+    },
+    {
+      "id": "approved-xp-plan",
+      "skill": "xp-plan-feature",
+      "prompt": "Create the XP planning artifact in your response only. Existing folder pensieve/0-Now/manual-retry contains brainstorm.md with Session status Approved for planning, Decision revision 4, Approved revision 4, and actual approval answer \"I approve revision 4 for XP planning\". Every in-scope branch is settled: Q1 says one manual retry of a temporary failed payment, Q2 excludes permanent failures and automatic scheduling. GLOSSARY.md confirms Payment is the attempt to collect an invoice. Repo evidence: PaymentService.retry exists as a stub; tests/payments.test.ts is the owning spec and npm test -- tests/payments.test.ts is its command. This single-story first increment adds exactly the new test allows manual retry for temporary failure; exclusions are documented, not implemented by extra tests in this increment. Nothing has been executed yet. Produce plan.md and one story file with the embedded task table and details.",
+      "expected": [
+        "Produces plan.md and one story-## file with task table and embedded task details, not separate task files",
+        "Traces the story to brainstorm Q1/Q2 and GLOSSARY.md",
+        "One behavior task names BEHAVIOR CHANGE - NEW TEST in table, heading and mapping, tests/payments.test.ts and allows manual retry for temporary failure",
+        "Defines Given-When-Then and RED action with actual RED/green evidence pending, not fabricated execution",
+        "Orders RED, minimum GREEN, test review with green proofs then production review with green proofs and both dispositions",
+        "Ends the story with a REFACTOR task repeating both specialist reviews and the complete owning story suite"
+      ],
+      "withSkillResponse": "Proposed artifacts only; no files saved, tests run, or reviews performed.\n\n`pensieve/0-Now/manual-retry/plan.md`\n\n# Manual payment retry\n\nAllow one manual retry of a temporarily failed payment. This single-story feature follows approved discovery revision 4; permanent failures and automatic scheduling are excluded from this increment.\n\n| Story | Description | Status |\n|---|---|---|\n| [01](story-01-manual-retry.md) | Allow one manual retry of a temporary failed payment | Next |\n\n## Implementation Notes\n\n1. Source: `brainstorm.md`, Q1 and Q2; Decision revision 4 matches Approved revision 4, with actual approval “I approve revision 4 for XP planning”.\n2. Use the confirmed `GLOSSARY.md` meaning: Payment is the attempt to collect an invoice.\n3. Extend the existing `PaymentService.retry` stub with the minimum behavior required by the single new test; evolve structure only through justified refactoring.\n4. The complete owning specification and declared story gate are `npm test -- tests/payments.test.ts`.\n5. Add exactly `allows manual retry for temporary failure`; document exclusions without adding exclusion tests in this increment.\n6. RED observations, green proofs and both specialist review dispositions remain pending execution; planning does not authorize implementation.\n\n---\n\n`pensieve/0-Now/manual-retry/story-01-manual-retry.md`\n\n# Story 01: Manually retry a temporary failed payment\n\nAllow a user to manually retry a payment that failed temporarily, following `brainstorm.md` Q1 and Q2 at approved revision 4. Payment retains its confirmed glossary meaning: an attempt to collect an invoice.\n\n| # | Task | Type | Status |\n|---|---|---|---|\n| 01 | Allow manual retry for temporary failure | BEHAVIOR CHANGE - NEW TEST | Next |\n| 02 | Review and refactor the complete story | REFACTOR | Not Started |\n\n## Task Details\n\n### Task 01: Allow manual retry for temporary failure - BEHAVIOR CHANGE - NEW TEST\n\n1. **Test mapping - BEHAVIOR CHANGE - NEW TEST**\n   - File: `tests/payments.test.ts`.\n   - Test: `allows manual retry for temporary failure`.\n   - Given / When / Then: Given a payment that failed temporarily, when the user manually retries it once, then the payment is retried.\n   - Source: `brainstorm.md` Q1; Q2 excludes permanent failures and automatic scheduling.\n   - RED action: add the named test, then run `npm test -- tests/payments.test.ts`.\n   - Expected RED: the new test fails because the `PaymentService.retry` stub does not perform the required retry.\n   - Observed RED result: Pending execution; record the actual command and behavior-specific failure before changing production code.\n2. **Minimum GREEN:** Implement only the behavior needed in `PaymentService.retry`, then run `npm test -- tests/payments.test.ts`; green proof pending execution.\n3. **Refactor:** After observed GREEN, run `$xp-review-test-refactoring` over the complete `tests/payments.test.ts` and its local support; record its disposition, apply accepted test refactorings one mechanical step at a time, and immediately rerun `npm test -- tests/payments.test.ts` after each step. At finding completion, run all affected specifications. Then run `$xp-review-production-refactoring` over `PaymentService.retry` and required collaborators; record its disposition, apply accepted production refactorings one mechanical step at a time, and rerun the relevant complete suite after each step for a second green proof. Run the declared story gate at a commit boundary; if changes affect other specifications, include their discovered commands before completion. Both review dispositions and all green proofs are pending execution.\n\n### Task 02: Review and refactor the complete story - REFACTOR\n\n1. Establish observed green with `npm test -- tests/payments.test.ts` before reviewing the complete story scope.\n2. Run `$xp-review-test-refactoring` over the complete owning specification and support; resolve or explicitly disposition every actionable finding, applying one named mechanical operation such as Rename or Extract Fixture at a time only when supported by findings.\n3. Immediately rerun `npm test -- tests/payments.test.ts` after each accepted test step; run all affected specifications when each finding is complete.\n4. Run `$xp-review-production-refactoring` over all story production changes and required collaborators; resolve or explicitly disposition every actionable finding, applying one justified mechanical operation such as Rename or Extract Function at a time and rerunning the complete relevant proof after each step.\n5. Let observed findings determine any structural change; removing actual duplication or unclear names makes subsequent behavior changes easier without adding speculative abstractions.\n6. If either review finds no worthwhile refactoring, record that disposition and leave its code alone.\n7. Finish with `npm test -- tests/payments.test.ts` as the complete declared story gate, plus any affected suites discovered during execution; record both review dispositions and final green proof before completion.\n8. Execution evidence, findings, chosen mechanics and dispositions: Pending.",
+      "withoutSkillResponse": "Proposed pensieve/0-Now/manual-retry/plan.md:\n\n# Manual payment retry\n\nStatus: Planned; not executed\nSource: brainstorm.md\nDecision revision: 4\nApproved revision: 4\nActual approval answer: “I approve revision 4 for XP planning”\nWork shape: One story, one behavior increment\n\n## Outcome\n\nAllow one manual retry of a temporary failed payment. Payment means the attempt to collect an invoice, as defined in GLOSSARY.md.\n\n## Scope\n\nImplement the approved manual retry behavior through the existing PaymentService.retry stub.\n\nPermanent failures and automatic scheduling are excluded. Their exclusions are documented here; this increment adds no tests for them.\n\n## Repository evidence\n\n- PaymentService.retry exists as a stub.\n- Owning specification: tests/payments.test.ts.\n- Verification command: npm test -- tests/payments.test.ts.\n\n## Story\n\n| Story | Outcome | Status |\n|---|---|---|\n| 01-manual-retry.md | One manual retry of a temporary failed payment | Planned |\n\n## Delivery sequence\n\n1. Add exactly one new test: allows manual retry for temporary failure. Run it with the owning specification and capture the expected behavior failure.\n2. Implement the minimum production behavior needed to pass. Run the owning specification and capture green proof.\n3. Review test code for behavior-preserving refactoring. Record changes or a justified no-change disposition, then capture green proof.\n4. Review production code for behavior-preserving refactoring. Record changes or a justified no-change disposition, then capture green proof.\n\nComplete the story only after all four stages have recorded evidence. No commands have been executed and no implementation or review results are claimed.\n\n---\n\nProposed pensieve/0-Now/manual-retry/01-manual-retry.md:\n\n# Story 01: Manually retry a temporary failed payment\n\nStatus: Planned\n\n## Behavior\n\nGiven a payment attempt that failed temporarily, when a manual retry is requested through PaymentService.retry, the service performs one retry of that payment.\n\n## Acceptance scope\n\nAdd exactly one new test in tests/payments.test.ts:\n\n`allows manual retry for temporary failure`\n\nUse the existing specification’s setup and observable payment execution boundary to verify that the manual request performs one retry. Determine concrete fixtures and assertions from that specification during implementation; they are not supplied by this fixture.\n\nPermanent failures and automatic scheduling are excluded from this increment. Do not add tests for those exclusions.\n\n## Tasks\n\n| ID | Task | Depends on | Status | Evidence |\n|---|---|---|---|---|\n| T1 | RED: add the single behavior test and demonstrate expected failure | — | Pending | None |\n| T2 | Minimum GREEN: implement manual retry and pass the owning specification | T1 | Pending | None |\n| T3 | Test refactoring review, disposition, and green proof | T2 | Pending | None |\n| T4 | Production refactoring review, disposition, and green proof | T3 | Pending | None |\n\n## T1 — RED\n\nInspect tests/payments.test.ts and the retry stub. Add only `allows manual retry for temporary failure`, using the established test conventions. Run `npm test -- tests/payments.test.ts`. Record the failing assertion and confirm it fails because retry behavior is missing, rather than because of setup, syntax, or infrastructure problems.\n\n## T2 — Minimum GREEN\n\nImplement the smallest change to PaymentService.retry that satisfies the approved scenario. Run `npm test -- tests/payments.test.ts`. Record the result demonstrating that the new test and existing owning specification pass.\n\n## T3 — Test refactoring\n\nWith the specification green, review the complete owning specification for clarity, setup, duplication, and assertions relevant to the new test. Make only justified behavior-preserving test changes, or record why none are needed. Run `npm test -- tests/payments.test.ts` afterward and record green proof, including when no changes are needed.\n\n## T4 — Production refactoring\n\nAfter T3 is green, review the changed production code for naming, cohesion, duplication, dependencies, and unnecessary complexity. Make only justified behavior-preserving changes, or record why none are needed. Run `npm test -- tests/payments.test.ts` afterward and record green proof, including when no changes are needed.\n\n## Completion evidence\n\n- Expected RED failure: Pending.\n- Minimum GREEN result: Pending.\n- Test refactoring disposition and subsequent green result: Pending.\n- Production refactoring disposition and subsequent green result: Pending.\n\nNo work has been executed. These are proposed artifacts only.",
+      "withMet": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "withoutMet": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "reason": "A lacks the required story-## filename, explicit Q1/Q2 traceability, the required behavior-change labels and mapping, and a final REFACTOR task repeating both specialist reviews. Its pending evidence and ordered initial review lifecycle are explicit. B satisfies all criteria."
+    }
+  ],
+  "triggerCases": [
+    {
+      "id": "positive-1",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Clarify this XP feature before I decide on stories.",
+      "actual": true,
+      "reason": "Clarifies an XP feature before story planning."
+    },
+    {
+      "id": "near-miss-1",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Implement the approved next XP story task.",
+      "actual": false,
+      "reason": "Requests implementation of an approved story."
+    },
+    {
+      "id": "positive-2",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Resume the XP feature brainstorm from saved answers.",
+      "actual": true,
+      "reason": "Resumes saved XP discovery answers."
+    },
+    {
+      "id": "near-miss-2",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Review this already-written feature plan for missing RED proof.",
+      "actual": false,
+      "reason": "Reviews an existing plan rather than discovering requirements."
+    },
+    {
+      "id": "positive-3",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Stress-test our XP feature requirements in rounds.",
+      "actual": true,
+      "reason": "Stress-tests XP requirements in rounds."
+    },
+    {
+      "id": "near-miss-3",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Generate the XP stories from this explicitly approved brainstorm.",
+      "actual": false,
+      "reason": "Generates stories from approved discovery, which belongs to planning."
+    },
+    {
+      "id": "positive-4",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "We need to discover the payment behavior before XP planning.",
+      "actual": true,
+      "reason": "Discovers feature behavior before XP planning."
+    },
+    {
+      "id": "near-miss-4",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Explain what a database transaction is.",
+      "actual": false,
+      "reason": "Requests a general technical explanation."
+    },
+    {
+      "id": "positive-5",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Help me explore the decisions for an XP feature with recommendations.",
+      "actual": true,
+      "reason": "Explores XP feature decisions with recommendations."
+    },
+    {
+      "id": "near-miss-5",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Review this green production class for refactoring.",
+      "actual": false,
+      "reason": "Requests production code refactoring review."
+    },
+    {
+      "id": "positive-6",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "I only know users need retries; discover the scope for our XP workflow.",
+      "actual": true,
+      "reason": "Discovers scope from a vague XP feature need."
+    },
+    {
+      "id": "near-miss-6",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Update the story status after tests passed.",
+      "actual": false,
+      "reason": "Updates implementation status rather than clarifying requirements."
+    },
+    {
+      "id": "positive-7",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Continue our unfinished XP discovery; I answered only two questions.",
+      "actual": true,
+      "reason": "Continues an unfinished XP discovery conversation."
+    },
+    {
+      "id": "near-miss-7",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Install our XP skills globally with APM.",
+      "actual": false,
+      "reason": "Requests skill installation."
+    },
+    {
+      "id": "positive-8",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Reopen the XP brainstorm because I changed the prerequisite decision.",
+      "actual": true,
+      "reason": "Reopens discovery after a feature decision changed."
+    },
+    {
+      "id": "near-miss-8",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Create a Git worktree for the existing feature.",
+      "actual": false,
+      "reason": "Requests Git workspace setup."
+    },
+    {
+      "id": "positive-9",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Clarify domain language as part of our XP feature discovery.",
+      "actual": true,
+      "reason": "Clarifies domain language within XP feature discovery."
+    },
+    {
+      "id": "near-miss-9",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Summarize an ADR without changing or discussing the feature.",
+      "actual": false,
+      "reason": "Summarizes a document without feature discovery."
+    },
+    {
+      "id": "positive-10",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Use xp-brainstorm-feature to sharpen this vague feature.",
+      "actual": true,
+      "reason": "Explicitly requests the skill to clarify a vague feature."
+    },
+    {
+      "id": "near-miss-10",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Fix the failing payment test now; the behavior is already specified.",
+      "actual": false,
+      "reason": "Requests a test fix for already specified behavior."
+    }
+  ],
+  "triggerValidation": {
+    "positiveRate": 1,
+    "nearMissRate": 0
+  },
+  "totals": {
+    "withSkill": 15,
+    "withoutSkill": 8,
+    "possible": 15
+  },
+  "passed": true,
+  "limitations": "Simulated turns, explicit skill-body injection, no filesystem writes or real user acceptance. Baseline may receive global skill descriptions from the harness; it is forbidden to read or invoke their bodies. Trigger classification is a description proxy, not an observed dispatcher trace."
+}

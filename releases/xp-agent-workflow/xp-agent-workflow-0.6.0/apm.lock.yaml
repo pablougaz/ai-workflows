@@ -1,0 +1,32 @@
+pack:
+  format: plugin
+  target: minimal
+  packed_at: '2026-11-07T21:28:44.164119+00:00'
+  bundle_files:
+    instructions/pensieve-planning.instructions.md: d8585e734eca9520f3bc685112aa56a92e206f113f2f773d5b0d01d60a38f0ea
+    instructions/xp-completion.instructions.md: 00feedfd8e8f0361b3f051d5c47b008342225e4c073bfed952b9f8528880ce44
+    instructions/xp-development.instructions.md: c0ff8d540d48b219ed11b4f38f66060d333839ac3cd6bf8fa46b7b9319e18365
+    plugin.json: 790427f21d26c4b505762b9b249933473a852242c3dae2d73a1f509d2cf614e1
+    skills/xp-brainstorm-feature/SKILL.md: 327fae4c35850374c2685ab55bcb81092ffd49419a010e8137e5de6720ab6bed
+    skills/xp-brainstorm-feature/references/domain-docs.md: 20b751c5936d92743618614d543b9b7f8f2d901dd4b000cd84d3a2cedb59ed0f
+    skills/xp-brainstorm-feature/references/upstream-license.txt: 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+    skills/xp-brainstorm-feature/references/upstream.md: 2ba039d91c84c7ed1a0785144f15eb991f29491b900781a7f01e0d6bf0c5d3c6
+    skills/xp-definition-of-done/SKILL.md: 25c0282b5cb36513270de4d8450cc173a349df964c8ef7633fbbd382d52bb6e0
+    skills/xp-definition-of-done/assets/project-completion-policy.md: 71ec0aefb928b9b3d32317961d3e7a2852fc4ca4bb5b348360883b85eb4ed2c9
+    skills/xp-plan-feature/SKILL.md: a8d7d6eac9a9d569d30aa877137eea8cad2afe4de2180a9734d476cf424c14b6
+    skills/xp-plan-feature/references/behavior-task-contract.md: 9e3c4cb8d2b7cf8693a11376f068e86378dba00ffbf7ad2feceda873abd00213
+    skills/xp-plan-feature/references/design-for-change.md: ed48d6a1a0504a26ceb33d2806413bdc6417ce85dcbaf8f49a5fd5c0069fef68
+    skills/xp-plan-feature/references/design-timing.md: 1c1d47bb7ad54670aaf8ec23384e60d7e100887d3e10a44d39d0e73254a61997
+    skills/xp-plan-feature/references/plan-review-handoff.md: aa3ea5ba73b8748810b41cb6ac6a6cff3f8c78a0bfc4278dc8cc15023e3ebf5b
+    skills/xp-plan-feature/references/refactoring-mechanics.md: 65e391a75c44329ccafeede96414f3331d16810a3fecf421717bab5e46eb3e5c
+    skills/xp-plan-feature/references/work-shapes.md: d8c9e430b0a1d6e2fe98b4fc94d47408875f6a9a26e2d92ad33d801c4d8f896b
+    skills/xp-review-feature-plan/SKILL.md: bb103c5951b3b1cbc97703bad8ca55c60ae65ae0899ccc4eaad47fef514fc595
+    skills/xp-review-production-refactoring/SKILL.md: 89c606ee317d97e5689b69258f38c6f901d07fa4729affa65a251e7d21de0337
+    skills/xp-review-production-refactoring/agents/openai.yaml: 17a0a36a0234f02af60a9ce8e30dc177f1327a48e8208b57f3bcb64fae6402ff
+    skills/xp-review-test-refactoring/SKILL.md: 1136ce03f85a47d5752600c8bc78c563aaca7e7a6be328218c60becfb85531f3
+    skills/xp-review-test-refactoring/agents/openai.yaml: 2d396326adcd2e194de2ff59b44dd2d297b6eb30be4c89fd275d6724c7575d9a
+    skills/xp-update-feature-status/SKILL.md: c214d47fde2fcf7b2ce5bb5fc36e8a642b2531663a3044f7da4e2f7c419421a8
+lockfile_version: '1'
+generated_at: '2026-07-23T00:00:00+00:00'
+apm_version: 0.23.1
+dependencies: []

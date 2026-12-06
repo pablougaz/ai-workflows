@@ -32,4 +32,4 @@ if (!result.triggerValidation.every((item) =>
 )) process.exit(1);
 NODE
 
-echo "PASS: XP planning evaluations were executed and persisted"
+echo "PASS: historical evaluation only: XP planning evaluations were executed and persisted"

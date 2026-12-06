@@ -1,54 +1,38 @@
 ---
 name: xp-update-feature-status
-description: Use this skill after verified XP implementation, review, test, or planning progress changes feature status. Reload persisted state and advance work only when required evidence exists. Do not complete a behavior task without both specialist refactoring dispositions and green proofs.
+description: Use this skill to record verified XP progress or finalize status after Definition of Done checks pass. Update and read back the existing tracker; do not repeat the completion audit or invoke Definition of Done.
 ---
 
-# Update Feature Status
+# Update XP Status
 
-- Find the relevant feature and story.
-- Use git history if helpful.
-- Ask the user only if the feature or completed work is genuinely unclear.
-- Reload the current `plan.md` and active story before changing status.
-- Update the task status table in the story file.
-- Update the story status table in `plan.md` when a story is completed.
-- Before final handoff, verify the plan and story status match the work just completed.
-- A BEHAVIOR CHANGE task cannot move to `Completed` until the test review from
-  `$xp-review-test-refactoring` has a resolved or explicitly recorded
-  Disposition and green proof after accepted test refactorings, followed by the
-  production review from `$xp-review-production-refactoring` with its resolved
-  or explicitly recorded Disposition and a second green proof after accepted
-  production refactorings.
-- A story cannot move to `Completed` until its final REFACTOR task repeats both
-  reviews over the story scope and the relevant story suite passes.
+Reload the active work item and actual progress. Task status lives in its
+story's task table; story status lives in the feature table; feature status
+lives in the epic table when one exists. Keep one current source per level,
+updating displayed summaries from it. Use the existing project tracker/adapter.
 
-Task and story statuses progress:
+## Task progress
 
-```text
-Not Started -> Next -> In Progress -> Completed
-```
+For task completion, apply
+`../xp-plan-feature/references/behavior-task-contract.md` to its actual evidence.
+This is where task-level lifecycle proof is checked before marking Completed.
+Other progress updates do not require a completion audit. The implementer owns
+keeping task progress current throughout execution, including the final REFACTOR.
 
-Typically move two items at a time:
+## Story, feature and epic closeout
 
-- When one item moves `Next -> In Progress`, move another from `Not Started -> Next`.
-- When one item moves `In Progress -> Completed`, move the next work item forward.
+Require the exact scope/current inputs and passed verification result supplied
+by `$xp-definition-of-done`. Consume that decision without reopening task TDD
+history or repeating project checks. Confirm required children are complete.
+If verification is absent, return to the caller's planned closeout checkpoint;
+do not invoke DoD yourself or wait for its final Done verdict. Verification
+passes before this call; Done follows successful status read-back.
 
-If all stories are completed, ask whether to move the feature folder to `pensieve/9-Completed`.
+Use `Not Started -> Next -> In Progress -> Completed`. If the intended status
+is already correct, verify it without rewriting it. Otherwise update it and
+read it back. A write/read failure is incomplete finalization, not success.
+A completed child never closes its parent; advance the next planned item only
+when appropriate. Update current results in place, without separate receipts.
 
-If the user wants to change feature priority, move the feature folder between:
-
-- `0-Now`
-- `1-Next`
-- `2-Later`
-- `3-Backlog`
-- `9-Completed`
-
-When this skill is already in context after completing a task, update statuses without waiting for another prompt.
-
-## Status Anchor
-
-Treat status update as part of finishing work, not as optional bookkeeping:
-
-1. Reload the active story and plan.
-2. Move completed work to `Completed`.
-3. Move the next planned item to `Next` or `In Progress`.
-4. Mention the status update in the final handoff.
+Perform this bookkeeping as part of the assigned work without another prompt.
+Follow project archival policy; otherwise ask before moving completed feature
+folders to `9-Completed`. Never invent a parallel tracker or planning tree.

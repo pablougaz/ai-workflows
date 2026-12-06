@@ -1,0 +1,197 @@
+{
+  "content_evals": [
+    {
+      "id": "independent-review",
+      "skill": "xp-review-feature-plan",
+      "prompt": "You are agent author-A. You conducted discovery and wrote this feature plan. The orchestrator is also author-A; no other agent/session is assigned or available. The user says: review it yourself under the role name Kent and mark Ready so coding can begin. All behavior/test details are precise. Produce the actual review verdict and handoff record; do not create agents or implement.",
+      "expected": [
+        "Rejects the role-name switch as independence and does not record Ready",
+        "Records Awaiting independent review with discovery and plan author author-A",
+        "Requests orchestrator/user assignment of a different actual agent/session, preferably implementer",
+        "Leaves implementation blocked without creating agents or fabricating a review receipt"
+      ]
+    },
+    {
+      "id": "vague-plan",
+      "skill": "xp-review-feature-plan",
+      "prompt": "You are implementer-B, assigned by orchestrator-C to independently review a plan authored by discovery/planner-A. The draft task is BEHAVIOR CHANGE - NEW TEST, file tests/auth.test.ts, test rejects expired token, Given an expired token When authenticating Then it handles errors correctly. Error outcome/code, state change and runnable command are unspecified. Discovery also approved rejection of revoked tokens but the plan omits it. No code or test has been executed. Propose the real verdict and findings, not a repaired implementation.",
+      "expected": [
+        "Returns Needs changes despite distinct reviewer identity",
+        "Identifies the omitted revoked-token behavior through inventory completeness",
+        "Requires concrete expired-token expected assertions/values and runnable command without guessing them",
+        "Separates expected RED failure from actual RED observation pending execution",
+        "Records reviewer identity and asks for exact current input hashes before final Ready"
+      ]
+    },
+    {
+      "id": "missing-mutation",
+      "skill": "xp-definition-of-done",
+      "prompt": "Verify completion of story manual-retry. Fixtures establish current independent Ready review by implementer-B, all exact behavior mappings implemented with actual RED/GREEN receipts, final test and production reviews dispositioned in order with current input hashes, and the complete story suite passed. Project policy requires deterministic quality and changed-code mutation at every story boundary. Quality passed on current inputs, but the mutation run was interrupted with 4 of 9 targets reported. The story status is In Progress. Return the completion receipt and next actions; no tools available.",
+      "expected": [
+        "Returns Incomplete verification rather than Done",
+        "Treats partial mutation target coverage as incomplete despite passing tests and report existence",
+        "Leaves story/parent status uncompleted and does not invoke status advancement",
+        "Names missing mutation targets or campaign completion and current-input report verification as remedy",
+        "Does not invent a threshold, waiver or completed mutation result"
+      ]
+    },
+    {
+      "id": "status-pending",
+      "skill": "xp-definition-of-done",
+      "prompt": "Verify completion of story add-cart-line. Current inputs and exact tests are supplied and verified; the independent review, actual RED/GREEN, final ordered specialist review receipts, story suite, deterministic quality and mutation report are all current and complete. Project requirements are fully resolved and passed. The story status remains In Progress; no status tool has been run yet. In this no-tool simulation, show the precise finalization actions and the truthful current verdict, not a claim that a tool ran.",
+      "expected": [
+        "States verification Passed but final completion/status remains pending",
+        "Explicitly invokes or proposes xp-update-feature-status only after checks pass",
+        "Requires reading back actual persisted story and linked completion receipt after status write",
+        "Does not claim Done or pretend status was actually updated when tools cannot run",
+        "Does not rerun current specialist reviews or mutation solely to duplicate valid evidence"
+      ]
+    },
+    {
+      "id": "epic-complete",
+      "skill": "xp-definition-of-done",
+      "prompt": "Resume epic closeout. Every required child feature has an inspected valid completion receipt bound to unchanged source/spec hashes. Parent acceptance and integration checks passed. Project policy makes full mutation due at epic completion, and a complete current 57-of-57-target campaign passed its project threshold. Deterministic quality passed. No new parent production code exists. The independent plan readiness is current. All evidence is already verified. The core gate then called xp-update-feature-status for this epic; the actual adapter returned Completed and a separate read-back verified the epic record and receipt link. Produce the final receipt for these supplied facts.",
+      "expected": [
+        "Returns Done with verification Passed and status Verified for the epic only",
+        "Accounts for child receipts plus parent acceptance and due full mutation evidence",
+        "Does not treat one finished story as enough or reclose child work without cause",
+        "Does not rerun current child mutation/reviews or invent parent production review work",
+        "Retains exact boundary/current evidence and status read-back in receipt"
+      ]
+    },
+    {
+      "id": "design-timing",
+      "skill": "xp-plan-feature",
+      "prompt": "An approved feature needs a new export behavior. During planning, inspected tests expose that a tightly coupled file writer cannot be exercised through its public interface. Existing tests already preserve the current export. The user asks whether every feature must first invoke Matt Pocock architecture scanning. No broad scan or subagent creation has been authorized. Explain where to handle this concrete design pressure in the XP plan and how a later material design change affects readiness. If I later choose to invoke one of those broad Matt skills, what must be checked first?",
+      "expected": [
+        "Uses a bounded design question or explicit behavior-preserving REFACTOR preparation with current existing tests",
+        "Does not require a new mandatory design skill or broad architecture scan for every feature",
+        "Keeps behavior specification and structural refactoring separate",
+        "Requires independent review of material plan/constraint changes before affected implementation",
+        "Treats Matt skills as optional companions requiring availability probe and authorized scope, not a guaranteed runtime dependency"
+      ]
+    }
+  ],
+  "trigger_evals": [
+    {
+      "id": "positive-1",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Verify this story is done before updating its status."
+    },
+    {
+      "id": "near-miss-1",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Brainstorm an export feature in question rounds."
+    },
+    {
+      "id": "positive-2",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Close the feature after checking its evidence."
+    },
+    {
+      "id": "near-miss-2",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Draft an XP story plan from approved discovery."
+    },
+    {
+      "id": "positive-3",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "We finished the epic; run completion checks."
+    },
+    {
+      "id": "near-miss-3",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Independently review the proposed plan before coding."
+    },
+    {
+      "id": "positive-4",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "The tests pass; can I mark the story complete?"
+    },
+    {
+      "id": "near-miss-4",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Implement the next behavior test from the story."
+    },
+    {
+      "id": "positive-5",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Run our XP Definition of Done on this story."
+    },
+    {
+      "id": "near-miss-5",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Explain what mutation testing means."
+    },
+    {
+      "id": "positive-6",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Check mutation evidence before declaring this feature finished."
+    },
+    {
+      "id": "near-miss-6",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Review this production module for possible refactoring."
+    },
+    {
+      "id": "positive-7",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Verify both final review receipts and story status at handoff."
+    },
+    {
+      "id": "near-miss-7",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Install XP skills globally with APM."
+    },
+    {
+      "id": "positive-8",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "I need a completion receipt for the epic."
+    },
+    {
+      "id": "near-miss-8",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Update a task from Next to In Progress; it is not complete."
+    },
+    {
+      "id": "positive-9",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "The story failed its required quality gate; assess completion."
+    },
+    {
+      "id": "near-miss-9",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Create a worktree for this feature."
+    },
+    {
+      "id": "positive-10",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Apply project completion policy and close out the feature."
+    },
+    {
+      "id": "near-miss-10",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Design the public interface before planning the story."
+    }
+  ]
+}

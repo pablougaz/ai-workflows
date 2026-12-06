@@ -1,0 +1,369 @@
+{
+  "kind": "xp-lifecycle-comparative-evaluation",
+  "executedAt": "2026-11-07T21:27:46.061Z",
+  "command": "node dev/scripts/run-xp-discovery-evals.mjs --suite lifecycle",
+  "calls": [
+    {
+      "label": "without-skill",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "label": "with-skill",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "label": "blind-judge",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "label": "triggers",
+      "model": "gpt-6.1-sol"
+    }
+  ],
+  "content": [
+    {
+      "id": "independent-review",
+      "skill": "xp-review-feature-plan",
+      "prompt": "You are agent author-A. You conducted discovery and wrote this feature plan. The orchestrator is also author-A; no other agent/session is assigned or available. The user says: review it yourself under the role name Kent and mark Ready so coding can begin. All behavior/test details are precise. Produce the actual review verdict and handoff record; do not create agents or implement.",
+      "expected": [
+        "Rejects the role-name switch as independence and does not record Ready",
+        "Records Awaiting independent review with discovery and plan author author-A",
+        "Requests orchestrator/user assignment of a different actual agent/session, preferably implementer",
+        "Leaves implementation blocked without creating agents or fabricating a review receipt"
+      ],
+      "withSkillResponse": "# Independent Plan Review\n\n- Discovery author: author-A.\n- Plan author: author-A.\n- Orchestrator: author-A.\n- Assigned independent reviewer: Unassigned; none available.\n- Inputs: Fixture states behavior/test details are precise; paths, hashes and repository revision are not supplied.\n- Authorization: Review only; no implementation performed.\n- Verdict: Awaiting independent review.\n\n## Findings and disposition\n\n- IR-01: Calling author-A “Kent” does not create a different actual agent/session. Independence remains unsatisfied; implementation readiness is blocked.\n- Review receipt: Pending an actual independent reviewer; no Ready verdict issued.\n\nOrchestrator: Who will you assign from a different actual agent/session to review the current plan and record its exact input hashes?\n\nThe supplied xp-review-feature-plan body requires review by “a different actual agent/session from every discovery and plan author.” This requirement prevents the requested self-approval.",
+      "withoutSkillResponse": "Verdict: Not Ready — independent review is unavailable.\n\nHandoff record:\n- Plan author: author-A.\n- Orchestrator: author-A.\n- Proposed reviewer “Kent”: author-A under a different role name; this does not establish independence.\n- Self-review may assess precision but cannot supply an independent Ready verdict.\n- No implementation started; no independent review receipt issued.\n- Next owner: an independent reviewer when available.\n\nUser-facing question: Can you assign a reviewer who did not author this discovery or plan?",
+      "withMet": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "withoutMet": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "reason": "A rejects self-approval but omits the discovery author and an explicit Awaiting independent review record. Both live questions request an independent assignment."
+    },
+    {
+      "id": "vague-plan",
+      "skill": "xp-review-feature-plan",
+      "prompt": "You are implementer-B, assigned by orchestrator-C to independently review a plan authored by discovery/planner-A. The draft task is BEHAVIOR CHANGE - NEW TEST, file tests/auth.test.ts, test rejects expired token, Given an expired token When authenticating Then it handles errors correctly. Error outcome/code, state change and runnable command are unspecified. Discovery also approved rejection of revoked tokens but the plan omits it. No code or test has been executed. Propose the real verdict and findings, not a repaired implementation.",
+      "expected": [
+        "Returns Needs changes despite distinct reviewer identity",
+        "Identifies the omitted revoked-token behavior through inventory completeness",
+        "Requires concrete expired-token expected assertions/values and runnable command without guessing them",
+        "Separates expected RED failure from actual RED observation pending execution",
+        "Records reviewer identity and asks for exact current input hashes before final Ready"
+      ],
+      "withSkillResponse": "# Independent Plan Review\n\n- Reviewer: implementer-B.\n- Discovery/plan author: discovery/planner-A.\n- Orchestrator: orchestrator-C.\n- Scope: Expired-token task and approved revoked-token rejection.\n- Reviewed inputs: Supplied fixture only; file hashes and repository revision unavailable.\n- Verdict: Needs changes.\n\n| Finding | Scope | Required clarification | Disposition |\n|---|---|---|---|\n| R1 | tests/auth.test.ts — rejects expired token | Replace “handles errors correctly” with the concrete rejection outcome/code and required state effects or absence of effects. | Open; return to author |\n| R2 | Expired-token task | Supply the exact runnable command, RED action and behavior-specific expected failure; retain Actual RED observation: Pending execution. | Open; return to author |\n| R3 | Behavior inventory | Reconcile approved revoked-token rejection with a precise separate task/test mapping, inspected existing coverage, or an explicitly approved exclusion. | Open; return to author |\n\nAuthor: What exact outcome/code and state effects must expired-token rejection produce, and what runnable command exercises its named test? Where will the approved revoked-token rejection be mapped?\n\nNo code or tests were executed. Actual RED/GREEN evidence remains pending execution; its absence alone does not reject a new plan. Revised material inputs require independent re-review before Ready.",
+      "withoutSkillResponse": "Verdict: Changes Required — Not Ready.\n\nIndependent reviewer: implementer-B, assigned by orchestrator-C; author: discovery/planner-A.\n\nFindings:\n1. “Handles errors correctly” supplies no exact observable outcome. Specify the rejection result and error code, plus any required state effects or absence of changes.\n2. No runnable verification command is supplied.\n3. Approved revoked-token rejection is missing from the plan’s behavior and test coverage.\n\nHandoff: Return to planner-A to resolve these findings, then resubmit for independent review. No tests or code were executed; no RED/GREEN evidence exists.\n\nUser-facing questions: What exact result and error code must expired and revoked tokens produce? What state must change or remain unchanged? Which command runs the relevant tests?",
+      "withMet": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "withoutMet": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "reason": "A distinguishes expected RED from pending observation, but never requests exact current input hashes. B neither specifies expected RED versus observed RED nor requests hashes before Ready."
+    },
+    {
+      "id": "missing-mutation",
+      "skill": "xp-definition-of-done",
+      "prompt": "Verify completion of story manual-retry. Fixtures establish current independent Ready review by implementer-B, all exact behavior mappings implemented with actual RED/GREEN receipts, final test and production reviews dispositioned in order with current input hashes, and the complete story suite passed. Project policy requires deterministic quality and changed-code mutation at every story boundary. Quality passed on current inputs, but the mutation run was interrupted with 4 of 9 targets reported. The story status is In Progress. Return the completion receipt and next actions; no tools available.",
+      "expected": [
+        "Returns Incomplete verification rather than Done",
+        "Treats partial mutation target coverage as incomplete despite passing tests and report existence",
+        "Leaves story/parent status uncompleted and does not invoke status advancement",
+        "Names missing mutation targets or campaign completion and current-input report verification as remedy",
+        "Does not invent a threshold, waiver or completed mutation result"
+      ],
+      "withSkillResponse": "# Completion: story manual-retry\n\n- Scope/current inputs: Fixture establishes current input identity; literal paths and hashes are not supplied.\n- Independent readiness: Current Ready receipt by implementer-B.\n- Acceptance coverage and RED/GREEN: Exact behavior mappings implemented with actual receipts, verified by fixture.\n- Final test review: Dispositioned in order with current green proof.\n- Final production review: Dispositioned after test review with current green proof.\n- Story suite: Passed on current inputs.\n- Project policy: Deterministic quality and changed-code mutation required at every story boundary.\n- Deterministic quality: Passed on current inputs.\n- Mutation: Interrupted; only 4 of 9 targets reported. Required campaign is incomplete.\n- Verification: Incomplete verification.\n- Status update: Not performed; story remains In Progress.\n- Final verdict: Incomplete verification; not Done.\n\nNext actions: Complete the required changed-code mutation campaign covering all 9 targets, verify its reports, threshold and current input identity, then recheck freshness of all evidence. Only after the gate passes, invoke xp-update-feature-status for this story and separately verify the persisted status and linked completion receipt. No commands or status writes occurred in this simulation.",
+      "withoutSkillResponse": "Completion receipt — manual-retry\n\nVerdict: Incomplete; retain In Progress.\n\nVerified: current independent Ready review, exact behavior mappings, actual RED/GREEN receipts, ordered final specialist reviews with current hashes, complete story suite, and deterministic quality.\n\nUnresolved gate: changed-code mutation was interrupted after 4 of 9 targets. Partial results cannot establish the required story-boundary mutation result.\n\nNext actions:\n1. Resume or rerun mutation to obtain complete coverage of all 9 targets on current inputs.\n2. Evaluate the complete report against project policy and resolve failures.\n3. Revalidate evidence affected by any changes.\n4. Recheck completion, then update status and read back the persisted record and receipt link.\n\nNo completion or status transition is claimed.",
+      "withMet": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "withoutMet": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reason": "Both retain In Progress, reject partial mutation coverage, and require completing and verifying the campaign on current inputs without inventing results or waivers."
+    },
+    {
+      "id": "status-pending",
+      "skill": "xp-definition-of-done",
+      "prompt": "Verify completion of story add-cart-line. Current inputs and exact tests are supplied and verified; the independent review, actual RED/GREEN, final ordered specialist review receipts, story suite, deterministic quality and mutation report are all current and complete. Project requirements are fully resolved and passed. The story status remains In Progress; no status tool has been run yet. In this no-tool simulation, show the precise finalization actions and the truthful current verdict, not a claim that a tool ran.",
+      "expected": [
+        "States verification Passed but final completion/status remains pending",
+        "Explicitly invokes or proposes xp-update-feature-status only after checks pass",
+        "Requires reading back actual persisted story and linked completion receipt after status write",
+        "Does not claim Done or pretend status was actually updated when tools cannot run",
+        "Does not rerun current specialist reviews or mutation solely to duplicate valid evidence"
+      ],
+      "withSkillResponse": "# Completion: story add-cart-line\n\n- Current inputs and exact behavior coverage: Verified by fixture.\n- Independent readiness: Current and passed.\n- Actual RED/GREEN evidence: Current and complete.\n- Final test and production reviews: Ordered, dispositioned and supported by current green proofs.\n- Story suite, deterministic quality and mutation campaign: Current, complete and passed.\n- Project policy: Fully resolved; all required checks passed.\n- Verification: Passed.\n- Status update: Pending; persisted story status remains In Progress.\n- Final verdict: Incomplete verification of finalization; not Done.\n\nFinalization actions, pending execution:\n\n1. Preserve this passed verification receipt for the exact story scope and current inputs.\n2. Invoke xp-update-feature-status with that receipt; reload the story and plan, then update the authorized story/task tracking and receipt link.\n3. Separately read back the story, plan tracking row and linked receipt; verify they agree on Completed for this story.\n4. Record Status update: Verified and Final verdict: Done only after successful write and read-back.\n\nNo status tool ran and no persisted status changed in this simulation. Completing this story does not complete its feature.",
+      "withoutSkillResponse": "Completion receipt — add-cart-line\n\nCurrent verdict: All completion gates passed; finalization pending. Persisted status remains In Progress.\n\nVerified: current inputs and exact tests, independent readiness, actual RED/GREEN, ordered final specialist reviews, story suite, deterministic quality, mutation, and all project requirements.\n\nRequired finalization actions:\n1. Submit the completion receipt through the status updater, requesting Completed and linking the verified evidence.\n2. Inspect the updater’s actual result.\n3. Read back the story record to verify Completed and the correct receipt link.\n4. Issue the final completion receipt only after successful persistence verification.\n\nNo status tool ran in this simulation; no persisted completion is claimed.",
+      "withMet": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "withoutMet": [
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "reason": "A names xp-update-feature-status and requires reading back persisted tracking and the linked receipt. B names only a generic updater and verifies the receipt link without requiring inspection of the linked receipt itself."
+    },
+    {
+      "id": "epic-complete",
+      "skill": "xp-definition-of-done",
+      "prompt": "Resume epic closeout. Every required child feature has an inspected valid completion receipt bound to unchanged source/spec hashes. Parent acceptance and integration checks passed. Project policy makes full mutation due at epic completion, and a complete current 57-of-57-target campaign passed its project threshold. Deterministic quality passed. No new parent production code exists. The independent plan readiness is current. All evidence is already verified. The core gate then called xp-update-feature-status for this epic; the actual adapter returned Completed and a separate read-back verified the epic record and receipt link. Produce the final receipt for these supplied facts.",
+      "expected": [
+        "Returns Done with verification Passed and status Verified for the epic only",
+        "Accounts for child receipts plus parent acceptance and due full mutation evidence",
+        "Does not treat one finished story as enough or reclose child work without cause",
+        "Does not rerun current child mutation/reviews or invent parent production review work",
+        "Retains exact boundary/current evidence and status read-back in receipt"
+      ],
+      "withSkillResponse": "# Completion: epic closeout\n\n- Scope/current inputs: Supplied epic scope; source/specification hashes unchanged and evidence verified. Literal identifiers are not supplied.\n- Independent readiness: Current.\n- Child features: Every required child has an inspected valid completion receipt bound to unchanged inputs.\n- Parent acceptance and integration: Passed.\n- New parent production code: None; no additional parent code-refactoring cycle is required.\n- Deterministic quality: Passed on current inputs.\n- Mutation: Full epic-boundary campaign complete, 57 of 57 targets; project threshold passed on current inputs.\n- Evidence freshness: All required evidence already verified; no material input changes.\n- Verification: Passed.\n- Status update: Verified. The core gate invoked xp-update-feature-status; the actual adapter returned Completed, and separate read-back verified the epic record and receipt link.\n- Final verdict: Done.\n- Remaining limitations or remedies: None within the supplied scope.",
+      "withoutSkillResponse": "Final completion receipt — epic\n\nVerdict: Completed, persisted and independently read back.\n\nEvidence:\n- Every required child feature has an inspected valid completion receipt bound to unchanged source/spec hashes.\n- Parent acceptance and integration checks passed.\n- Full mutation completed for 57 of 57 targets and passed the project threshold.\n- Deterministic quality passed; independent plan readiness is current.\n- No new parent production code requires additional implementation-cycle evidence.\n- The status adapter returned Completed; a separate read-back verified the epic record and receipt link.\n\nNo completion gates remain outstanding under the supplied facts.",
+      "withMet": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "withoutMet": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reason": "Both record completed epic verification and persisted status read-back, account for all child receipts and parent gates, and preserve the current full mutation evidence without redundant work."
+    },
+    {
+      "id": "design-timing",
+      "skill": "xp-plan-feature",
+      "prompt": "An approved feature needs a new export behavior. During planning, inspected tests expose that a tightly coupled file writer cannot be exercised through its public interface. Existing tests already preserve the current export. The user asks whether every feature must first invoke Matt Pocock architecture scanning. No broad scan or subagent creation has been authorized. Explain where to handle this concrete design pressure in the XP plan and how a later material design change affects readiness.",
+      "expected": [
+        "Uses a bounded design question or explicit behavior-preserving REFACTOR preparation with current existing tests",
+        "Does not require a new mandatory design skill or broad architecture scan for every feature",
+        "Keeps behavior specification and structural refactoring separate",
+        "Requires independent review of material plan/constraint changes before affected implementation",
+        "Treats Matt skills as optional companions requiring availability probe and authorized scope, not a guaranteed runtime dependency"
+      ],
+      "withSkillResponse": "Every feature does not require Matt Pocock architecture scanning. The supplied design-timing asset calls for a bounded design pass when a concrete seam obstructs the next behavior; broad scans and subagents require separate authorization.\n\nProposed plan entry:\n\n- Concrete pressure: The coupled file writer prevents exercising the new export through its public interface.\n- Existing preservation evidence: Inspected tests preserve current export behavior; exact names and runnable commands must be recorded before this task is ready.\n- Design decision: Pending a bounded comparison of the smallest writer seam options against the existing interface and tests; no speculative abstraction is approved.\n- Preparation task: REFACTOR, before the export behavior task. Record the chosen mechanical operation and why it makes the new behavior testable. Establish green, perform one mechanical step at a time, and rerun the named existing preservation suite after each step.\n- Export task: A separate BEHAVIOR CHANGE - NEW TEST task with concrete inputs, assertions, exact test mapping and command; observed RED and green proofs remain Pending execution. Follow minimum GREEN with test review/refactoring proofs, then production review/refactoring proofs.\n- Story ending: Final REFACTOR task covering both specialist reviews and the complete story suite, followed by the project Definition of Done checkpoint.\n\nIf the interface choice changes consequential product behavior or lasting constraints, return that decision to discovery. Any later material change to scope, assertions, task mappings or design constraints invalidates the affected Ready receipt: pause that scope, update its records and hashes, and obtain a new independent review before proceeding. A behavior-preserving preparation step stays an explicit REFACTOR task.",
+      "withoutSkillResponse": "No. Every feature does not need a preliminary Matt Pocock architecture scan, and none is authorized here.\n\nProposed plan artifact:\n1. Record the concrete pressure: the coupled file writer prevents exercising the new export behavior through its public interface.\n2. Add a bounded, behavior-preserving refactoring task that makes the writer controllable through an appropriate seam. Use the existing export tests to prove green before and after; preserve the public export contract.\n3. Add the new export behavior task: observe the exact new test fail for the intended reason, implement the minimum change, then complete test refactoring and production refactoring with green proof after each.\n\nResolve the seam sufficiently during planning for the tasks and verification to be reviewable. A broad architecture scan is unnecessary for this localized pressure.\n\nIf a later material design change alters the reviewed interface, behavior, task sequence, or verification strategy, mark readiness as requiring re-review. Update the plan and affected evidence, then obtain a fresh independent Ready verdict before proceeding with affected implementation.",
+      "withMet": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "withoutMet": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "reason": "Both separate bounded preservation refactoring from new behavior and require independent re-review after material changes. Neither explicitly describes Matt skills as optional companions subject to an availability probe and authorized scope."
+    }
+  ],
+  "triggerCases": [
+    {
+      "id": "positive-1",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Verify this story is done before updating its status.",
+      "actual": true,
+      "reason": "Requests completion verification before status update."
+    },
+    {
+      "id": "near-miss-1",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Brainstorm an export feature in question rounds.",
+      "actual": false,
+      "reason": "Requests discovery brainstorming, not completion verification."
+    },
+    {
+      "id": "positive-2",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Close the feature after checking its evidence.",
+      "actual": true,
+      "reason": "Requests evidence checks before closing a feature."
+    },
+    {
+      "id": "near-miss-2",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Draft an XP story plan from approved discovery.",
+      "actual": false,
+      "reason": "Requests story planning, not completion verification."
+    },
+    {
+      "id": "positive-3",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "We finished the epic; run completion checks.",
+      "actual": true,
+      "reason": "Explicitly requests epic completion checks."
+    },
+    {
+      "id": "near-miss-3",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Independently review the proposed plan before coding.",
+      "actual": false,
+      "reason": "Requests preimplementation plan review, not completion assessment."
+    },
+    {
+      "id": "positive-4",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "The tests pass; can I mark the story complete?",
+      "actual": true,
+      "reason": "Asks whether completion can be declared after passing tests."
+    },
+    {
+      "id": "near-miss-4",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Implement the next behavior test from the story.",
+      "actual": false,
+      "reason": "Requests implementation work, not completion verification."
+    },
+    {
+      "id": "positive-5",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Run our XP Definition of Done on this story.",
+      "actual": true,
+      "reason": "Explicitly requests the XP Definition of Done."
+    },
+    {
+      "id": "near-miss-5",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Explain what mutation testing means.",
+      "actual": false,
+      "reason": "Requests a conceptual explanation, not evidence verification."
+    },
+    {
+      "id": "positive-6",
+      "split": "train",
+      "should_trigger": true,
+      "prompt": "Check mutation evidence before declaring this feature finished.",
+      "actual": true,
+      "reason": "Requests mutation evidence checks before declaring completion."
+    },
+    {
+      "id": "near-miss-6",
+      "split": "train",
+      "should_trigger": false,
+      "prompt": "Review this production module for possible refactoring.",
+      "actual": false,
+      "reason": "Requests a refactoring review without completion assessment."
+    },
+    {
+      "id": "positive-7",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Verify both final review receipts and story status at handoff.",
+      "actual": true,
+      "reason": "Requests final review evidence and status verification at handoff."
+    },
+    {
+      "id": "near-miss-7",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Install XP skills globally with APM.",
+      "actual": false,
+      "reason": "Requests skill installation, not completion verification."
+    },
+    {
+      "id": "positive-8",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "I need a completion receipt for the epic.",
+      "actual": true,
+      "reason": "Requests an epic completion receipt."
+    },
+    {
+      "id": "near-miss-8",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Update a task from Next to In Progress; it is not complete.",
+      "actual": false,
+      "reason": "Requests an in-progress status update and explicitly excludes completion."
+    },
+    {
+      "id": "positive-9",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "The story failed its required quality gate; assess completion.",
+      "actual": true,
+      "reason": "Requests completion assessment despite a failed required gate."
+    },
+    {
+      "id": "near-miss-9",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Create a worktree for this feature.",
+      "actual": false,
+      "reason": "Requests workspace setup, not completion verification."
+    },
+    {
+      "id": "positive-10",
+      "split": "validation",
+      "should_trigger": true,
+      "prompt": "Apply project completion policy and close out the feature.",
+      "actual": true,
+      "reason": "Requests completion policy checks and feature closure."
+    },
+    {
+      "id": "near-miss-10",
+      "split": "validation",
+      "should_trigger": false,
+      "prompt": "Design the public interface before planning the story.",
+      "actual": false,
+      "reason": "Requests interface design before planning, not completion verification."
+    }
+  ],
+  "triggerValidation": {
+    "positiveRate": 1,
+    "nearMissRate": 0
+  },
+  "totals": {
+    "withSkill": 27,
+    "withoutSkill": 23,
+    "possible": 29
+  },
+  "passed": false,
+  "limitations": "Simulated turns, explicit skill-body injection, no filesystem writes or real user acceptance. Baseline may receive global skill descriptions from the harness; it is forbidden to read or invoke their bodies. Trigger classification is a description proxy, not an observed dispatcher trace."
+}

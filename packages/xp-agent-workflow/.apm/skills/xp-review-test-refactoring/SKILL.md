@@ -1,6 +1,6 @@
 ---
 name: xp-review-test-refactoring
-description: Use this skill when reviewing green test code for behavior-preserving improvements to business readability, scenario structure, fixtures, duplication, hooks, test data, and assertions. Inspect the complete owning specification and report mechanical test-only refactorings. Do not review production design or implement behavior changes.
+description: Use this skill when reviewing green test code for behavior-preserving improvements to business readability, domain behavior groupings, fixtures, hooks, test data and assertions. Inspect the complete owning specification and report mechanical test-only refactorings. Do not review production design or implement behavior changes.
 ---
 
 # Review Test Refactoring
@@ -33,8 +33,7 @@ the failures and stop; refactoring starts from behavior that already passes.
 For a review-only sweep, reuse recent green proof only when deterministic
 evidence ties it to the same repository revision and unchanged working-tree
 state. Record revision, status, command, and result. Mutation or drift
-invalidates the green proof. Actual refactoring never reuses baseline proof:
-rerun after each accepted refactor and finish with the complete required suite.
+invalidates the green proof.
 
 ## Read the business conversation
 
@@ -43,14 +42,19 @@ action, and observable outcome without opening helper implementations. Use
 Given-When-Then or Arrange-Act-Assert (AAA) as the readable ideal, not as a
 template enforced by comments or a rigid line limit.
 
-Review for these pressures:
-
 - Names describe business behavior and state. Reject planning identifiers such
   as story, task, ticket, or feature numbers in executable test names, helper
   names, and specification filenames.
 - One test tells one behavioral story. Length is a review signal, not a hard
   threshold; a longer test may remain when inline detail makes the behavior
   clearer.
+- Group related examples around a coherent domain concept or capability.
+  When a specification mixes unrelated behaviors, propose business-named groups
+  or separate specification files according to scenario cohesion and fixture
+  ownership. A long file alone is insufficient reason to split; avoid arbitrary
+  size limits, generic catch-all groups and numbered file fragments. Preserve
+  every scenario/assertion, discovery by the test runner and setup/teardown
+  isolation when moving tests; run the complete affected specifications.
 - Setup, action, and assertion stay at one consistent abstraction level.
   Construction-heavy helpers that mix scenario intent, infrastructure
   assembly, lifecycle actions, and observation collection need smaller,
@@ -82,58 +86,33 @@ across independent specifications. Choose the narrowest honest abstraction:
 inert fixtures for stable example data, builders for readable variation, and
 fakes, stubs, or spies according to the behavior they provide.
 
-## Keep refactoring mechanical
+## Apply shared refactoring mechanics
+
+Read `../xp-plan-feature/references/refactoring-mechanics.md` before recommending
+changes. Apply it to each finding; recommend one mechanical operation at a time.
+
 Do not disguise a behavior change, new assertion, or missing example as test
 cleanup. Report behavior gaps separately as out of scope.
 
-Recommend one small mechanical refactoring at a time, such as Rename, Extract
-Function, Extract Fixture, Introduce Builder, Move Setup, Inline Helper, or Split
-Test. Each mechanical test refactoring starts green and immediately reruns at
-least the complete owning specification. When a finding is complete, run all
-affected specifications; at each commit or story boundary run the broader
-required behavior suite or final gate. Review again until no worthwhile finding
-remains or exceptions have explicit rationale.
+For test-only proof, immediately rerun the complete owning specification after
+each step, all affected specifications when a finding is complete, and the
+broader required suite at commit/story boundaries. Review again until no
+worthwhile finding remains or exceptions have explicit rationale.
 
 ## Report findings
 
 Report only changes whose readability or maintainability value exceeds their
 cost. Avoid speculative, formatting-only, and preference-only findings.
 
-Choose output mode by work shape, not a rigid finding-count threshold:
+Return findings directly; keep compact results with the owning task and
+story-wide results in the existing story/plan. Use a separate report only when
+explicitly requested or required by project policy. Update current findings
+in place rather than creating per-run files or appending a diary.
 
-- **LIGHTWEIGHT INLINE:** Default for post-GREEN review of a small behavior change
-  when the same agent can execute findings immediately. Return findings directly; do not create a markdown report merely for handoff.
-- **DURABLE REPORT:** Use for a substantial pre-existing specification,
-  multiple findings, coordination, later execution, or an auditable handoff.
-  Persist under the active feature's organized `test-refactoring-reports/`
-  folder and link its owning story or task. If no active feature or report
-  folder exists, require an explicit destination from the caller or return the report inline.
-
-Both modes are executable: bounded scope, green baseline, then ordered stable
-finding IDs (`TRF-01`, ...), with one mechanical step per finding. Include
-location, evidence, mechanic, mutable Status and Disposition. Preservation proof
-names the immediate owning-specification command; that exact owning-specification
-command, affected-specification command, and broader completion gate are
-executable. `Must` blocks; `Should` needs resolution or written deferral;
-`Consider` is optional. Start `Open`; record the result or rationale.
-
-```markdown
-Scope: <complete owning specification and local support>
-Green baseline: <revision, working-tree state, exact command, result>
-| ID | Priority | Location | Evidence | Mechanical refactoring | Preservation proof | Status | Disposition |
-|---|---|---|---|---|---|---|---|
-| TRF-01 | Must, Should, or Consider | file:line or symbol | observed pressure | one named mechanic | immediate: `<owning-spec command>`; affected: `<affected-spec command>`; broader: `<completion gate>` | Open | pending |
-Report completion gate: `<exact broader suite or final gate command>`
-```
-
-When the bounded scope is already expressive, use:
-
-```markdown
-No worthwhile refactoring.
-- Scope: <complete owning specification reviewed>
-- Green proof baseline: <revision, clean working-tree state, command, and result>
-- Rationale: <why length or structure does not obscure behavior>
-```
-
-Do not invent a finding merely because a test is long or does not match a
-preferred style.
+Include bounded scope and observed green baseline, then ordered stable finding
+IDs (`TRF-01`, ...). Each finding names location, concrete pressure, one
+mechanical step, exact owning-specification/affected-specification/broader-gate
+commands, Status and Disposition. `Must` blocks; `Should` requires resolution
+or reasoned deferral; `Consider` is optional. Record the result or rationale.
+When no worthwhile refactoring exists, state that with scope and green proof;
+do not invent findings to satisfy a preferred style.

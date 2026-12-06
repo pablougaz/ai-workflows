@@ -1,0 +1,10 @@
+name: xp-agent-workflow
+version: 1.0.0
+description: Reusable XP and Pensieve planning workflow for coding agents.
+author: pabloper
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+scripts: {}

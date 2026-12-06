@@ -1,44 +1,48 @@
-# Refactoring Mechanics
+# Design and Refactoring Mechanics
 
-Refactoring preserves behavior. The operational proof is that existing tests pass before and after each small step.
+> for each desired change, make the change easy (warning: this may be hard), then make the easy change
+> — [Kent Beck](https://twitter.com/kentbeck/status/250733358307500032)
 
-## Rules
+Read before planning or performing refactoring, including structural preparation
+and cleanup within a behavior task. The task contract owns the TDD/review order.
 
-- Do not change observable behavior.
-- Do not add or change tests during a pure refactor.
-- Run the relevant existing tests before the refactor step.
-- Make one mechanical change.
-- Run the relevant existing tests again.
-- If tests fail, fix immediately or revert the step.
+## When and why
 
-## Common Mechanics
+Name the concrete friction: hidden dependencies, duplicated knowledge, an
+implicit domain concept, mixed responsibilities, too many parameters or side
+effects mixed with pure decisions. Inspect current code, tests and domain
+decisions. Choose the smallest structural change that removes that friction.
+Favor cohesive units, explicit values, immutability and stable interfaces where
+current behavior justifies them; let real examples earn shared abstractions.
 
-- Rename variable, function, class, file, or module.
-- Extract function.
-- Inline function.
-- Extract class or module.
-- Move function or field.
-- Introduce parameter object.
-- Replace primitive with value object.
-- Replace conditional with polymorphism or dispatch table.
-- Encapsulate collection.
-- Split phase.
-- Separate query from modifier.
-- Introduce adapter or port.
-- Move side effect to boundary.
-- Add new implementation alongside old, migrate callers, then delete old.
+Preparation before or during a story becomes an explicit REFACTOR task.
+An explicitly requested refactor-only story can stand alone. Ordinary cleanup
+occurs at the task contract's post-GREEN and final story review stages.
 
-## Refactor Task Template
+## Keep every structural step green
 
-```text
-Task ##: Name - REFACTOR
+Name the purpose, mechanical operation and exact existing preservation-test
+command. Start from observed GREEN, make one small change, and rerun its proof
+immediately. Fix or revert a failing step before advancing; never continue a
+refactoring on a broken baseline. Keep test and production refactorings separate.
+Preserve observable behavior and existing assertions; a behavior change uses
+the contract's test-first RED/GREEN cycle. Fixture restructuring can be test-only.
 
-Purpose: Make the next behavior change easier by <design pressure>.
-Mechanic: <named refactoring>.
-Behavior proof: Run <existing test command/test name> before and after; both stay green.
-Rollback: Revert this mechanical step if the proof fails.
-```
+Useful mechanics: Rename, Extract/Inline Function, Extract Class/Module,
+Move Function, Introduce Parameter Object, Replace Primitive with Value Object,
+Replace Conditional with Polymorphism, Encapsulate Collection, Split Phase,
+Separate Query from Modifier, Introduce Adapter/Port, Move Side Effect to Boundary.
 
-## Non-Refactor Warning
+For a migration, add the new structure alongside the old, migrate callers
+incrementally, and remove the old only after preservation tests pass.
 
-If the task needs a new assertion, changed assertion, new test fixture, or new production behavior, it is a BEHAVIOR CHANGE task, not a REFACTOR.
+## Use a design skill for an unresolved design decision
+
+When an interface, dependency or testability decision needs exploration, use
+Matt Pocock's `codebase-design` if available and within the authorized scope.
+It is an optional design aid; these mechanics apply to every refactoring.
+Settle product decisions through discovery; use bounded research for unknown
+facts. Keep the chosen rationale in the existing work item. Material changes
+to behavior or design constraints require renewed independent plan review.
+Broader scans, alternate-design subagents and architecture rewrites need their
+own scope and authority; an advisory does not authorize implementation.
