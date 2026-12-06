@@ -1,7 +1,6 @@
 # Behavior and Refactoring Task Contract
 
-Read when planning, reviewing or executing XP tasks. This is the authoritative
-task schema and lifecycle; callers reference it rather than restating it.
+Use when planning, reviewing or executing XP tasks; this owns their schema and lifecycle.
 Before any refactoring, read [design and refactoring mechanics](refactoring-mechanics.md).
 
 ## Types and granularity
@@ -20,6 +19,10 @@ variant has its own complete mapping and same-numbered observed RED result.
 Different behaviors, owners, boundaries, subtypes or independently achievable
 RED/GREEN cycles require separate tasks. A task owns its entire cycle; never
 split writing the test and making it pass into separate tasks.
+
+Every generated task, including preparatory and final REFACTOR tasks, ends
+with the **Commit** bullet below. A no-diff task records that fact instead of
+an empty commit. Existing commit authorization applies.
 
 ## Complete specification
 
@@ -46,8 +49,8 @@ For every behavior change, execute in this order:
 3. `$xp-review-test-refactoring`: review the complete owning specification;
    apply accepted test-only refactorings one mechanical step at a time. Each
    step immediately reruns the complete owning specification; finding completion
-   runs all affected specifications; commit/story boundaries run the broader
-   behavior suite or final gate. Resolve or explicitly disposition findings.
+   runs all affected specifications. Task commits run their named proof; broader
+   story/quality/mutation gates follow project cadence. Disposition findings.
 4. `$xp-review-production-refactoring`: distinctly review production code;
    apply accepted production-only steps, rerunning preservation tests after
    each step. Record its disposition and a second GREEN proof.
@@ -74,6 +77,7 @@ completion; the implementer then executes the story's planned closing checkpoint
   distinct production review/refactor/GREEN, as specified above.
 - Evidence: Pending execution (actual RED, minimum GREEN, test-review
   disposition/GREEN, production-review disposition/GREEN).
+- **Commit:** After this task's required tests and reviews pass, commit its scoped changes before starting the next task.
 ```
 
 In the task's existing Evidence field, briefly record the command run and its
@@ -82,5 +86,4 @@ Keep predicted failures separate from actual observations. Update this field
 in place; separate evidence files or saved logs require an explicit request or
 project requirement. Retain compact input identity (Git revision plus relevant
 working changes, or hashes when needed) and link a required project report once.
-A REFACTOR task instead names its purpose, mechanic and exact existing
-preservation tests.
+A REFACTOR task instead names its purpose, mechanic and exact existing preservation tests.

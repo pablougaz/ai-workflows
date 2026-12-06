@@ -21,7 +21,7 @@ for (const name of ['xp-review-test-refactoring','xp-review-production-refactori
   assert.ok(fs.existsSync(path.join(release,'skills',name,'SKILL.md')), `missing separate specialist: ${name}`);
 }
 assert.ok(!fs.existsSync(path.join(release,'skills/xp-review-refactoring')), 'obsolete combined reviewer');
-for (const old of ['0.4.0','0.5.0','0.6.0']) {
+for (const old of ['0.4.0','0.5.0','0.6.0','1.0.0']) {
   const metadata = JSON.parse(fs.readFileSync(path.join(root,'releases/xp-agent-workflow',`xp-agent-workflow-${old}`,'plugin.json')));
   assert.equal(metadata.version, old, `rollback version changed: ${old}`);
 }

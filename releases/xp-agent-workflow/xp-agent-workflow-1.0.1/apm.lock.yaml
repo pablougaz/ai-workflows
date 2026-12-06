@@ -1,0 +1,30 @@
+pack:
+  format: plugin
+  target: minimal
+  packed_at: '2026-12-06T22:22:29.858384+00:00'
+  bundle_files:
+    instructions/pensieve-planning.instructions.md: a869ffe388d5f5c6517c5fff310e9b0635cb03d7fa6e20a045223ff82dadf3ac
+    instructions/xp-completion.instructions.md: d3a598f42fe83c3bdf87291d2fea0acaf5dc796656e597565e07f1b6d6721e1e
+    instructions/xp-development.instructions.md: e121963eca40e8ef809c86cc3849cc86b8c863754e09c9bd3034ee6ab55de394
+    plugin.json: 304905020f573140d2bcdeddc31049450243e65a182bb32ecfcfd7abed39a200
+    skills/xp-brainstorm-feature/SKILL.md: 47b6bad446591355cb2e24c7230bc79965ceecc0885e8b437d7b715990425224
+    skills/xp-brainstorm-feature/references/domain-modeling.md: 4c561f2e1dac616bbabd3108638e38e9ecb6da813ec64659fdc76b1d1e88302c
+    skills/xp-brainstorm-feature/references/grilling.md: c5411820af94f59bf28d8f96519867d98143248b168e0b2ce54976fe386b0b84
+    skills/xp-brainstorm-feature/references/upstream-license.txt: 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+    skills/xp-brainstorm-feature/references/upstream.md: a3dd31ec3e8703859f4fcf63524aebe2f1e7fef9b5703af5f168196a06f4d02d
+    skills/xp-definition-of-done/SKILL.md: a136375db5618db918e4f92f0760c6de06bd98d2ef6c183087817a968f6ba345
+    skills/xp-definition-of-done/assets/project-completion-policy.md: acdec3fc6e8298c6863bd931fecd0bd855618eb10a6d4fa6b92de00dd27815bc
+    skills/xp-plan-feature/SKILL.md: 2797ccd2274b61e2884708435a67c817012647d83c39f6ebe247c0ee9b136728
+    skills/xp-plan-feature/references/behavior-task-contract.md: d53aac3871ebbdbd2034ba73df73bb5507f229f2793c890b1d78301eb20f3a00
+    skills/xp-plan-feature/references/refactoring-mechanics.md: 811178b5a4b0ac98dd087ba6f00af67eeb2b5c80d61801fc60f21bcdc085ee25
+    skills/xp-plan-feature/references/work-shapes.md: 386fc89633367ca5b80e4dcb4fa26ef522cf0ee093ab5fdece806e44b79b7340
+    skills/xp-review-feature-plan/SKILL.md: af2c7b90c843203f04487dd038c8aaa4054ab86ac94167241b98eddc0cddcaf9
+    skills/xp-review-production-refactoring/SKILL.md: 3e0b143f5acb222cb760a9163b2e9d97fe0cb1047e966dce50b852ea71921c5a
+    skills/xp-review-production-refactoring/agents/openai.yaml: 17a0a36a0234f02af60a9ce8e30dc177f1327a48e8208b57f3bcb64fae6402ff
+    skills/xp-review-test-refactoring/SKILL.md: dcc345c1f94a8878f6bac87447e5d46c423ffef9eeaa0f19e8faab709eef332b
+    skills/xp-review-test-refactoring/agents/openai.yaml: 2d396326adcd2e194de2ff59b44dd2d297b6eb30be4c89fd275d6724c7575d9a
+    skills/xp-update-feature-status/SKILL.md: e632250dbd2e98daba5447d28203a6511322ecb327541849dff40abc3a2a809b
+lockfile_version: '1'
+generated_at: '2026-07-23T00:00:00+00:00'
+apm_version: 0.23.1
+dependencies: []

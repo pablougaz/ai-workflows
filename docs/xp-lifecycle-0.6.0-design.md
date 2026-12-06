@@ -261,4 +261,3 @@ flowchart LR
     Pass -->|Yes| Status["XP status update + actual read-back"]
     Status --> Done["Done only after verified status"]
 ```
-

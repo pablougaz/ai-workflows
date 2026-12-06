@@ -1,10 +1,11 @@
-# XP Workflow Usage — 1.0.0
+# XP Workflow Usage — 1.0.1
 
 Start with `xp-brainstorm-feature`: grilling rounds plus domain modeling using
 project-defined glossary/ADR locations. After approval, `xp-plan-feature` creates
-succinct stories using the [task contract](../packages/xp-agent-workflow/.apm/skills/xp-plan-feature/references/behavior-task-contract.md).
+succinct stories with a visible commit-after-checks bullet in every task, using
+the [task contract](../packages/xp-agent-workflow/.apm/skills/xp-plan-feature/references/behavior-task-contract.md).
 
-## Completion ownership in 1.0.0
+## Completion ownership in 1.0.1
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "Nunito, sans-serif", "primaryColor": "#ffffff", "primaryTextColor": "#2b2f36", "primaryBorderColor": "#c9ced8", "lineColor": "#1c73e8"}}}%%
@@ -57,7 +58,7 @@ apply throughout. Separate specialist review agents remain undecided.
 ## Project instruction and completion policy setup
 
 Pin global and local APM dependencies to the same versioned bundle; a global
-install does not upgrade a project's dependency. See [installation and rollback](../README.md#preview-xp-100-and-keep-a-rollback).
+install does not upgrade a project's dependency. See [installation and rollback](../README.md#preview-xp-101-and-keep-a-rollback).
 The XP plan contains its own checkpoints. AGENTS.md can reinforce the workflow
 and supplies project commands, check cadence, thresholds and tracker locations.
 
@@ -70,7 +71,7 @@ before compiling (replace the example bundle path):
 
 ```bash
 mkdir -p .apm/instructions
-cp /absolute/path/to/xp-agent-workflow-1.0.0/instructions/xp-completion.instructions.md .apm/instructions/
+cp /absolute/path/to/xp-agent-workflow-1.0.1/instructions/xp-completion.instructions.md .apm/instructions/
 apm compile --target codex --single-agents
 ```
 
