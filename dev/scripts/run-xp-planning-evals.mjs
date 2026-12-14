@@ -15,7 +15,8 @@ if (process.argv.includes("--help")) {
 
 Runs actual Codex with-skill and without-skill planning evaluations, blindly
 judges both outputs, validates dispatch against positive and near-miss prompts,
-and persists the comparative evidence as JSON.`);
+and persists the comparative evidence as JSON. Content-only: supplied skill
+bodies do not test real skill loading or task execution.`);
   process.exit(0);
 }
 
@@ -29,8 +30,8 @@ const resultsPath = resolve(option("--results", defaultResults));
 const codexBinary = process.env.CODEX_BIN || "codex";
 const workDirectory = mkdtempSync(join(tmpdir(), "xp-planning-evals-"));
 const evaluations = JSON.parse(readFileSync(join(repositoryRoot, "dev/evals/base-skills.json"), "utf8"));
-const contract = readFileSync(
-  join(repositoryRoot, "packages/xp-agent-workflow/.apm/skills/xp-plan-feature/references/behavior-task-contract.md"),
+const storySkill = readFileSync(
+  join(repositoryRoot, "packages/xp-agent-workflow/.apm/skills/xp-plan-story/SKILL.md"),
   "utf8"
 );
 
@@ -116,7 +117,7 @@ const withoutSkill = runCodex(
 
 const withSkill = runCodex(
   "content-with-skill",
-  `Apply the matching supplied skill and shared contract exactly to every request.\n\n${skillDefinitions.map((item) => `<skill name="${item.name}">\n${item.skill}\n</skill>`).join("\n\n")}\n\n<shared-contract>\n${contract}\n</shared-contract>\n\n${sharedContentPrompt}`,
+  `Apply the matching supplied skill and its story skill dependency exactly to every request.\n\n${skillDefinitions.map((item) => `<skill name="${item.name}">\n${item.skill}\n</skill>`).join("\n\n")}\n\n<skill name="xp-plan-story">\n${storySkill}\n</skill>\n\n${sharedContentPrompt}`,
   responseSchema
 );
 

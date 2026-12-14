@@ -12,9 +12,9 @@ updating displayed summaries from it. Use the existing project tracker/adapter.
 
 ## Task progress
 
-For task completion, apply
-`../xp-plan-feature/references/behavior-task-contract.md` to its actual evidence.
-This is where task-level lifecycle proof is checked before marking Completed.
+For task completion, apply `../xp-plan-story/SKILL.md` to actual
+outcomes. Verify lifecycle proof and the scoped commit in Git, or a recorded
+no-diff outcome, before marking Completed; unrelated working changes may remain.
 Other progress updates do not require a completion audit. The implementer owns
 keeping task progress current throughout execution, including the final REFACTOR.
 

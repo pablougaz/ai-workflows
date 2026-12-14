@@ -10,8 +10,9 @@ const base = path.join(root, 'packages/xp-agent-workflow/.apm');
 const skills = path.join(base, 'skills');
 const files = fs.readdirSync(base, {recursive:true}).filter(p => p.endsWith('.md'));
 const contracts = files.filter(p => path.basename(p) === 'behavior-task-contract.md');
-assert.equal(contracts.length, 1, 'one authoritative task contract must ship');
-const contract = path.join(base, contracts[0]);
+assert.equal(contracts.length, 0, 'task contract must live in xp-plan-story, not a duplicate reference');
+const contract = path.join(skills, 'xp-plan-story/SKILL.md');
+assert.ok(fs.existsSync(contract), 'story skill owns the authoritative task contract');
 const graph = new Map();
 for (const relative of files) {
   const file = path.join(base, relative), text = fs.readFileSync(file, 'utf8');
@@ -50,9 +51,7 @@ for (const name of ['xp-plan-feature','xp-review-feature-plan','xp-update-featur
 }
 assert.ok(!reachable(path.join(skills, 'xp-definition-of-done', 'SKILL.md')).has(contract), 'DoD consumes completed-work outcomes without loading the task audit contract');
 const discovery = path.join(skills, 'xp-brainstorm-feature');
-for (const ref of ['grilling.md','domain-modeling.md','upstream.md']) {
-  assert.ok(reachable(path.join(discovery, 'SKILL.md')).has(path.join(discovery, 'references', ref)), `unreachable discovery component: ${ref}`);
-}
-assert.ok(fs.existsSync(path.join(discovery,'references/upstream-license.txt')));
-console.log('PASS: current XP bundle has resolvable components, one reachable task contract and compact skills/references');
+assert.ok(!fs.existsSync(path.join(discovery,'references/grilling.md')), 'use upstream grilling instead of a copied protocol');
+assert.ok(!fs.existsSync(path.join(discovery,'references/domain-modeling.md')), 'use upstream domain modeling instead of a copied protocol');
+console.log('PASS: source links resolve, the story skill owns the contract, and skills/references meet compactness budgets (structural checks only)');
 NODE

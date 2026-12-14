@@ -1,69 +1,52 @@
 ---
 name: xp-plan-feature
-description: Use this skill to turn an approved XP brainstorm or an explicit small request into a succinct feature plan with discrete, testable story tasks. Do not implement the plan.
+description: Use this skill to turn approved XP discovery or an explicit small request into a succinct feature plan, assess design and order useful stories through xp-plan-story. Do not implement the plan.
 ---
 
 # XP Feature Planning
 
 Read the request, project guidance and relevant code/tests. For brainstormed
-work, reload `brainstorm.md` and its domain-document links; require explicit
-approval that still covers current decisions. Reopened material questions
-return to `$xp-brainstorm-feature`. A sufficiently explicit small request can
-be planned directly. Planning approval is not implementation authorization.
+work, reload `brainstorm.md` and domain links; require approval covering current
+decisions. Reopened material questions return to `$xp-brainstorm-feature`.
+A sufficiently explicit small request can be planned directly. Planning
+approval does not authorize implementation.
 
-## Choose the smallest structure
+Follow project planning locations/names; default to
+`pensieve/3-Backlog/feature-###-name/`. If work size is unclear, read
+[work shapes](references/work-shapes.md). Use an epic only for multiple features;
+a small feature may have one story.
 
-Follow the project's planning location and naming. For an ambiguous work size,
-read [work shapes](references/work-shapes.md). Default to
-`pensieve/3-Backlog/feature-###-name/` when no convention exists. Use an epic
-only for multiple features; a small feature needs one story, not forced slices.
+## Assess design before ordering stories
 
-Order stories by useful, shippable behavior, simplest first. Tasks live in the
-story, never separate task files. Read the
-[behavior-task contract](references/behavior-task-contract.md) before drafting
-tasks; it owns task types, exact test mappings, coverage and the TDD sequence.
+Load and apply Matt Pocock's installed `codebase-design`: invoke it when
+supported, otherwise read its actual SKILL.md from the installed skill catalog.
+If missing, report the dependency and stop planning; do not install or replace
+it. Inspect responsibilities, interfaces, state ownership and
+testability in the relevant code. Existing design will often suffice.
 
-## Keep plans task-first
+When concrete friction warrants preparation, name the smallest change and
+preservation tests; pass it to story planning as a REFACTOR task before the
+dependent behavior. Read [refactoring mechanics](references/refactoring-mechanics.md)
+for such preparation. Keep only needed constraints in the plan; no separate
+design report, speculative abstraction stories, broad scans or automatic agents.
+Material product changes return to discovery before continuing.
+
+## Write the feature and hand off
 
 `plan.md`: title/status, one or two overview sentences, then the story table
-(`Story | Description | Status`). Below it, include only needed scope decisions,
-domain links, design constraints, project completion commands/policy and the
-current independent review verdict. Story tasks are the behavior inventory;
-link existing coverage or approved exclusions only where needed to reconcile
-scope. Avoid a second table duplicating every task's test mapping.
+(`Story | Description | Status`). Order stories by useful, shippable behavior,
+simplest first. Start items `Not Started`, marking the first `Next`.
+For every story, load and apply `$xp-plan-story` (`../xp-plan-story/SKILL.md`);
+it owns story layout, task specification/execution and story closeout.
+Below the story table retain only needed scope/design decisions, domain links,
+project check commands/policy and the current independent review verdict.
+Story tasks hold the behavior inventory; avoid a duplicate coverage table.
 
-`story-##-description.md`: title/status, one or two overview sentences, then the
-task table (`# | Task | Type | Status`), followed immediately by task details
-using the contract. Start work as `Not Started`, marking the first item `Next`.
-End every story with a final REFACTOR task covering both specialist reviews
-over the complete story scope and the full story suite. Then place an explicit
-closing checkpoint, owned by the implementer: after that task completes, run
-`$xp-definition-of-done` for the story before handing it off as Done.
+Include an orchestrator-owned feature/epic closeout checkpoint: after required
+children and parent acceptance complete, run `$xp-definition-of-done` before
+claiming Done. This is a closing instruction, not an extra task/story.
+Name actual project checks or leave unresolved requirements open.
 
-Each feature/epic `plan.md` also includes a closeout checkpoint, owned by the
-orchestrator, invoking `$xp-definition-of-done` once required children and
-parent acceptance are complete. Checkpoints are closing instructions in the
-existing work items, not extra tasks/stories whose completion depends on DoD.
-Use actual project check commands/policy or mark unresolved requirements open.
-The planner creates these checkpoints; their owners execute them independently
-of whether a project repeats the rule in AGENTS.md.
-
-Keep current outcomes with their owning task. Update them in place; use Git
-history for chronology. Routine review/completion results belong in these
-existing files. Research artifacts are justified only by a concrete unresolved
-question or reproducible raw capture; name their purpose and owner once.
-A restart note is needed only for essential state not recoverable from the
-plan, code and Git; keep that state in the existing work item unless project
-policy requires a separate location. Do not append session diaries or save
-routine test logs as new evidence documents.
-
-## Design and review handoff
-
-For structural preparation or refactoring tasks, read
-[design and refactoring mechanics](references/refactoring-mechanics.md).
-Speculative abstractions do not become stories.
-
-Before implementation, require `$xp-review-feature-plan`. That skill owns the
-independent-agent gate and review record; the orchestrator arranges its handoff
-under existing collaboration authority. Leave readiness
-`Awaiting independent review` until the assigned reviewer supplies a verdict.
+Before implementation require `$xp-review-feature-plan`; it owns the independent
+review gate. The orchestrator arranges handoff under existing collaboration
+authority. Leave readiness `Awaiting independent review` until its verdict.

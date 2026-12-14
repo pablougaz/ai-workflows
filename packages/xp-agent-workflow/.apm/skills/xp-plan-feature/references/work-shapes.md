@@ -1,7 +1,7 @@
 # Work Shapes
 
 Read when size or uncertainty makes the planning structure unclear. Work shape
-sets document boundaries; task types are defined in the behavior-task contract.
+sets document boundaries; `xp-plan-story` defines task types and their contract.
 
 | Shape | Use when | Smallest useful structure |
 |---|---|---|

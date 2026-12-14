@@ -4,7 +4,7 @@
 > — [Kent Beck](https://twitter.com/kentbeck/status/250733358307500032)
 
 Read before planning or performing refactoring, including structural preparation
-and cleanup within a behavior task. The task contract owns the TDD/review order.
+and cleanup within a behavior task. `xp-plan-story` owns the TDD/review order.
 
 ## When and why
 
@@ -17,7 +17,7 @@ current behavior justifies them; let real examples earn shared abstractions.
 
 Preparation before or during a story becomes an explicit REFACTOR task.
 An explicitly requested refactor-only story can stand alone. Ordinary cleanup
-occurs at the task contract's post-GREEN and final story review stages.
+occurs at the story contract's post-GREEN and final story review stages.
 
 ## Keep every structural step green
 
@@ -39,8 +39,8 @@ incrementally, and remove the old only after preservation tests pass.
 ## Use a design skill for an unresolved design decision
 
 When an interface, dependency or testability decision needs exploration, use
-Matt Pocock's `codebase-design` if available and within the authorized scope.
-It is an optional design aid; these mechanics apply to every refactoring.
+Matt Pocock's installed `codebase-design` within the authorized scope.
+Feature planning loads it before decomposition; these mechanics apply throughout.
 Settle product decisions through discovery; use bounded research for unknown
 facts. Keep the chosen rationale in the existing work item. Material changes
 to behavior or design constraints require renewed independent plan review.

@@ -1,24 +1,33 @@
-# XP Workflow Usage — 1.0.1
+# XP Workflow Usage — 1.1.0
 
-Start with `xp-brainstorm-feature`: grilling rounds plus domain modeling using
-project-defined glossary/ADR locations. After approval, `xp-plan-feature` creates
-succinct stories with a visible commit-after-checks bullet in every task, using
-the [task contract](../packages/xp-agent-workflow/.apm/skills/xp-plan-feature/references/behavior-task-contract.md).
+The [source manifest](../packages/xp-agent-workflow/apm.yml) declares four Matt
+skills at a pinned commit; APM resolves them with XP, and skills check availability.
+`xp-brainstorm-feature` loads Matt's actual grilling/domain-modeling skills and
+records the Q&A in `brainstorm.md`. Project guidance locates shared glossary/ADRs;
+ask when unspecified. After approval, `xp-plan-feature` assesses design using
+Matt's `codebase-design`, orders stories and loads
+[xp-plan-story](../packages/xp-agent-workflow/.apm/skills/xp-plan-story/SKILL.md).
+Its task contract requires a final Commit bullet in every task; review checks
+the bullet and execution/status check the actual scoped commit.
 
-## Completion ownership in 1.0.1
+## Workflow and completion ownership
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "Nunito, sans-serif", "primaryColor": "#ffffff", "primaryTextColor": "#2b2f36", "primaryBorderColor": "#c9ced8", "lineColor": "#1c73e8"}}}%%
 flowchart TD
-    P["XP plan feature<br/>Orchestrator / planner<br/>Writes owned closing checkpoints"]
+    B["XP brainstorm feature<br/>Discovery agent + user<br/>Grill with docs; Q&A and approval"]
+    P["XP plan feature<br/>Orchestrator / planner<br/>Assess design; order stories; parent checkpoint"]
+    S["XP plan story<br/>Planner<br/>Task contract; Commit bullets; story checkpoint"]
     R["XP review feature plan<br/>Independent reviewer, preferably implementer<br/>Checks tasks and closing checkpoints"]
-    I["Story implementation<br/>Implementer<br/>TDD, task reviews and progress updates"]
+    I["Story implementation<br/>Implementer<br/>TDD, both reviews, scoped commit after each task"]
     F["Final REFACTOR task<br/>Implementer<br/>Test review, production review, story suite GREEN"]
     C["Feature / epic checkpoint<br/>Orchestrator<br/>After required children and parent acceptance"]
     D["XP definition of done<br/>Story: implementer; parent: orchestrator<br/>Consumes outcomes; satisfies due project checks"]
     U["Ensure actual status<br/>Story: implementer; parent: orchestrator<br/>Verify; call xp-update-feature-status if needed"]
     Done["Done<br/>Story: implementer; parent: orchestrator<br/>Reports only after persisted status is verified"]
-    P --> R
+    B -->|Approved| P
+    P --> S
+    S --> R
     R -->|Ready| I
     I --> F
     F -->|Story closing checkpoint| D
@@ -27,8 +36,9 @@ flowchart TD
     U --> Done
 ```
 
-The planner writes owned closing checkpoints; independent plan review checks
-them. The implementer closes stories after the final REFACTOR task; the
+Feature/story planners write their owned closing checkpoints; independent plan
+review checks them and every task's Commit bullet. The implementer closes stories
+after the final REFACTOR task; the
 orchestrator closes features/epics after required children and acceptance work.
 These checkpoints are instructions in existing plans, not additional stories.
 
@@ -45,6 +55,7 @@ In Korus use `$`; other harnesses may use `/`:
 ```text
 $xp-brainstorm-feature
 $xp-plan-feature
+$xp-plan-story
 $xp-review-feature-plan
 $xp-review-test-refactoring
 $xp-review-production-refactoring
@@ -57,8 +68,8 @@ apply throughout. Separate specialist review agents remain undecided.
 
 ## Project instruction and completion policy setup
 
-Pin global and local APM dependencies to the same versioned bundle; a global
-install does not upgrade a project's dependency. See [installation and rollback](../README.md#preview-xp-101-and-keep-a-rollback).
+Pin global and local APM dependencies to the same source-package release tag;
+a global install does not upgrade project dependencies. See [installation and rollback](../README.md#preview-xp-110-and-keep-a-rollback).
 The XP plan contains its own checkpoints. AGENTS.md can reinforce the workflow
 and supplies project commands, check cadence, thresholds and tracker locations.
 
@@ -66,18 +77,17 @@ Use the [optional policy template](../packages/xp-agent-workflow/.apm/skills/xp-
 in existing project guidance. Mutation campaigns and CRAP limits are project
 requirements when configured; the reusable skill invents no command or number.
 
-For a new project using APM 0.23.1 packed plugins, stage the lifecycle rule
-before compiling (replace the example bundle path):
+After an authorized native source-package installation, compile instructions
+for a new project and inspect the result:
 
 ```bash
-mkdir -p .apm/instructions
-cp /absolute/path/to/xp-agent-workflow-1.0.1/instructions/xp-completion.instructions.md .apm/instructions/
 apm compile --target codex --single-agents
 ```
 
 Inspect the generated rule; a compiler run with zero instructions is insufficient.
-For an existing AGENTS.md, merge the routing rule instead of regenerating it.
-Preserve prior project rules alongside the previous bundle for rollback.
+For an existing AGENTS.md, merge planning/development/completion routing from
+the package's `.apm/instructions/` instead of regenerating project guidance.
+Preserve prior project rules for rollback; packed 1.0.1 retains its older setup.
 
 ## Previous versions
 

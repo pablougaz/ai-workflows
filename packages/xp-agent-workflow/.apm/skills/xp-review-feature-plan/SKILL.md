@@ -12,27 +12,36 @@ independence. If no independent reviewer is assigned, record
 no authority to create agents, message others or begin implementation.
 
 Read the current request/approved discovery, plan, affected stories, domain
-decisions and relevant code/tests. Apply the
-`../xp-plan-feature/references/behavior-task-contract.md` in full;
-it owns granularity, concrete expectations, coverage, lifecycle and final
-story refactoring. Read `../xp-plan-feature/references/work-shapes.md`
+decisions and relevant code/tests. Load and apply
+`../xp-plan-story/SKILL.md` in full; it owns task specification,
+execution and story closeout. Read `../xp-plan-feature/references/work-shapes.md`
 only if the decomposition is unclear.
 
-Check that scope is reconciled, increments are small and useful, and current
-code can support the proposed plan. Verify the plan follows the planner's
-task-first layout and names the project completion policy/check commands.
-Require an implementer-owned story closing checkpoint after the final REFACTOR
-task, and orchestrator-owned closeout checkpoints in applicable feature/epic
-plans. Missing checkpoints or owners block Ready; AGENTS.md is reinforcement.
+Check scope, feature-plan layout, current code and named project completion checks:
+
+- Story layout: at most two overview sentences, then task table, then task details
+  immediately. Excess narrative before the table, between table and details,
+  or outside the task template returns to the author for trimming/relocation.
+- Scope: multiple independently useful increments return to the author for
+  splitting into stories; each replacement story needs independent readiness
+  review. Recommend the split; do not rewrite the scope yourself.
+- Business language: inspect EVERY Given/When/Then and assertion for a business
+  rule/observable contract. Concrete examples must illustrate the rule; reject
+  coupling to private state, helper structure or incidental implementation details.
+- Tasks: require the template, complete numbered variant sub-bullets, explicit
+  RED/minimum GREEN for behavior tasks, preservation GREEN for refactors, and both named reviews.
+- Commit: EVERY task ends with the contract's Commit bullet, including preparatory
+  and final REFACTOR tasks. A story-level reminder alone does not satisfy it.
+- Closeout: final story REFACTOR, implementer-owned story checkpoint, and
+  orchestrator-owned feature/epic checkpoints. Missing owners/checkpoints block Ready.
+
 Return unresolved product decisions and substantive changes to the author;
 only mechanical spelling/link fixes may be made directly. A new plan's actual
 execution evidence correctly remains pending.
 
-Update one review entry in `plan.md` (or the existing tracker): reviewer and
-author identities, reviewed story/task scope, input identity, verdict and
-unresolved findings. Input identity must distinguish reviewed content from
-later edits: Git revision plus identified working changes, or relevant file
-hashes when necessary. Missing/uninspectable inputs block readiness.
+Update one entry in `plan.md`/existing tracker: reviewer/author identities, scope,
+input identity (Git revision plus identified working changes, or relevant hashes),
+verdict and findings. Missing/uninspectable inputs block readiness.
 
 Use `Needs changes` until all blocking findings are resolved; only the actual
 independent reviewer records `Ready`. Material changes to scope, expectations,
